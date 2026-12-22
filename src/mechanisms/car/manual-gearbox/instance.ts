@@ -2,10 +2,11 @@ import { reactive } from 'vue'
 import type { MechanismInstance, StageContext } from '../../types'
 import { buildGearbox } from './build'
 import { createControls, createReadouts, createShortcuts, createStatus } from './controls'
-import { advance, createState, dadKey, flowSet, requestGear as request } from './model'
+import { advance, createState, dadKey, flowSet, requestGear as request, setGear } from './model'
 import { NS } from './parts'
 import { poseGearbox } from './pose'
-import { MODEL, VIEWS, type Gear } from './spec'
+import { tour } from './tour'
+import { GEAR_IDS, MODEL, VIEWS, type Gear } from './spec'
 
 export function create(ctx: StageContext): MechanismInstance {
   const sc = buildGearbox(ctx.looks)
@@ -24,12 +25,23 @@ export function create(ctx: StageContext): MechanismInstance {
       labelKey: `${NS}.view.${v.id}`,
       position: [...v.position] as [number, number, number],
       target: [...v.target] as [number, number, number],
+      tourOnly: 'tourOnly' in v,
     })),
     controls: createControls(api),
     readouts: createReadouts(api),
     shortcuts: createShortcuts(api),
     state: state as unknown as Record<string, unknown>,
     timeScale: MODEL.animDefault,
+    tour,
+    applyTourState(patch, instant) {
+      if (typeof patch.rpm === 'number') state.rpm = patch.rpm
+      if (typeof patch.hold === 'boolean') state.hold = patch.hold
+      const g = patch.gear
+      if (typeof g === 'string' && (g === 'N' || (GEAR_IDS as readonly string[]).includes(g))) {
+        if (instant) setGear(state, g as Gear)
+        else requestGear(g as Gear)
+      }
+    },
     update(dt) {
       // model time = scaled dt × timeBase so the default 0.5× animation speed matches the prototype
       advance(state, dt * MODEL.timeBase)

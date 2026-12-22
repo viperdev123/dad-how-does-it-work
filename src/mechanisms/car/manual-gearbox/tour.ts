@@ -1,0 +1,133 @@
+// The guided tour is data (docs/mechanisms/manual-gearbox.md §8). Texts live in i18n/*.json under `tour`.
+import type { TourStep } from '@/stage/tour/types'
+import { NS } from './parts'
+
+const k = (key: string) => `${NS}.tour.${key}`
+const s = (n: number) => `s${n}`
+
+/** Every step sets its own gear, rpm and case so it can be opened straight from `#tour-N`. */
+export const tour: TourStep[] = [
+  {
+    id: 'why-gears',
+    titleKey: k(`${s(1)}.title`),
+    view: 'overview',
+    state: { gear: 'N', rpm: 1500, hold: false },
+    caseMode: 'closed',
+    kidKey: k(`${s(1)}.kid`),
+    dadKey: k(`${s(1)}.dad`),
+    actions: [{ at: 5, say: 'dad', key: k(`${s(1)}.dad2`) }],
+    detailKey: k(`${s(1)}.detail`),
+  },
+  {
+    id: 'three-shafts',
+    titleKey: k(`${s(2)}.title`),
+    view: 'overview',
+    state: { gear: 'N', rpm: 1500, hold: false },
+    caseMode: 'closed',
+    dadKey: k(`${s(2)}.dad`),
+    actions: [
+      { at: 0.3, caseMode: 'cut' },
+      { at: 1.0, focus: ['input-shaft'] },
+      { at: 2.2, focus: ['countershaft'] },
+      { at: 3.4, focus: ['output-shaft'] },
+    ],
+  },
+  {
+    id: 'free-gears',
+    titleKey: k(`${s(3)}.title`),
+    view: 'synchro',
+    state: { gear: 'N', rpm: 1500, hold: false },
+    focus: ['gear-1', 'gear-2', 'output-shaft'],
+    dim: true,
+    kidKey: k(`${s(3)}.kid`),
+    dadKey: k(`${s(3)}.dad`),
+    detailKey: k(`${s(3)}.detail`),
+  },
+  {
+    id: 'clutch',
+    titleKey: k(`${s(4)}.title`),
+    view: 'clutch',
+    state: { gear: 'N', rpm: 1500, hold: false },
+    focus: ['clutch-disc', 'pressure-plate', 'flywheel'],
+    kidKey: k(`${s(4)}.kid`),
+    dadKey: k(`${s(4)}.dad`),
+    actions: [
+      { at: 1.0, set: { hold: true } },
+      { at: 3.0, set: { hold: false } },
+      { at: 3.2, say: 'dad', key: k(`${s(4)}.dad2`) },
+    ],
+    waitFor: { key: 'hold', equals: true, hintKey: k('hint.holdClutch') },
+  },
+  {
+    id: 'first-gear',
+    titleKey: k(`${s(5)}.title`),
+    view: 'synchro',
+    state: { gear: 'N', rpm: 1500, hold: false },
+    timeScale: 0.35,
+    dadKey: k(`${s(5)}.dad`),
+    actions: [
+      { at: 1.0, set: { gear: '1' } },
+      { at: 4.0, say: 'dad', key: k(`${s(5)}.dad2`) },
+    ],
+    waitFor: { key: 'engaged', equals: '1', hintKey: k('hint.shift1') },
+  },
+  {
+    id: 'inside-synchro',
+    titleKey: k(`${s(6)}.title`),
+    view: 'synchro-inside',
+    state: { gear: 'N', rpm: 1500, hold: false },
+    isolate: [
+      'gear-1',
+      'gear-2',
+      'dog-1',
+      'dog-2',
+      'hub-12',
+      'sleeve-12',
+      'blocker-12-a',
+      'blocker-12-b',
+      'output-shaft',
+    ],
+    timeScale: 0.15,
+    kidKey: k(`${s(6)}.kid`),
+    dadKey: k(`${s(6)}.dad`),
+    actions: [{ at: 1.0, set: { gear: '1' } }],
+    detailKey: k(`${s(6)}.detail`),
+  },
+  {
+    id: 'upshift',
+    titleKey: k(`${s(7)}.title`),
+    view: 'overview',
+    state: { gear: '1', rpm: 2500, hold: false },
+    dadKey: k(`${s(7)}.dad`),
+    actions: [
+      { at: 1.5, set: { gear: '2' } },
+      { at: 4.5, set: { gear: '3' } },
+      { at: 7.5, set: { gear: '4' } },
+      { at: 8.5, say: 'dad', key: k(`${s(7)}.dad2`) },
+      { at: 11.5, set: { gear: '5' } },
+      { at: 12.5, say: 'dad', key: k(`${s(7)}.dad3`) },
+    ],
+  },
+  {
+    id: 'reverse',
+    titleKey: k(`${s(8)}.title`),
+    view: 'reverse',
+    state: { gear: 'N', rpm: 1500, hold: false },
+    focus: ['idler', 'gear-r', 'cs-gear-r'],
+    kidKey: k(`${s(8)}.kid`),
+    dadKey: k(`${s(8)}.dad`),
+    actions: [
+      { at: 1.0, set: { gear: 'R' } },
+      { at: 5.0, say: 'dad', key: k(`${s(8)}.dad2`) },
+    ],
+  },
+  {
+    id: 'summary',
+    titleKey: k(`${s(9)}.title`),
+    view: 'overview',
+    state: { gear: '3', rpm: 2500, hold: false },
+    caseMode: 'cut',
+    dadKey: k(`${s(9)}.dad`),
+    actions: [{ at: 4, say: 'dad', key: k(`${s(9)}.dad2`) }],
+  },
+]

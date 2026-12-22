@@ -46,7 +46,7 @@ const SETTINGS: Record<LookId, LookSettings> = {
 const EDGE_ANGLE = 38
 
 export interface LookTargets {
-  renderer: THREE.WebGLRenderer
+  setExposure: (v: number) => void
   key: THREE.DirectionalLight
   rim: THREE.DirectionalLight
 }
@@ -100,7 +100,7 @@ export class LookSystem {
     if (look === 'blueprint') for (const mesh of this.meshes) this.addEdges(mesh)
     for (const e of this.edges) e.visible = look === 'blueprint'
     const s = SETTINGS[look]
-    this.t.renderer.toneMappingExposure = s.exposure
+    this.t.setExposure(s.exposure)
     this.t.key.intensity = s.key
     this.t.rim.intensity = s.rim
     this.listeners.forEach((cb) => cb(look))

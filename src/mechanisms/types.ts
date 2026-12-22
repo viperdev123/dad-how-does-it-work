@@ -3,6 +3,9 @@ import type * as THREE from 'three'
 import type { Stage } from '@/stage/Stage'
 import type { LookSystem, MaterialRole } from '@/stage/looks'
 import type { CameraView } from '@/stage/camera'
+import type { TourStep } from '@/stage/tour/types'
+
+export type { TourStep, TourAction } from '@/stage/tour/types'
 
 export type CategoryId = 'car' | 'home'
 export type Lang = 'th' | 'en'
@@ -103,6 +106,10 @@ export interface MechanismInstance {
   timeScale?: number
   /** called every frame, dt in seconds already multiplied by the animation speed */
   update(dt: number): void
+  /** guided tour, plain data (SPEC §8) */
+  tour?: TourStep[]
+  /** set mechanism state from a tour step: `instant` jumps, otherwise animates */
+  applyTourState?(patch: Record<string, unknown>, instant: boolean): void
   /** flow ids that currently carry power */
   powerFlow?(): Set<string>
   status?(): StatusChip[]

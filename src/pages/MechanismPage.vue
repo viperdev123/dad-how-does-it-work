@@ -6,6 +6,7 @@ import { useMechanism } from '@/stage/useMechanism'
 import ControlRenderer from '@/components/ControlRenderer.vue'
 import DadBubble from '@/components/DadBubble.vue'
 import Segmented from '@/components/Segmented.vue'
+import TourPlayer from '@/stage/tour/TourPlayer.vue'
 
 // Generic: knows nothing about any particular mechanism. Everything comes from the instance.
 const route = useRoute()
@@ -14,7 +15,7 @@ const category = String(route.params.category)
 const id = String(route.params.id)
 const canvas = ref<HTMLCanvasElement>()
 const m = useMechanism(category, id, canvas)
-const { ui, instance } = m
+const { ui, instance, tourUi } = m
 onMounted(() => void m.mount())
 
 const caseOptions = computed(() =>
@@ -28,7 +29,7 @@ const lookOptions = computed(() =>
 )
 const shown = computed(() => m.readouts.value.filter((r) => !r.detailOnly)) // detail mode arrives in phase 4
 const big = computed(() => shown.value.filter((r) => r.big))
-const small = computed(() => shown.value.filter((r) => !r.big))
+const small = computed(() => (tourUi.value.active ? [] : shown.value.filter((r) => !r.big)))
 const tip = computed(() => {
   const h = m.hover.value
   return h
@@ -53,11 +54,40 @@ const tip = computed(() => {
           <span v-if="ui.paused">{{ t('mechanism.paused') }}</span>
         </div>
         <div v-if="instance" class="views" role="group" :aria-label="t('mechanism.views')">
-          <button v-for="v in instance.views" :key="v.id" type="button" @click="m.goView(v.id)">
+          <button
+            v-for="v in instance.views.filter((x) => !x.tourOnly)"
+            :key="v.id"
+            type="button"
+            @click="m.goView(v.id)"
+          >
             {{ t(v.labelKey) }}
           </button>
         </div>
-        <DadBubble class="dadpos" :who="t('mechanism.dad')" :text="m.dad.value" data-testid="dad" />
+        <div v-if="tourUi.active" class="dadpos bubbles" data-testid="tour-bubbles">
+          <DadBubble
+            v-for="(b, i) in tourUi.bubbles"
+            :key="i + b.key"
+            :who="b.who === 'kid' ? t('mechanism.tour.kid') : t('mechanism.dad')"
+            :text="t(b.key)"
+            :class="{ kid: b.who === 'kid' }"
+          />
+        </div>
+        <DadBubble
+          v-else
+          class="dadpos"
+          :who="t('mechanism.dad')"
+          :text="m.dad.value"
+          data-testid="dad"
+        />
+        <button
+          v-if="m.hasTour.value && !tourUi.active"
+          type="button"
+          class="tourbtn"
+          data-testid="tour-start"
+          @click="m.tour.start()"
+        >
+          ▶ {{ t('mechanism.tour.start') }}
+        </button>
         <div
           v-if="tip"
           class="tip"
@@ -85,6 +115,16 @@ const tip = computed(() => {
           </div>
         </div>
       </section>
+
+      <TourPlayer
+        v-if="tourUi.active"
+        :tour="tourUi"
+        @next="m.tour.next()"
+        @prev="m.tour.prev()"
+        @replay="m.tour.replay()"
+        @goto="m.tour.goto($event)"
+        @exit="m.tour.stop()"
+      />
 
       <ControlRenderer v-if="instance" :controls="instance.controls" :state="instance.state" />
 
@@ -147,6 +187,27 @@ const tip = computed(() => {
 </template>
 
 <style scoped>
+.bubbles {
+  display: grid;
+  gap: 8px;
+}
+.bubbles .kid :deep(b) {
+  color: var(--mute);
+}
+.tourbtn {
+  position: absolute;
+  left: 16px;
+  bottom: 96px;
+  font: inherit;
+  font-weight: 600;
+  color: #111;
+  background: var(--acc);
+  border: 0;
+  border-radius: 99px;
+  padding: 10px 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px #0005;
+}
 .mech {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;

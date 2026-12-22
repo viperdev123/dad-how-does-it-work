@@ -6,9 +6,22 @@ import type { MechanismInstance, PartDef, StatusChip } from '@/mechanisms/types'
 import { Stage, webgl2Supported } from './Stage'
 import { Picking, type PickHit } from './picking'
 import { PowerFlow } from './powerFlow'
+import { FocusFx } from './focus'
+import { TourEngine } from './tour/TourEngine'
+import type { TourHost, TourSnapshot } from './tour/types'
 import type { CaseMode } from './cutaway'
 import type { LookId } from './looks'
 
+const NO_TOUR: TourSnapshot = {
+  active: false,
+  index: 0,
+  total: 0,
+  titleKey: '',
+  bubbles: [],
+  detailKey: null,
+  waiting: false,
+  hintKey: null,
+}
 const TICK = 1 / 12 // UI refresh rate for readouts, chips and dad's line
 
 export interface Hover {
@@ -43,10 +56,15 @@ export function useMechanism(
   >([])
   const chips = ref<{ label: string; hot: boolean }[]>([])
   const dad = ref<string | null>(null)
+  const tourUi = ref<TourSnapshot>(NO_TOUR)
+  const hasTour = ref(false)
 
   let stage: Stage | null = null
   let picking: Picking | null = null
   let flow: PowerFlow | null = null
+  let fx: FocusFx | null = null
+  let engine: TourEngine | null = null
+  let userSpeed: number | null = null
   let off: (() => void) | null = null
   let disposed = false
   const keys = new Map<string, () => void>() // pending key-ups
@@ -89,6 +107,16 @@ export function useMechanism(
       flow = new PowerFlow()
       flow.setParts(inst.parts)
       const byId = new Map(inst.parts.map((p) => [p.id, p]))
+      fx = new FocusFx(inst.parts, s.cutaway, s.post)
+      if (inst.tour?.length) {
+        hasTour.value = true
+        engine = new TourEngine(
+          inst.tour,
+          tourHost(inst, s),
+          onTour,
+          matchMedia('(prefers-reduced-motion: reduce)').matches,
+        )
+      }
 
       picking = new Picking(s.canvas, s.camera, () => inst.root, s.cutaway)
       picking.onHover = (hit: PickHit | null, e) => {
@@ -96,6 +124,7 @@ export function useMechanism(
         const r = s.canvas.getBoundingClientRect()
         hover.value =
           part && e && ui.labels ? { part, x: e.clientX - r.left, y: e.clientY - r.top } : null
+        fx?.setHover(part ? part.id : null)
       }
       picking.onClick = (hit) => {
         const part = hit ? (byId.get(hit.partId) ?? null) : null
@@ -114,6 +143,7 @@ export function useMechanism(
       let acc = TICK
       off = s.onFrame((dt, elapsed) => {
         if (!ui.paused) inst.update(dt * ui.speed)
+        engine?.update(dt)
         flow!.update(elapsed, inst.powerFlow?.() ?? null, s.looks.look)
         picking!.update()
         acc += dt
@@ -124,6 +154,8 @@ export function useMechanism(
       })
       refreshUi()
       s.start()
+      const hash = /^#tour(?:-(\d+))?$/.exec(location.hash)
+      if (hash && engine) engine.start(hash[1] ? Number(hash[1]) - 1 : 0)
       if (import.meta.env.DEV) (window as unknown as { __stage?: Stage }).__stage = s
       // test hook, only with ?e2e in the URL
       ;(window as unknown as { __mech?: unknown }).__mech = e2e
@@ -143,6 +175,48 @@ export function useMechanism(
     } finally {
       loading.value = false
     }
+  }
+
+  function tourHost(inst: MechanismInstance, s: Stage): TourHost {
+    return {
+      applyState: (patch, instant) => {
+        if (inst.applyTourState) inst.applyTourState(patch, instant)
+        else Object.assign(inst.state, patch)
+      },
+      getState: (key) => inst.state[key],
+      view: (v, instant) =>
+        typeof v === 'string'
+          ? s.rig.goView(v, instant)
+          : s.rig.goTo(v.position, v.target, instant),
+      focus: (ids) => fx?.setFocus(ids),
+      dim: (on) => fx?.setDim(on),
+      isolate: (ids) => fx?.setIsolate(ids),
+      caseMode: (m) => setCase(m),
+      explode: () => {},
+      timeScale: (v) => {
+        if (v === null) {
+          if (userSpeed !== null) ui.speed = userSpeed
+          userSpeed = null
+        } else {
+          userSpeed ??= ui.speed
+          ui.speed = v
+        }
+      },
+    }
+  }
+  function onTour(snap: TourSnapshot) {
+    tourUi.value = snap
+    const url = location.pathname + location.search + (snap.active ? `#tour-${snap.index + 1}` : '')
+    history.replaceState(history.state, '', url)
+  }
+  const tour = {
+    start: (i = 0) => engine?.start(i, false),
+    next: () => engine?.next(),
+    prev: () => engine?.prev(),
+    goto: (i: number) => engine?.goto(i),
+    replay: () => engine?.replay(),
+    stop: () => engine?.stop(),
+    toggle: () => (engine?.active ? engine.stop() : engine?.start(0, false)),
   }
 
   function setCase(m: CaseMode) {
@@ -165,6 +239,10 @@ export function useMechanism(
     c: () => setCase(({ cut: 'closed', closed: 'hidden', hidden: 'cut' } as const)[ui.caseMode]),
     p: () => (ui.paused = !ui.paused),
     l: () => (ui.labels = !ui.labels),
+    t: () => tour.toggle(),
+    arrowright: () => engine?.active && engine.next(),
+    arrowleft: () => engine?.active && engine.prev(),
+    escape: () => engine?.active && engine.stop(),
   }
   function onKeyDown(e: KeyboardEvent) {
     const el = e.target as HTMLElement | null
@@ -179,22 +257,34 @@ export function useMechanism(
       return
     }
     CENTRAL[k]?.()
+    if (engine?.active && (k === 'arrowright' || k === 'arrowleft')) e.preventDefault()
   }
   function onKeyUp(e: KeyboardEvent) {
     const k = e.key.toLowerCase()
     keys.get(k)?.()
     keys.delete(k)
   }
+  /** `#tour-N` typed by hand, or back/forward: follow it */
+  function onHashChange() {
+    if (!engine) return
+    const m = /^#tour(?:-(\d+))?$/.exec(location.hash)
+    if (m) engine.start(m[1] ? Number(m[1]) - 1 : 0)
+    else if (engine.active) engine.stop()
+  }
+  addEventListener('hashchange', onHashChange)
   addEventListener('keydown', onKeyDown)
   addEventListener('keyup', onKeyUp)
 
   onBeforeUnmount(() => {
     disposed = true
+    removeEventListener('hashchange', onHashChange)
     removeEventListener('keydown', onKeyDown)
     removeEventListener('keyup', onKeyUp)
     off?.()
     picking?.dispose()
     flow?.dispose()
+    fx?.dispose()
+    engine?.dispose()
     instance.value?.dispose()
     stage?.dispose()
     stage = null
@@ -214,6 +304,9 @@ export function useMechanism(
     readouts,
     chips,
     dad,
+    tourUi,
+    hasTour,
+    tour,
     mount,
     setCase,
     setLook,

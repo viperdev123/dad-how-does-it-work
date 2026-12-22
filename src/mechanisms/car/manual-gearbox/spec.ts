@@ -233,4 +233,6 @@ export const VIEWS = [
   { id: 'clutch', position: [-3.2, 2.2, 6.2], target: [-6.3, -0.2, 0] },
   { id: 'reverse', position: [5.8, 0.8, 5.0], target: [2.4, -1.3, 0.8] },
   { id: 'top', position: [-1.0, 13, 3.0], target: [-1.0, -1.2, 0] },
+  // tour only: zoomed inside the 1-2 synchro (not offered as a view button)
+  { id: 'synchro-inside', position: [-0.2, 1.1, 2.2], target: [-0.75, 0.55, 0], tourOnly: true },
 ] as const

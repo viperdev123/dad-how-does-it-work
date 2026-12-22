@@ -20,6 +20,8 @@ export interface CameraView {
   labelKey: string
   position: [number, number, number]
   target: [number, number, number]
+  /** only reachable from a tour, not offered as a button */
+  tourOnly?: boolean
 }
 
 /** Narrow screens pull the camera back so everything stays in view (SPEC §6.3). */
@@ -41,7 +43,7 @@ export class CameraRig {
   ) {
     this.controls = new CameraControls(camera, dom)
     this.controls.smoothTime = 0.35
-    this.controls.minDistance = 3
+    this.controls.minDistance = 1.5 // the zoomed-in synchro view sits ~2.3 from its target
     this.controls.maxDistance = 40
   }
 
@@ -56,6 +58,12 @@ export class CameraRig {
     const p = viewPosition(v, this.camera.aspect || 1.5)
     const [tx, ty, tz] = v.target
     void this.controls.setLookAt(p.x, p.y, p.z, tx, ty, tz, !(instant || this.reduced.matches))
+  }
+
+  /** fly to an arbitrary pose (tour steps can carry their own camera) */
+  goTo(position: [number, number, number], target: [number, number, number], instant = false) {
+    const p = viewPosition({ id: '', labelKey: '', position, target }, this.camera.aspect || 1.5)
+    void this.controls.setLookAt(p.x, p.y, p.z, ...target, !(instant || this.reduced.matches))
   }
 
   update(dt: number) {

@@ -59,6 +59,19 @@
       "case": "case",
       "pause": "pause",
       "labels": "labels"
+    },
+    "tour": {
+      "label": "Tour",
+      "start": "Start the tour",
+      "next": "Next",
+      "prev": "Back",
+      "replay": "Replay",
+      "skip": "Skip",
+      "exit": "Free play",
+      "finish": "Free play",
+      "step": "Step {n} of {total}",
+      "kid": "Kid:",
+      "progress": "Tour progress"
     }
   },
   "notFound": {

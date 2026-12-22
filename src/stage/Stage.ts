@@ -4,11 +4,14 @@ import { CameraRig } from './camera'
 import { Cutaway } from './cutaway'
 import { LookSystem } from './looks'
 import { AdaptiveDpr } from './dpr'
+import { PostFx } from './post'
 
 export interface StageOptions {
   mode?: 'full' | 'showcase' | 'thumbnail'
   /** tests only: lets canvas pixels be read back */
   preserveDrawingBuffer?: boolean
+  /** skip post-processing (no outline) */
+  noPost?: boolean
 }
 
 export type FrameCallback = (dt: number, elapsed: number) => void
@@ -34,6 +37,8 @@ export class Stage {
   readonly cutaway = new Cutaway()
   readonly rig: CameraRig
   readonly mode: NonNullable<StageOptions['mode']>
+  /** outline + tone-mapping chain; null on phones */
+  readonly post: PostFx | null
 
   private callbacks = new Set<FrameCallback>()
   private last = 0
@@ -80,8 +85,16 @@ export class Stage {
     this.rim.position.set(-8, 3, -6)
     this.scene.add(this.key, this.rim)
 
-    this.looks = new LookSystem({ renderer: this.renderer, key: this.key, rim: this.rim })
+    this.post = opts.noPost || mobile ? null : new PostFx(this.renderer, this.scene, this.camera)
+    if (this.post) this.renderer.toneMapping = THREE.NoToneMapping // done by the composer
+    this.looks = new LookSystem({
+      setExposure: (v) =>
+        this.post ? (this.post.exposure = v) : (this.renderer.toneMappingExposure = v),
+      key: this.key,
+      rim: this.rim,
+    })
     this.looks.onChange((look) => {
+      this.post?.setColor(look === 'studio' ? 0xff6a1a : 0xff4f00)
       this.cutaway.translucentWhenClosed = look === 'blueprint'
       this.cutaway.apply()
     })
@@ -171,6 +184,7 @@ export class Stage {
       if (mat) for (const x of Array.isArray(mat) ? mat : [mat]) x.dispose()
     })
     this.scene.clear()
+    this.post?.dispose()
     this.envTarget.dispose()
     this.renderer.dispose()
     this.renderer.forceContextLoss()

@@ -74,6 +74,25 @@ export function requestGear(s: GearboxState, g: Gear) {
   s.autoClutch = true
 }
 
+/** Jump to a gear with the speeds already settled (tour steps must open from any state). */
+export function setGear(s: GearboxState, g: Gear) {
+  s.target = s.engaged = g
+  s.autoClutch = false
+  s.hold = false
+  s.clutch = 0
+  s.syncing = false
+  for (const k of SYNC_IDS) s.syncPos[k] = 0
+  if (g === 'N') {
+    s.wOut = 0
+    s.wIn = rpmToW(s.rpm)
+    return
+  }
+  const [k, d] = GEAR_SYNC[g]
+  s.syncPos[k] = d
+  s.wOut = rpmToW(s.rpm) / ratioOf(g)
+  s.wIn = s.wOut * ratioOf(g)
+}
+
 /** One physics step. Keep dt <= MODEL.maxStep (use `advance` for larger steps). */
 export function step(s: GearboxState, dt: number) {
   const pressing = s.hold || s.autoClutch

@@ -141,6 +141,64 @@
     "synchro": "Synchro 1-2",
     "clutch": "Clutch",
     "reverse": "Reverse gear",
-    "top": "Top view"
+    "top": "Top view",
+    "synchro-inside": "Inside the synchro"
+  },
+  "tour": {
+    "s1": {
+      "title": "Why a car needs gears",
+      "kid": "Dad, why does a car even need gears?",
+      "dad": "An engine only feels strong in a certain rev range — like pedalling a bike: spin too fast or too slow and you've got nothing.",
+      "dad2": "Gears translate engine speed into what the wheels need: pulling power to start, speed to cruise.",
+      "detail": "A typical engine makes its peak torque at roughly 1,500–4,500 rpm, and power = torque × angular speed."
+    },
+    "s2": {
+      "title": "Three shafts",
+      "dad": "Let's cut it open. Three shafts: one takes power from the engine, the one underneath is the countershaft, and the last one sends power out to the wheels."
+    },
+    "s3": {
+      "title": "Gears that spin freely",
+      "kid": "The gears are spinning, so why doesn't the car move?",
+      "dad": "These gears just ride on the shaft — like a wheel with the nuts not done up. They're always spinning, but the output shaft stays still.",
+      "detail": "Every gear is always meshed with the countershaft (constant mesh) and rides on needle bearings."
+    },
+    "s4": {
+      "title": "The clutch",
+      "kid": "So why do I have to press the clutch?",
+      "dad": "The clutch disc is clamped against the flywheel. Press the pedal and the pressure plate backs off, freeing the disc — the engine's power stops right here.",
+      "dad2": "See? The flywheel keeps spinning, but the disc slows down."
+    },
+    "s5": {
+      "title": "Engaging first gear",
+      "dad": "The fork pushes the synchro sleeve toward first gear; it slides over the little teeth on the gear's side. Now gear and shaft are locked.",
+      "dad2": "The orange glow is the path power takes: engine, down to the countershaft, up through first gear, out to the wheels."
+    },
+    "s6": {
+      "title": "Inside the synchro",
+      "kid": "What if the gears spin at different speeds?",
+      "dad": "You'd get a horrible grind! That's why there's a brass ring in between — it rubs on a cone on the gear until both spin at the same speed, and only then can the sleeve slide through.",
+      "detail": "The synchro (blocker) ring is brass, with a finely grooved cone that cuts through the oil film. Its teeth are chamfered so the sleeve can't pass until friction has matched the speeds."
+    },
+    "s7": {
+      "title": "Shifting up, 2 to 5",
+      "dad": "The higher the gear, the smaller the gear on the output shaft — wheels spin faster, with less push.",
+      "dad2": "Fourth is special: the sleeve locks the input straight to the output, one-to-one.",
+      "dad3": "In fifth the output actually spins faster than the engine — relaxed and thrifty on the highway."
+    },
+    "s8": {
+      "title": "Reverse",
+      "kid": "So how does it go backwards? The engine only turns one way, doesn't it?",
+      "dad": "Right — so there's a third gear in the middle. Two meshing gears turn opposite ways; add one more and the direction flips.",
+      "dad2": "These have straight teeth, not angled ones like the others — that's the whine you hear when reversing."
+    },
+    "s9": {
+      "title": "Summary",
+      "dad": "So: the gears are always turning, the clutch cuts the power for a moment, the synchro matches speeds, and the sleeve picks which gear to lock.",
+      "dad2": "Now you try shifting."
+    },
+    "hint": {
+      "holdClutch": "Try holding the clutch button",
+      "shift1": "Try shifting into first"
+    }
   }
 }
