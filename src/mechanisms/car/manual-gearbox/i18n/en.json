@@ -1,0 +1,146 @@
+{
+  "name": "5-speed manual gearbox",
+  "blurb": "The gears always spin; the synchro sleeve picks which one locks on",
+  "part": {
+    "crank": {
+      "name": "Crankshaft end",
+      "desc": "Power arrives from the engine right here"
+    },
+    "fly": {
+      "name": "Flywheel & ring gear",
+      "desc": "Bolted to the crankshaft, it spins with the engine all the time. Its rim is the starter ring gear."
+    },
+    "cover": {
+      "name": "Clutch cover & diaphragm spring",
+      "desc": "The spring squeezes the clutch disc tight against the flywheel"
+    },
+    "pplate": {
+      "name": "Pressure plate",
+      "desc": "Backs off when you press the pedal, freeing the clutch disc"
+    },
+    "disc": {
+      "name": "Clutch disc",
+      "desc": "Friction lining clamped between flywheel and pressure plate; it feeds the input shaft"
+    },
+    "relbrg": {
+      "name": "Release bearing",
+      "desc": "Press the pedal and this pushes on the diaphragm spring fingers"
+    },
+    "inShaft": {
+      "name": "Input shaft",
+      "desc": "Takes power from the clutch disc"
+    },
+    "inGear": {
+      "name": "Input (drive) gear, 25 teeth",
+      "desc": "Sits on the input shaft, always meshed with the countershaft"
+    },
+    "cs": {
+      "name": "Countershaft",
+      "desc": "Every gear on this shaft is fixed to it, so they all spin together"
+    },
+    "csGear": {
+      "name": "Countershaft gear",
+      "desc": "Fixed to the countershaft, always meshed with a gear on the main shaft"
+    },
+    "mainGear": {
+      "name": "Gear (free-running)",
+      "desc": "Spins freely on the output shaft until the synchro sleeve slides over and locks it"
+    },
+    "dog": {
+      "name": "Dog teeth",
+      "desc": "Little teeth beside the gear; the synchro sleeve slips over them to lock on"
+    },
+    "sleeve": {
+      "name": "Synchro sleeve",
+      "desc": "Slides left and right with the fork to lock a gear to the output shaft"
+    },
+    "hub": {
+      "name": "Synchro hub",
+      "desc": "Splined to the output shaft; the sleeve slides along this hub"
+    },
+    "blocker": {
+      "name": "Blocker (baulk) ring, brass",
+      "desc": "Rubs on the gear's cone to match speeds first — only then can the sleeve slide through"
+    },
+    "fork": {
+      "name": "Shift fork & rail",
+      "desc": "The shift lever pushes the rail; the fork carries the sleeve along"
+    },
+    "idler": {
+      "name": "Reverse idler gear",
+      "desc": "A third gear in the chain that flips the direction of rotation"
+    },
+    "mainShaft": {
+      "name": "Output (main) shaft",
+      "desc": "Carries power on to the driveshaft and the wheels"
+    },
+    "flange": {
+      "name": "Output flange",
+      "desc": "Where the driveshaft bolts on"
+    },
+    "case": {
+      "name": "Gearbox case",
+      "desc": "Wraps everything and holds the gear oil"
+    },
+    "bell": {
+      "name": "Bell housing",
+      "desc": "Covers the clutch and bolts the gearbox to the engine"
+    },
+    "brg": {
+      "name": "Ball bearing",
+      "desc": "Lets the shaft turn smoothly"
+    }
+  },
+  "dad": {
+    "1": "First: a small countershaft gear turns the big 42-tooth gear. Speed drops about 3.6 times but torque rises about 3.6 times, perfect for pulling away.",
+    "2": "Second: the two gears are closer in size, so speed drops less. The car goes faster, with a bit less push.",
+    "3": "Third: nearly even now. The engine turns 1.3 times for one turn of the output (before the final drive).",
+    "4": "Fourth is direct drive: the sleeve locks the input shaft straight to the output shaft, 1:1. The countershaft just tags along.",
+    "5": "Fifth is overdrive: a big gear turns a small one, so the output spins faster than the engine. Thrifty on the highway.",
+    "N": "Neutral: every gear still spins with the engine, but none is locked to the output shaft, so the car goes nowhere.",
+    "shift": "Clutch in first! The disc lets go of the flywheel, and only then does the fork slide the sleeve toward the new gear.",
+    "sync": "The brass ring is rubbing to make the gear and the shaft spin at the same speed, so it locks without a grind.",
+    "R": "Reverse: a third gear sits in the middle and flips the direction. These are straight-cut gears, which is why they whine.",
+    "highRpm": "Revs are high now. Try shifting up.",
+    "stopFirst": "Stop the car first. The synchro has to brake the shaft to a standstill."
+  },
+  "ctrl": {
+    "shifter": "H-pattern shifter",
+    "shifterTitle": "Shift (drag the knob or tap a number)",
+    "clutch": "Press clutch",
+    "clutchHint": "Hold, or press Space",
+    "rpm": "Engine speed"
+  },
+  "readout": {
+    "gear": "Gear",
+    "ratio": "Gear ratio",
+    "rpm": "Engine rpm",
+    "outRpm": "Output shaft rpm",
+    "torque": "Torque multiplied",
+    "speed": "Car speed (km/h)",
+    "reverse": "Rev",
+    "inRpm": "Input shaft rpm",
+    "csRpm": "Countershaft rpm",
+    "formula": "Ratio formula",
+    "syncDelta": "Speed the blocker must remove",
+    "neutral": "Neutral: no gear is locked to the output shaft",
+    "direct": "Direct drive: input shaft locked to output shaft"
+  },
+  "status": {
+    "clutch": "Clutch pressed",
+    "syncing": "Synchro matching speeds",
+    "shifting": "Shifting…"
+  },
+  "shortcut": {
+    "gear": "Change gear",
+    "clutch": "Clutch (hold)",
+    "rpm": "Engine speed ±250"
+  },
+  "view": {
+    "overview": "Overview",
+    "synchro": "Synchro 1-2",
+    "clutch": "Clutch",
+    "reverse": "Reverse gear",
+    "top": "Top view"
+  }
+}
