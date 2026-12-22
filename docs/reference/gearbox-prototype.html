@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="th" data-look="studio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dad, How Does It Work? — เกียร์ธรรมดา 5 สปีด (ต้นแบบ)</title>
+    <meta
+      name="claude:search"
+      content="Interactive 3D prototype of a 5-speed manual car gearbox with reverse, built entirely from code. Drag the H-pattern shifter, hold the clutch, change engine RPM and watch synchro sleeves, shift forks and helical gears move while the power path glows. Switch between a dark studio look and a light blueprint look, cut the case open and hover parts for Thai explanations. A how-it-works mechanism explainer."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #111317;
+        --bg2: #1b1f26;
+        --panel: #171a20;
+        --line: #2a2f38;
+        --ink: #eef0f3;
+        --mute: #9aa3ad;
+        --acc: #ff6a1a;
+        --chip: #232831;
+        color-scheme: dark;
+      }
+      [data-look='blueprint'] {
+        --bg: #e8eef6;
+        --bg2: #f6f9fc;
+        --panel: #ffffff;
+        --line: #d3dce8;
+        --ink: #15202d;
+        --mute: #5b6878;
+        --acc: #ff4f00;
+        --chip: #eef3f9;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 'IBM Plex Sans Thai',
+          system-ui,
+          sans-serif;
+        overflow: hidden;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--acc);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      .app {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 352px;
+        grid-template-rows: auto minmax(0, 1fr);
+        height: 100dvh;
+      }
+      header {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .logo b {
+        font:
+          600 19px/1.1 Mitr,
+          sans-serif;
+        display: block;
+      }
+      .logo small {
+        font-size: 13px;
+        color: var(--mute);
+        display: block;
+      }
+      .crumb {
+        margin-inline-start: auto;
+        font-size: 14px;
+        color: var(--mute);
+        text-align: end;
+      }
+      .crumb strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .tag {
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 99px;
+        background: var(--acc);
+        color: #fff;
+        margin-inline-start: 6px;
+        vertical-align: 2px;
+      }
+      @media (max-width: 900px) {
+        .app {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto 58dvh minmax(0, 1fr);
+        }
+        body {
+          overflow: auto;
+        }
+        .crumb small {
+          display: none;
+        }
+      }
+      @media (max-width: 520px) {
+        .crumb {
+          display: none;
+        }
+      }
+    </style>
+    <div class="app">
+      <header>
+        <a class="logo" href="#" aria-label="Dad, How Does It Work?">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M20 3l3 4.2 5-1.4.6 5.2 4.8 2-2.4 4.6 2.4 4.6-4.8 2-.6 5.2-5-1.4L20 37l-3-4.2-5 1.4-.6-5.2-4.8-2 2.4-4.6-2.4-4.6 4.8-2 .6-5.2 5 1.4z"
+              fill="var(--acc)"
+            />
+            <circle cx="20" cy="20" r="8.5" fill="var(--panel)" />
+            <text
+              x="20"
+              y="25"
+              text-anchor="middle"
+              font-family="Mitr"
+              font-weight="600"
+              font-size="14"
+              fill="var(--ink)"
+            >
+              ?
+            </text>
+          </svg>
+          <span><b>Dad, How Does It Work?</b><small>พ่อ อันนี้ทำงานยังไง?</small></span>
+        </a>
+        <div class="crumb">
+          <small>รถยนต์ ›</small> <strong>เกียร์ธรรมดา 5 สปีด</strong><span class="tag">ต้นแบบ</span>
+        </div>
+      </header>
+
+      <style>
+        .stage {
+          position: relative;
+          overflow: hidden;
+          background: radial-gradient(120% 90% at 40% 35%, #252a33 0%, #111317 70%);
+        }
+        [data-look='blueprint'] .stage {
+          background-color: #eef3f9;
+          background-image:
+            linear-gradient(#d6e0ec 1px, transparent 1px),
+            linear-gradient(90deg, #d6e0ec 1px, transparent 1px),
+            linear-gradient(#e3eaf3 1px, transparent 1px),
+            linear-gradient(90deg, #e3eaf3 1px, transparent 1px);
+          background-size:
+            120px 120px,
+            120px 120px,
+            24px 24px,
+            24px 24px;
+        }
+        #cv {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          display: block;
+          touch-action: none;
+        }
+        .load {
+          position: absolute;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          color: var(--mute);
+          font-size: 15px;
+          text-align: center;
+          padding: 20px;
+        }
+        .dad {
+          position: absolute;
+          left: 16px;
+          bottom: 16px;
+          max-width: min(520px, calc(100% - 32px));
+          background: var(--panel);
+          border: 1px solid var(--line);
+          border-radius: 16px 16px 16px 4px;
+          padding: 12px 16px;
+          box-shadow: 0 10px 30px #0004;
+          font-size: 15px;
+        }
+        .dad b {
+          color: var(--acc);
+          font-weight: 600;
+          margin-inline-end: 6px;
+        }
+        .status {
+          position: absolute;
+          left: 16px;
+          top: 14px;
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .status span {
+          font-size: 13px;
+          padding: 4px 10px;
+          border-radius: 99px;
+          background: var(--panel);
+          border: 1px solid var(--line);
+        }
+        .status .hot {
+          background: var(--acc);
+          border-color: var(--acc);
+          color: #fff;
+        }
+        .tip {
+          position: absolute;
+          pointer-events: none;
+          background: var(--panel);
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          padding: 8px 12px;
+          font-size: 14px;
+          max-width: 260px;
+          box-shadow: 0 8px 24px #0005;
+          display: none;
+        }
+        .tip b {
+          display: block;
+          font-weight: 600;
+        }
+        .tip span {
+          color: var(--mute);
+          font-size: 13px;
+        }
+        .views {
+          position: absolute;
+          right: 14px;
+          top: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .views button {
+          background: var(--panel);
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          padding: 6px 12px;
+          font-size: 13px;
+          cursor: pointer;
+          min-height: 36px;
+          text-align: start;
+        }
+        .views button:hover {
+          border-color: var(--acc);
+        }
+        @media (max-width: 900px) {
+          .dad {
+            font-size: 14px;
+            bottom: 10px;
+            left: 10px;
+            padding: 9px 12px;
+          }
+          .views {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            max-width: 60%;
+          }
+        }
+      </style>
+      <main class="stage" id="stage">
+        <canvas id="cv" aria-label="ภาพ 3 มิติของชุดเกียร์ธรรมดา"></canvas>
+        <div class="load" id="load">กำลังสร้างเฟืองทีละซี่…</div>
+        <div class="status" id="status"></div>
+        <div class="views" id="views" aria-label="มุมกล้อง"></div>
+        <div class="dad" id="dad" aria-live="polite">
+          <b>พ่อ:</b><span id="dadTxt">ลองลากคันเกียร์ทางขวาดูสิ เดี๋ยวพ่อเล่าให้ฟังว่าข้างในเกิดอะไรขึ้น</span>
+        </div>
+        <div class="tip" id="tip"></div>
+      </main>
+
+      <style>
+        aside {
+          background: var(--panel);
+          border-inline-start: 1px solid var(--line);
+          overflow: auto;
+          padding: 16px 18px 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+        }
+        aside h2 {
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--mute);
+          margin: 0 0 8px;
+        }
+        .read {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .read div {
+          background: var(--chip);
+          border-radius: 12px;
+          padding: 8px 12px;
+        }
+        .read small {
+          display: block;
+          color: var(--mute);
+          font-size: 13px;
+        }
+        .read output {
+          font:
+            600 22px/1.2 'IBM Plex Sans Thai',
+            sans-serif;
+          font-variant-numeric: tabular-nums;
+        }
+        .read .big {
+          grid-column: 1/-1;
+          display: flex;
+          align-items: baseline;
+          gap: 14px;
+        }
+        .read .big output {
+          font:
+            600 44px/1 Mitr,
+            sans-serif;
+          color: var(--acc);
+        }
+        .teeth {
+          font-size: 13px;
+          color: var(--mute);
+          margin-top: 6px;
+        }
+        .shift {
+          display: flex;
+          gap: 14px;
+          align-items: center;
+        }
+        #gate {
+          width: 200px;
+          height: 170px;
+          flex: none;
+          touch-action: none;
+          cursor: grab;
+          user-select: none;
+        }
+        #gate text {
+          font:
+            600 16px Mitr,
+            sans-serif;
+          fill: var(--ink);
+          cursor: pointer;
+        }
+        .clutch {
+          flex: 1;
+          min-height: 120px;
+          border-radius: 16px;
+          border: 2px solid var(--line);
+          background: var(--chip);
+          cursor: pointer;
+          font-weight: 600;
+          touch-action: none;
+          user-select: none;
+          -webkit-user-select: none;
+        }
+        .clutch small {
+          display: block;
+          font-weight: 400;
+          color: var(--mute);
+          font-size: 13px;
+        }
+        .clutch.on {
+          background: var(--acc);
+          border-color: var(--acc);
+          color: #fff;
+        }
+        .clutch.on small {
+          color: #fff;
+        }
+        .row {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          font-size: 14px;
+        }
+        .row output {
+          font-variant-numeric: tabular-nums;
+          color: var(--mute);
+        }
+        input[type='range'] {
+          width: 100%;
+          accent-color: var(--acc);
+          height: 32px;
+        }
+        .seg {
+          display: flex;
+          background: var(--chip);
+          border-radius: 12px;
+          padding: 3px;
+          gap: 3px;
+        }
+        .seg button {
+          flex: 1;
+          border: 0;
+          background: transparent;
+          border-radius: 9px;
+          padding: 8px 6px;
+          font-size: 14px;
+          cursor: pointer;
+          min-height: 40px;
+        }
+        .seg button[aria-pressed='true'] {
+          background: var(--panel);
+          box-shadow: 0 1px 4px #0003;
+          font-weight: 600;
+        }
+        .grp {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .chk {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 15px;
+          min-height: 40px;
+          cursor: pointer;
+        }
+        .chk input {
+          width: 20px;
+          height: 20px;
+          accent-color: var(--acc);
+        }
+        .keys {
+          font-size: 13px;
+          color: var(--mute);
+          line-height: 1.7;
+        }
+        kbd {
+          font:
+            12px/1 ui-monospace,
+            monospace;
+          border: 1px solid var(--line);
+          border-radius: 5px;
+          padding: 2px 5px;
+          background: var(--chip);
+        }
+        @media (max-width: 900px) {
+          aside {
+            border: 0;
+            border-top: 1px solid var(--line);
+          }
+        }
+      </style>
+      <aside aria-label="แผงควบคุม">
+        <section>
+          <div class="read">
+            <div class="big">
+              <output id="oGear">N</output
+              ><span><small>อัตราทด</small><output id="oRatio">–</output></span>
+            </div>
+            <div><small>รอบเครื่อง</small><output id="oRpm">0</output></div>
+            <div><small>รอบเพลาขาออก</small><output id="oOut">0</output></div>
+            <div><small>แรงบิดเพิ่มขึ้น</small><output id="oTq">–</output></div>
+            <div><small>ความเร็วรถ (km/h)</small><output id="oKmh">0</output></div>
+          </div>
+          <div class="teeth" id="oTeeth">เกียร์ว่าง: ไม่มีเฟืองไหนล็อกกับเพลาขาออก</div>
+        </section>
+
+        <section>
+          <h2>เปลี่ยนเกียร์ (ลากหัวเกียร์ หรือกดตัวเลข)</h2>
+          <div class="shift">
+            <svg id="gate" viewBox="0 0 200 170" role="group" aria-label="คันเกียร์ตัว H">
+              <g stroke="var(--line)" stroke-width="14" stroke-linecap="round" fill="none">
+                <path d="M30 85H170M30 25V145M100 25V145M170 25V145" />
+              </g>
+              <g id="gLabels"></g>
+              <circle
+                id="knob"
+                cx="100"
+                cy="85"
+                r="15"
+                fill="var(--acc)"
+                stroke="var(--panel)"
+                stroke-width="3"
+              />
+            </svg>
+            <button class="clutch" id="clutch" aria-pressed="false">
+              เหยียบคลัตช์<small>กดค้างไว้ หรือ Space</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="grp">
+          <div class="row">
+            <label for="rpm">รอบเครื่องยนต์</label><output id="rpmV">1,500 rpm</output>
+          </div>
+          <input type="range" id="rpm" min="800" max="6000" step="50" value="1500" />
+          <div class="row">
+            <label for="spd">ความเร็วแอนิเมชัน</label><output id="spdV">0.5×</output>
+          </div>
+          <input type="range" id="spd" min="0.05" max="1" step="0.05" value="0.5" />
+          <button
+            class="seg"
+            id="pause"
+            style="justify-content: center; border: 0; cursor: pointer; min-height: 40px"
+          >
+            หยุดชั่วคราว
+          </button>
+        </section>
+
+        <section class="grp">
+          <h2>เสื้อเกียร์</h2>
+          <div class="seg" id="caseSeg">
+            <button data-v="cut" aria-pressed="true">ผ่าครึ่ง</button
+            ><button data-v="closed" aria-pressed="false">ปิด</button
+            ><button data-v="hidden" aria-pressed="false">ซ่อน</button>
+          </div>
+          <label class="chk"><input type="checkbox" id="flow" checked />ไฮไลต์เส้นทางกำลัง</label>
+          <label class="chk"><input type="checkbox" id="lbl" checked />ชี้ที่ชิ้นส่วนเพื่อดูชื่อ</label>
+        </section>
+
+        <section class="grp">
+          <h2>สไตล์ภาพ (ให้เลือก)</h2>
+          <div class="seg" id="lookSeg">
+            <button data-v="studio" aria-pressed="true">ก · Studio มืด</button
+            ><button data-v="blueprint" aria-pressed="false">ข · Blueprint สว่าง</button>
+          </div>
+        </section>
+
+        <p class="keys">
+          <kbd>1</kbd>–<kbd>5</kbd> <kbd>R</kbd> <kbd>N</kbd> เปลี่ยนเกียร์ · <kbd>Space</kbd> คลัตช์ ·
+          <kbd>C</kbd> เสื้อเกียร์ · ลากเพื่อหมุนกล้อง เลื่อนล้อเพื่อซูม<br />อัตราทดเป็นค่าทั่วไป ไม่อิงรถรุ่นใด · เฟืองท้าย
+          4.1 · ยาง 205/55R16
+        </p>
+      </aside>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module">
+      import * as THREE from 'three'
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+
+      const $ = (id) => document.getElementById(id)
+      const TAU = Math.PI * 2
+
+      // ---------- spec: tooth counts chosen so every pair shares one centre distance ----------
+      const A = 2.6 // centre distance main ↔ countershaft
+      const M = (2 * A) / 57 // module (every pair sums to 57 teeth)
+      const HELIX = THREE.MathUtils.degToRad(22)
+      const Z_IN = 25,
+        Z_CSIN = 32,
+        K = Z_CSIN / Z_IN
+      const GEARS = {
+        // x = axial position, zm main gear, zc countershaft gear
+        3: { x: -2.3, zm: 29, zc: 28, w: 0.42, sync: 's34', dir: +1 },
+        2: { x: -1.3, zm: 35, zc: 22, w: 0.48, sync: 's12', dir: -1 },
+        1: { x: 0.2, zm: 42, zc: 15, w: 0.58, sync: 's12', dir: +1 },
+        5: { x: 1.2, zm: 22, zc: 35, w: 0.4, sync: 's5R', dir: -1 },
+        R: { x: 2.5, zm: 34, zc: 13, w: 0.42, sync: 's5R', dir: +1, spur: true },
+      }
+      const Z_IDLER = 18
+      const RATIO = {
+        1: (K * 42) / 15,
+        2: (K * 35) / 22,
+        3: (K * 29) / 28,
+        4: 1,
+        5: (K * 22) / 35,
+        R: (-K * 34) / 13,
+      }
+      const SYNCS = {
+        s34: { x: -2.95, w: 0.5 },
+        s12: { x: -0.6, w: 0.55 },
+        s5R: { x: 1.85, w: 0.5 },
+      }
+      const GEAR_SYNC = {
+        1: ['s12', 1],
+        2: ['s12', -1],
+        3: ['s34', 1],
+        4: ['s34', -1],
+        5: ['s5R', -1],
+        R: ['s5R', 1],
+      }
+      const TRAVEL = 0.17,
+        FINAL = 4.1,
+        TIRE_C = (Math.PI * (16 * 25.4 + 2 * 205 * 0.55)) / 1000
+      const IDLER = (() => {
+        const d1 = (M * (34 + Z_IDLER)) / 2,
+          d2 = (M * (13 + Z_IDLER)) / 2
+        const y = (d2 * d2 - d1 * d1 - A * A) / (2 * A)
+        return { y, z: Math.sqrt(d1 * d1 - y * y) }
+      })()
+
+      const LABELS = {
+        fly: ['ล้อช่วยแรง', 'ติดกับเพลาข้อเหวี่ยง หมุนตามเครื่องยนต์ตลอดเวลา ขอบนอกคือเฟืองสตาร์ท'],
+        cover: ['ฝาครอบคลัตช์และสปริงไดอะแฟรม', 'สปริงจานบีบให้จานคลัตช์ติดแน่นกับล้อช่วยแรง'],
+        pplate: ['แผ่นกดคลัตช์', 'ถอยออกเมื่อเหยียบคลัตช์ จานคลัตช์จึงเป็นอิสระ'],
+        disc: ['จานคลัตช์', 'ผ้าคลัตช์ถูกบีบระหว่างล้อช่วยแรงกับแผ่นกด ส่งกำลังเข้าเพลาขาเข้า'],
+        relbrg: ['ลูกปืนกดคลัตช์', 'เหยียบคลัตช์แล้วตัวนี้จะดันนิ้วสปริงไดอะแฟรม'],
+        inShaft: ['เพลาขาเข้า', 'รับกำลังจากจานคลัตช์'],
+        inGear: ['เฟืองขับ 25 ฟัน', 'อยู่บนเพลาขาเข้า ขบกับเพลารองตลอดเวลา'],
+        cs: ['เพลารอง', 'เฟืองทุกตัวบนเพลานี้ยึดตาย หมุนพร้อมกันหมด'],
+        csGear: ['เฟืองบนเพลารอง', 'ยึดตายกับเพลารอง ขบกับเฟืองเกียร์ตลอดเวลา'],
+        mainGear: ['เฟืองเกียร์', 'หมุนฟรีบนเพลาขาออก จนกว่าปลอกซินโครจะเลื่อนมาล็อก'],
+        dog: ['ฟันสุนัข (dog teeth)', 'ฟันเล็ก ๆ ข้างเฟือง ปลอกซินโครสวมเข้ามาตรงนี้เพื่อล็อก'],
+        sleeve: ['ปลอกซินโคร', 'เลื่อนซ้ายขวาตามก้ามปู เพื่อล็อกเฟืองเข้ากับเพลาขาออก'],
+        hub: ['ดุมซินโคร', 'ยึดกับเพลาขาออกด้วยร่องฟัน ปลอกเลื่อนอยู่บนดุมนี้'],
+        blocker: ['แหวนซินโคร (ทองเหลือง)', 'เสียดสีกับกรวยของเฟืองให้รอบเท่ากันก่อน ปลอกถึงจะสวมเข้าได้'],
+        fork: ['ก้ามปูและแกนเลื่อน', 'คันเกียร์ดันแกนเลื่อน ก้ามปูพาปลอกซินโครเลื่อนตาม'],
+        idler: ['เฟืองคั่นกลางเกียร์ถอยหลัง', 'เฟืองตัวที่สามที่ทำให้ทิศการหมุนกลับด้าน'],
+        mainShaft: ['เพลาขาออก', 'ส่งกำลังต่อไปที่เพลากลางและล้อ'],
+        flange: ['หน้าแปลนขาออก', 'จุดต่อไปเพลากลาง'],
+        case: ['เสื้อเกียร์', 'ห่อหุ้มทุกอย่างและบรรจุน้ำมันเกียร์'],
+        bell: ['เสื้อคลัตช์', 'ครอบคลัตช์ ยึดเกียร์เข้ากับเครื่องยนต์'],
+        brg: ['ลูกปืน', 'รองรับเพลาให้หมุนลื่น'],
+        crank: ['ปลายเพลาข้อเหวี่ยง', 'กำลังมาจากเครื่องยนต์ตรงนี้'],
+      }
+
+      // ---------- renderer / scene ----------
+      const canvas = $('cv'),
+        stage = $('stage')
+      const gl = (() => {
+        try {
+          return canvas.getContext('webgl2')
+        } catch {
+          return null
+        }
+      })()
+      if (!gl) {
+        $('load').textContent =
+          'เบราว์เซอร์นี้ไม่รองรับ WebGL 2 จึงแสดงภาพ 3 มิติไม่ได้ ลองเปิดด้วย Chrome, Edge หรือ Safari รุ่นใหม่'
+        throw new Error('no webgl')
+      }
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        context: gl,
+        antialias: true,
+        alpha: true,
+      })
+      renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2))
+      renderer.toneMapping = THREE.ACESFilmicToneMapping
+      renderer.toneMappingExposure = 1.05
+      renderer.localClippingEnabled = true
+      const scene = new THREE.Scene()
+      const pmrem = new THREE.PMREMGenerator(renderer)
+      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+      scene.environment = envTex
+      const key = new THREE.DirectionalLight(0xffffff, 1.6)
+      key.position.set(4, 9, 7)
+      scene.add(key)
+      const rim = new THREE.DirectionalLight(0x9fc4ff, 0.8)
+      rim.position.set(-8, 3, -6)
+      scene.add(rim)
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200)
+      const controls = new OrbitControls(camera, canvas)
+      controls.enableDamping = true
+      controls.minDistance = 3
+      controls.maxDistance = 40
+
+      const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.0)
+
+      // ---------- materials: one per part so each can glow on its own ----------
+      const LOOKS = {
+        studio: {
+          steel: { color: 0xa9afb8, metalness: 1, roughness: 0.34 },
+          shaft: { color: 0x8a919b, metalness: 1, roughness: 0.26 },
+          dark: { color: 0x6d737c, metalness: 1, roughness: 0.35 },
+          brass: { color: 0xd4a637, metalness: 1, roughness: 0.32 },
+          friction: { color: 0x4a3c33, metalness: 0, roughness: 0.92 },
+          fork: { color: 0x7d8794, metalness: 0.8, roughness: 0.45 },
+          case: { color: 0x434a54, metalness: 0.6, roughness: 0.66 },
+        },
+        blueprint: {
+          input: 0x7b61ff,
+          counter: 0x22a699,
+          main: 0x3d7bf0,
+          output: 0x3a4657,
+          synchro: 0xf2b632,
+          fork: 0x9aa5b3,
+          clutch: 0xc4577d,
+          case: 0xffffff,
+          idler: 0x147a70,
+          brass: 0xe0a92a,
+          friction: 0x6b5446,
+        },
+      }
+      const parts = [] // every mesh that has a label / theme
+      function mat(role, group) {
+        const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide })
+        m.userData = { role, group }
+        return m
+      }
+      function part(geo, role, group, key, opts = {}) {
+        const mesh = new THREE.Mesh(geo, mat(role, group))
+        mesh.userData.key = key
+        mesh.userData.flowId = opts.flow || null
+        parts.push(mesh)
+        return mesh
+      }
+
+      // ---------- geometry builders ----------
+      const inv = (a) => Math.tan(a) - a
+      function gearShape(z, m, bore, holes = 0) {
+        const alpha = THREE.MathUtils.degToRad(20)
+        const r = (m * z) / 2,
+          rb = r * Math.cos(alpha),
+          ra = r + m,
+          rf = r - 1.25 * m
+        const psi = (Math.PI / (2 * z)) * 0.94 // half tooth angle at pitch, small backlash
+        const phi = (rx) => psi + inv(alpha) - inv(Math.acos(Math.min(1, rb / rx)))
+        const r0 = Math.max(rb, rf),
+          N = 6
+        const pts = []
+        const P = (rad, ang) =>
+          pts.push(new THREE.Vector2(rad * Math.cos(ang), rad * Math.sin(ang)))
+        for (let i = 0; i < z; i++) {
+          const c = (i * TAU) / z
+          P(rf, c - Math.PI / z) // middle of the gap
+          if (rf < rb) P(rf, c - phi(rb))
+          for (let k = 0; k <= N; k++) {
+            const rx = r0 + ((ra - r0) * k) / N
+            P(rx, c - phi(rx))
+          }
+          P(ra, c)
+          for (let k = N; k >= 0; k--) {
+            const rx = r0 + ((ra - r0) * k) / N
+            P(rx, c + phi(rx))
+          }
+          if (rf < rb) P(rf, c + phi(rb))
+        }
+        const shape = new THREE.Shape(pts)
+        const hole = new THREE.Path()
+        hole.absarc(0, 0, bore, 0, TAU, true)
+        shape.holes.push(hole)
+        if (holes) {
+          const rc = (bore + rf) / 2 + 0.04,
+            hr = (rf - bore) * 0.24
+          for (let i = 0; i < holes; i++) {
+            const h = new THREE.Path(),
+              a = (i * TAU) / holes + Math.PI / holes
+            h.absarc(rc * Math.cos(a), rc * Math.sin(a), hr, 0, TAU, true)
+            shape.holes.push(h)
+          }
+        }
+        return { shape, r, ra, rf }
+      }
+      // extrude a gear along +X, centred on x=0; hand = +1/-1 helix, 0 = spur
+      function gearGeo(z, m, width, bore, hand = 0, holes = 0) {
+        const { shape, r } = gearShape(z, m, bore, holes)
+        const g = new THREE.ExtrudeGeometry(shape, {
+          depth: width,
+          steps: hand ? 6 : 1,
+          bevelEnabled: false,
+          curveSegments: 24,
+        })
+        g.translate(0, 0, -width / 2)
+        if (hand) {
+          const p = g.attributes.position,
+            k = (hand * Math.tan(HELIX)) / r
+          for (let i = 0; i < p.count; i++) {
+            const x = p.getX(i),
+              y = p.getY(i),
+              zz = p.getZ(i),
+              t = zz * k,
+              c = Math.cos(t),
+              s = Math.sin(t)
+            p.setXY(i, x * c - y * s, x * s + y * c)
+          }
+          g.computeVertexNormals()
+        }
+        g.rotateY(Math.PI / 2)
+        return g
+      }
+      const cylX = (r, len, seg = 40) =>
+        new THREE.CylinderGeometry(r, r, len, seg).rotateZ(Math.PI / 2)
+      const ringX = (ri, ro, w, seg = 56) => {
+        const pts = [
+          [ri, -w / 2],
+          [ro, -w / 2],
+          [ro, w / 2],
+          [ri, w / 2],
+          [ri, -w / 2],
+        ].map(([a, b]) => new THREE.Vector2(a, b))
+        return new THREE.LatheGeometry(pts, seg).rotateZ(-Math.PI / 2)
+      }
+      const latheX = (pts, seg = 64) =>
+        new THREE.LatheGeometry(
+          pts.map(([a, b]) => new THREE.Vector2(a, b)),
+          seg,
+        ).rotateZ(-Math.PI / 2)
+      function bearing(ri) {
+        const g = new THREE.Group()
+        g.add(part(ringX(ri + 0.2, ri + 0.32, 0.16), 'dark', 'output', 'brg'))
+        g.add(part(ringX(ri, ri + 0.08, 0.16), 'dark', 'output', 'brg'))
+        const ball = new THREE.SphereGeometry(0.062, 12, 8)
+        const balls = new THREE.InstancedMesh(ball, mat('steel', 'output'), 10)
+        balls.userData.key = 'brg'
+        parts.push(balls)
+        const d = new THREE.Object3D()
+        for (let i = 0; i < 10; i++) {
+          const a = (i * TAU) / 10
+          d.position.set(0, (ri + 0.14) * Math.cos(a), (ri + 0.14) * Math.sin(a))
+          d.updateMatrix()
+          balls.setMatrixAt(i, d.matrix)
+        }
+        g.add(balls)
+        return g
+      }
+
+      // ---------- build the gearbox ----------
+      const root = new THREE.Group()
+      scene.add(root)
+      const engine = new THREE.Group(),
+        input = new THREE.Group(),
+        cs = new THREE.Group(),
+        main = new THREE.Group()
+      cs.position.y = -A
+      root.add(engine, input, cs, main)
+      const freeGears = {} // main-shaft gears that spin freely
+      let idler
+
+      // engine side: crank stub, flywheel with starter ring, clutch cover, pressure plate, diaphragm fingers
+      engine.add(part(cylX(0.42, 0.5), 'dark', 'clutch', 'crank').translateX(-7.25))
+      const fly = part(cylX(2.3, 0.28, 72), 'steel', 'clutch', 'fly', { flow: 'fly' })
+      fly.position.x = -6.82
+      engine.add(fly)
+      const ring = part(gearGeo(118, (2 * 2.52) / 120, 0.2, 2.25), 'dark', 'clutch', 'fly', {
+        flow: 'fly',
+      })
+      ring.position.x = -6.86
+      engine.add(ring)
+      {
+        const bolt = cylX(0.07, 0.08, 10)
+        for (let i = 0; i < 6; i++) {
+          const b = part(bolt, 'dark', 'clutch', 'fly')
+          const a = (i * TAU) / 6
+          b.position.set(-7.0, 0.7 * Math.cos(a), 0.7 * Math.sin(a))
+          engine.add(b)
+        }
+      }
+      const pplate = part(ringX(0.95, 1.75, 0.14), 'steel', 'clutch', 'pplate', { flow: 'fly' })
+      engine.add(pplate)
+      const cover = part(
+        latheX(
+          [
+            [2.05, -6.66],
+            [2.05, -6.5],
+            [1.95, -6.36],
+            [1.25, -6.16],
+            [1.12, -6.12],
+          ].map(([r, x]) => [r, x]),
+        ),
+        'dark',
+        'clutch',
+        'cover',
+        { flow: 'fly' },
+      )
+      cover.material.side = THREE.DoubleSide
+      engine.add(cover)
+      const fingers = new THREE.Group()
+      engine.add(fingers)
+      {
+        const fg = new THREE.BoxGeometry(0.035, 0.62, 0.14)
+        for (let i = 0; i < 18; i++) {
+          const f = part(fg, 'steel', 'clutch', 'cover')
+          const piv = new THREE.Group()
+          piv.rotation.x = (i * TAU) / 18
+          f.position.y = 0.78
+          piv.add(f)
+          fingers.add(piv)
+        }
+      }
+
+      // input: clutch disc, shaft, drive gear with dog ring
+      const disc = new THREE.Group()
+      input.add(disc)
+      disc.add(part(ringX(0.55, 1.72, 0.08, 72), 'friction', 'friction', 'disc', { flow: 'in' }))
+      disc.add(part(ringX(0.2, 0.55, 0.1), 'steel', 'input', 'disc', { flow: 'in' }))
+      disc.add(
+        part(cylX(0.36, 0.3, 24).translate(0.08, 0, 0), 'steel', 'input', 'disc', { flow: 'in' }),
+      )
+      {
+        const sp = new THREE.CylinderGeometry(0.07, 0.07, 0.26, 10)
+        for (let i = 0; i < 6; i++) {
+          const s = part(sp, 'steel', 'input', 'disc')
+          const a = (i * TAU) / 6
+          s.position.set(0.07, 0.8 * Math.cos(a), 0.8 * Math.sin(a))
+          s.rotation.x = a + Math.PI / 2
+          disc.add(s)
+        }
+      }
+      input.add(
+        part(cylX(0.22, 3.7).translate(-5.15, 0, 0), 'shaft', 'input', 'inShaft', { flow: 'in' }),
+      )
+      const inGear = part(gearGeo(Z_IN, M, 0.5, 0.22, +1), 'steel', 'input', 'inGear', {
+        flow: 'in',
+      })
+      inGear.position.x = -3.6
+      input.add(inGear)
+      const dogGeo = gearGeo(28, 0.62 / 15, 0.1, 0.3)
+      const inDog = part(dogGeo, 'steel', 'input', 'dog', { flow: 'in' })
+      inDog.position.x = -3.3
+      input.add(inDog)
+      const relbrg = part(ringX(0.3, 0.52, 0.22), 'dark', 'clutch', 'relbrg')
+      root.add(relbrg)
+      {
+        const b = bearing(0.22)
+        b.position.x = -4.45
+        input.add(b)
+      }
+
+      // countershaft and its fixed gears
+      cs.add(part(cylX(0.26, 6.9).translate(-0.6, 0, 0), 'shaft', 'counter', 'cs', { flow: 'cs' }))
+      const csIn = part(gearGeo(Z_CSIN, M, 0.5, 0.26, -1, 6), 'steel', 'counter', 'csGear', {
+        flow: 'cs',
+      })
+      csIn.position.x = -3.6
+      cs.add(csIn)
+      const csGears = {}
+      for (const [g, s] of Object.entries(GEARS)) {
+        const m = part(
+          gearGeo(s.zc, M, s.w, 0.26, s.spur ? 0 : -1, s.zc > 30 ? 6 : 0),
+          'steel',
+          'counter',
+          'csGear',
+          { flow: 'cs' + g },
+        )
+        m.position.x = s.x
+        cs.add(m)
+        csGears[g] = m
+      }
+      for (const x of [-4.45, 3.3]) {
+        const b = bearing(0.26)
+        b.position.x = x
+        cs.add(b)
+      }
+
+      // main (output) shaft, free gears, synchros
+      main.add(
+        part(cylX(0.24, 7.9).translate(0.67, 0, 0), 'shaft', 'output', 'mainShaft', {
+          flow: 'out',
+        }),
+      )
+      const flange = part(cylX(0.72, 0.14, 48), 'steel', 'output', 'flange', { flow: 'out' })
+      flange.position.x = 4.45
+      main.add(flange)
+      {
+        const bg = cylX(0.08, 0.1, 12)
+        for (let i = 0; i < 4; i++) {
+          const b = part(bg, 'dark', 'output', 'flange')
+          const a = (i * TAU) / 4 + 0.78
+          b.position.set(4.54, 0.5 * Math.cos(a), 0.5 * Math.sin(a))
+          main.add(b)
+        }
+      }
+      {
+        const b = bearing(0.24)
+        b.position.x = 3.55
+        main.add(b)
+      }
+      for (const [g, s] of Object.entries(GEARS)) {
+        const grp = new THREE.Group()
+        grp.position.x = s.x
+        root.add(grp)
+        grp.add(
+          part(
+            gearGeo(s.zm, M, s.w, 0.24, s.spur ? 0 : 1, s.zm > 30 ? 6 : 0),
+            'steel',
+            'main',
+            'mainGear',
+            { flow: 'g' + g },
+          ),
+        )
+        const side = SYNCS[s.sync].x > s.x ? 1 : -1 // dog ring faces its synchro
+        const d = part(dogGeo, 'steel', 'main', 'dog', { flow: 'g' + g })
+        d.position.x = side * (s.w / 2 + 0.05)
+        grp.add(d)
+        grp.add(
+          part(
+            latheX([
+              [0.3, side * (s.w / 2)],
+              [0.5, side * (s.w / 2)],
+              [0.42, side * (s.w / 2 + 0.1)],
+              [0.3, side * (s.w / 2 + 0.1)],
+            ]),
+            'steel',
+            'main',
+            'dog',
+            { flow: 'g' + g },
+          ),
+        )
+        freeGears[g] = grp
+      }
+      const sleeves = {},
+        forks = {},
+        syncPos = { s34: 0, s12: 0, s5R: 0 }
+      const railZ = { s34: 0, s12: -0.5, s5R: 0.5 }
+      for (const [k, s] of Object.entries(SYNCS)) {
+        const hub = part(
+          latheX([
+            [0.24, -0.15],
+            [0.62, -0.15],
+            [0.62, 0.15],
+            [0.24, 0.15],
+          ]),
+          'steel',
+          'synchro',
+          'hub',
+          { flow: 'sync' + k },
+        )
+        hub.position.x = s.x
+        main.add(hub)
+        for (const sd of [-1, 1]) {
+          const b = part(
+            latheX([
+              [0.5, -0.035],
+              [0.64, -0.035],
+              [0.66, 0.035],
+              [0.52, 0.035],
+            ]),
+            'brass',
+            'brass',
+            'blocker',
+            { flow: 'blk' + k },
+          )
+          b.position.x = s.x + sd * (s.w / 2 + 0.04)
+          main.add(b)
+        }
+        const h = s.w / 2,
+          g = 0.07
+        const sl = part(
+          latheX([
+            [0.64, -h],
+            [0.92, -h],
+            [0.96, -h + 0.04],
+            [0.96, -g],
+            [0.84, -g],
+            [0.84, g],
+            [0.96, g],
+            [0.96, h - 0.04],
+            [0.92, h],
+            [0.64, h],
+            [0.64, -h],
+          ]),
+          'steel',
+          'synchro',
+          'sleeve',
+          { flow: 'sync' + k },
+        )
+        sl.position.x = s.x
+        main.add(sl)
+        sleeves[k] = sl
+        const fk = new THREE.Group()
+        fk.position.x = s.x
+        root.add(fk)
+        forks[k] = fk
+        fk.add(
+          part(
+            new THREE.TorusGeometry(0.86, 0.045, 10, 40, Math.PI).rotateY(Math.PI / 2),
+            'fork',
+            'fork',
+            'fork',
+          ),
+        )
+        fk.add(
+          part(new THREE.BoxGeometry(0.1, 1.3, 0.12).translate(0, 1.55, 0), 'fork', 'fork', 'fork'),
+        )
+        fk.add(
+          part(
+            new THREE.BoxGeometry(0.18, 0.12, Math.abs(railZ[k]) + 0.16).translate(
+              0,
+              2.22,
+              railZ[k] / 2,
+            ),
+            'fork',
+            'fork',
+            'fork',
+          ),
+        )
+        fk.add(
+          part(cylX(0.07, 7.2, 16).translate(-0.4 - s.x, 2.3, railZ[k]), 'shaft', 'fork', 'fork'),
+        )
+      }
+
+      // reverse idler on its own stub shaft
+      idler = new THREE.Group()
+      idler.position.set(GEARS.R.x, IDLER.y, IDLER.z)
+      root.add(idler)
+      idler.add(part(gearGeo(Z_IDLER, M, 0.42, 0.18), 'steel', 'idler', 'idler', { flow: 'idler' }))
+      root.add(
+        part(
+          cylX(0.18, 1.3).translate(GEARS.R.x + 0.3, IDLER.y, IDLER.z),
+          'dark',
+          'idler',
+          'idler',
+        ),
+      )
+
+      // case + bell housing (clipped open on the camera side)
+      const caseGroup = new THREE.Group()
+      root.add(caseGroup)
+      function rrect(w, h, r, y0) {
+        const s = new THREE.Shape(),
+          x0 = -w / 2
+        s.moveTo(x0 + r, y0)
+        s.lineTo(x0 + w - r, y0)
+        s.absarc(x0 + w - r, y0 + r, r, -Math.PI / 2, 0)
+        s.lineTo(x0 + w, y0 + h - r)
+        s.absarc(x0 + w - r, y0 + h - r, r, 0, Math.PI / 2)
+        s.lineTo(x0 + r, y0 + h)
+        s.absarc(x0 + r, y0 + h - r, r, Math.PI / 2, Math.PI)
+        s.lineTo(x0, y0 + r)
+        s.absarc(x0 + r, y0 + r, r, Math.PI, 1.5 * Math.PI)
+        return s
+      }
+      {
+        const outer = rrect(4.9, 7.3, 1.5, -4.55),
+          innerP = new THREE.Path(rrect(4.7, 7.1, 1.4, -4.45).getPoints(64).reverse())
+        outer.holes.push(innerP)
+        const g = new THREE.ExtrudeGeometry(outer, {
+          depth: 8.0,
+          bevelEnabled: false,
+          curveSegments: 20,
+        })
+          .rotateY(Math.PI / 2)
+          .translate(-4.45, 0, 0)
+        caseGroup.add(part(g, 'case', 'case', 'case'))
+        for (const [x, holes] of [
+          [
+            -4.45,
+            [
+              [0, 0.3],
+              [-A, 0.34],
+            ],
+          ],
+          [
+            3.55,
+            [
+              [0, 0.3],
+              [-A, 0.34],
+            ],
+          ],
+        ]) {
+          const s = rrect(4.9, 7.3, 1.5, -4.55)
+          for (const [y, r] of holes) {
+            const h = new THREE.Path()
+            h.absarc(0, y, r, 0, TAU, true)
+            s.holes.push(h)
+          }
+          caseGroup.add(
+            part(
+              new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: false, curveSegments: 20 })
+                .rotateY(Math.PI / 2)
+                .translate(x - 0.06, 0, 0),
+              'case',
+              'case',
+              'case',
+            ),
+          )
+        }
+        caseGroup.add(
+          part(
+            latheX([
+              [0.4, -4.45],
+              [2.5, -4.45],
+              [2.75, -5.0],
+              [2.95, -6.4],
+              [2.95, -7.0],
+              [2.85, -7.0],
+              [2.85, -6.4],
+              [2.65, -5.0],
+              [2.4, -4.6],
+            ]),
+            'case',
+            'case',
+            'bell',
+          ),
+        )
+      }
+      const caseMeshes = parts.filter((p) => p.material.userData.role === 'case')
+      caseMeshes.forEach((m) => (m.material.clippingPlanes = [clipPlane]))
+
+      // ---------- looks ----------
+      let look = 'studio'
+      const edges = []
+      function applyLook(v) {
+        look = v
+        document.documentElement.dataset.look = v
+        for (const p of parts) {
+          const m = p.material,
+            { role, group } = m.userData
+          if (v === 'studio') {
+            const L = LOOKS.studio[role] || LOOKS.studio.steel
+            m.color.setHex(L.color)
+            m.metalness = L.metalness
+            m.roughness = L.roughness
+            m.envMapIntensity = role === 'case' ? 0.45 : 0.7
+          } else {
+            const c =
+              LOOKS.blueprint[
+                role === 'brass' ? 'brass' : role === 'friction' ? 'friction' : group
+              ] ?? 0x8899aa
+            m.color.setHex(c)
+            m.metalness = 0
+            m.roughness = 0.75
+            m.envMapIntensity = 0.55
+          }
+          m.needsUpdate = true
+        }
+        if (v === 'blueprint' && !edges.length) {
+          const lm = new THREE.LineBasicMaterial({
+            color: 0x1b2533,
+            transparent: true,
+            opacity: 0.55,
+          })
+          const clm = lm.clone()
+          clm.clippingPlanes = [clipPlane]
+          for (const p of parts) {
+            if (p.isInstancedMesh) continue
+            const e = new THREE.LineSegments(
+              new THREE.EdgesGeometry(p.geometry, 38),
+              p.material.userData.role === 'case' ? clm : lm,
+            )
+            e.raycast = () => {}
+            p.add(e)
+            edges.push(e)
+          }
+        }
+        edges.forEach((e) => (e.visible = v === 'blueprint'))
+        key.intensity = v === 'studio' ? 1.6 : 2.2
+        rim.intensity = v === 'studio' ? 0.8 : 0.3
+        renderer.toneMappingExposure = v === 'studio' ? 0.9 : 1.15
+        segSet('lookSeg', v)
+        setCase(caseMode)
+      }
+
+      // ---------- state & physics-ish model ----------
+      const S = {
+        target: 'N',
+        engaged: 'N',
+        autoClutch: false,
+        hold: false,
+        clutch: 0,
+        rpm: 1500,
+        anim: 0.5,
+        paused: false,
+        wIn: 0,
+        wOut: 0,
+        aFly: 0,
+        aIn: 0,
+        aOut: 0,
+        flow: true,
+        labels: true,
+        syncing: false,
+      }
+      const rpmToW = (r) => (r / 60) * TAU
+      function mesh(a1, z1, p1, z2, p2) {
+        // angle of gear 2 so its teeth sit in gear 1's gaps
+        const base = -Math.PI / 2,
+          t = Math.atan2(p2[1] - p1[1], p2[0] - p1[0])
+        return (-(a1 + base - t) * z1) / z2 + t + Math.PI - Math.PI / z2 - base
+      }
+      function requestGear(g) {
+        if (g === S.target) return
+        S.target = g
+        S.autoClutch = true
+        placeKnob(g)
+        dad(g === 'N' ? 'N' : 'shift')
+      }
+      const approach = (v, t, rate, dt) => v + (t - v) * (1 - Math.exp(-rate * dt))
+
+      function step(dt) {
+        S.clutch = approach(
+          S.clutch,
+          S.hold || S.autoClutch ? 1 : 0,
+          S.hold || S.autoClutch ? 9 : 5,
+          dt,
+        )
+        const [tSync, tDir] = S.target === 'N' ? [null, 0] : GEAR_SYNC[S.target]
+        let othersOut = true
+        for (const k in syncPos)
+          if (k !== tSync) {
+            syncPos[k] = moveTo(syncPos[k], 0, dt)
+            if (Math.abs(syncPos[k]) > 0.01) othersOut = false
+          }
+        S.syncing = false
+        if (tSync) {
+          if (othersOut && S.clutch > 0.85) {
+            const p = syncPos[tSync],
+              next = moveTo(p, tDir, dt)
+            const need = Math.abs(S.wIn - S.wOut * RATIO[S.target]) > 4
+            if (Math.abs(next) > 0.5 && need) {
+              syncPos[tSync] = tDir * 0.5
+              S.syncing = true
+            } // blocker ring holds the sleeve
+            else syncPos[tSync] = next
+          }
+        }
+        const eng =
+          Object.keys(GEAR_SYNC).find((g) => {
+            const [k, d] = GEAR_SYNC[g]
+            return syncPos[k] * d > 0.97
+          }) || 'N'
+        if (eng !== S.engaged) {
+          S.engaged = eng
+          if (eng !== 'N') dad(eng)
+        }
+        if (
+          S.autoClutch &&
+          ((S.target === 'N' && Object.values(syncPos).every((p) => Math.abs(p) < 0.01)) ||
+            S.engaged === S.target)
+        )
+          S.autoClutch = false
+
+        const we = rpmToW(S.rpm),
+          c = 1 - S.clutch
+        if (S.engaged !== 'N') {
+          const R = RATIO[S.engaged]
+          S.wOut = approach(S.wOut, we / R, 1.4 * c, dt)
+          S.wIn = S.wOut * R
+        } else {
+          S.wOut = approach(S.wOut, 0, 0.25, dt)
+          if (S.syncing) {
+            if (S.target === 'R') S.wOut = approach(S.wOut, 0, 2.5, dt)
+            S.wIn = approach(S.wIn, S.wOut * RATIO[S.target], 6, dt)
+          } else S.wIn = approach(S.wIn, c > 0.5 ? we : 0, c > 0.5 ? 5 : 0.6, dt)
+        }
+      }
+      function moveTo(p, t, dt) {
+        const d = t - p,
+          s = 2.6 * dt
+        return Math.abs(d) <= s ? t : p + Math.sign(d) * s
+      }
+
+      function pose(dt) {
+        const vis = 0.045 * S.anim * (S.paused ? 0 : 1)
+        S.aFly += rpmToW(S.rpm) * vis * dt
+        S.aIn += S.wIn * vis * dt
+        S.aOut += S.wOut * vis * dt
+        engine.rotation.x = S.aFly
+        input.rotation.x = S.aIn
+        main.rotation.x = S.aOut
+        const aCs = mesh(S.aIn, Z_IN, [0, 0], Z_CSIN, [-A, 0])
+        cs.rotation.x = aCs
+        for (const [g, s] of Object.entries(GEARS)) {
+          if (g === 'R') continue
+          freeGears[g].rotation.x = mesh(aCs, s.zc, [-A, 0], s.zm, [0, 0])
+        }
+        const aId = mesh(aCs, 13, [-A, 0], Z_IDLER, [IDLER.y, IDLER.z])
+        idler.rotation.x = aId
+        freeGears.R.rotation.x = mesh(aId, Z_IDLER, [IDLER.y, IDLER.z], 34, [0, 0])
+        for (const k in sleeves) {
+          const x = SYNCS[k].x + syncPos[k] * TRAVEL
+          sleeves[k].position.x = x
+          forks[k].position.x = x
+        }
+        // clutch: release bearing pushes fingers, pressure plate backs off
+        const c = S.clutch
+        relbrg.position.x = -5.55 - 0.2 * c
+        fingers.position.x = -6.02 - 0.05 * c
+        fingers.children.forEach((p) => (p.children[0].rotation.z = -0.25 + 0.35 * c))
+        pplate.position.x = -6.44 + 0.07 * c
+        disc.position.x = -6.6 + 0.03 * c
+      }
+
+      // ---------- power flow ----------
+      function flowSet() {
+        const on = new Set(['fly'])
+        if (S.syncing) on.add('blk' + GEAR_SYNC[S.target][0])
+        if (S.clutch < 0.5) {
+          on.add('in')
+          const g = S.engaged
+          if (g !== 'N') {
+            on.add('out')
+            const [k] = GEAR_SYNC[g]
+            on.add('sync' + k)
+            if (g !== '4') {
+              on.add('cs')
+              on.add('cs' + g)
+              on.add('g' + g)
+              if (g === 'R') on.add('idler')
+            }
+          }
+        }
+        return on
+      }
+      const hotColor = new THREE.Color()
+      function paintFlow(t) {
+        const on = S.flow ? flowSet() : new Set()
+        const k = 0.55 + 0.35 * Math.sin(t * 4.2)
+        hotColor.setHex(look === 'studio' ? 0xff5a10 : 0xff4f00)
+        for (const p of parts) {
+          const f = p.userData.flowId,
+            m = p.material
+          if (f && on.has(f)) {
+            m.emissive.copy(hotColor)
+            m.emissiveIntensity = look === 'studio' ? k * 0.9 : k * 1.1
+          } else if (m.emissiveIntensity) {
+            m.emissiveIntensity = 0
+          }
+        }
+      }
+
+      // ---------- case modes ----------
+      let caseMode = 'cut'
+      function setCase(v) {
+        caseMode = v
+        segSet('caseSeg', v)
+        caseGroup.visible = v !== 'hidden'
+        const blue = look === 'blueprint'
+        for (const m of caseMeshes) {
+          m.material.clippingPlanes = v === 'cut' ? [clipPlane] : []
+          m.material.transparent = blue && v === 'closed'
+          m.material.opacity = blue && v === 'closed' ? 0.35 : 1
+          m.material.depthWrite = !(blue && v === 'closed')
+          m.material.needsUpdate = true
+        }
+        edges.forEach((e) => {
+          if (e.parent.material.userData.role === 'case') {
+            e.material.clippingPlanes = v === 'cut' ? [clipPlane] : []
+            e.material.needsUpdate = true
+          }
+        })
+      }
+
+      // ---------- camera ----------
+      const VIEWS = {
+        ภาพรวม: { p: [-0.4, 5.2, 17.5], t: [-1.6, -1.1, 0] },
+        'ซินโคร 1-2': { p: [1.6, 2.6, 6.4], t: [-0.6, 0.1, 0] },
+        คลัตช์: { p: [-3.2, 2.2, 6.2], t: [-6.3, -0.2, 0] },
+        เกียร์ถอยหลัง: { p: [5.8, 0.8, 5.0], t: [2.4, -1.3, 0.8] },
+        มองจากด้านบน: { p: [-1.0, 13, 3.0], t: [-1.0, -1.2, 0] },
+      }
+      let camTween = null
+      function goView(name, instant) {
+        const v = VIEWS[name],
+          asp = camera.aspect || 1.5,
+          f = Math.max(1, 1.55 / asp)
+        const t = new THREE.Vector3(...v.t),
+          p = new THREE.Vector3(...v.p).sub(t).multiplyScalar(f).add(t)
+        if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          camera.position.copy(p)
+          controls.target.copy(t)
+          return
+        }
+        camTween = { p0: camera.position.clone(), t0: controls.target.clone(), p, t, k: 0 }
+      }
+      $('views').innerHTML = Object.keys(VIEWS)
+        .map((n) => `<button data-v="${n}">${n}</button>`)
+        .join('')
+      $('views').addEventListener('click', (e) => {
+        const b = e.target.closest('button')
+        if (b) goView(b.dataset.v)
+      })
+
+      // ---------- hover labels ----------
+      const ray = new THREE.Raycaster(),
+        ptr = new THREE.Vector2()
+      let hoverReq = null
+      canvas.addEventListener('pointermove', (e) => {
+        hoverReq = e
+      })
+      canvas.addEventListener('pointerleave', () => {
+        hoverReq = null
+        $('tip').style.display = 'none'
+      })
+      function doHover() {
+        const e = hoverReq
+        hoverReq = null
+        const tip = $('tip')
+        if (!e || !S.labels || e.buttons) {
+          if (e) tip.style.display = 'none'
+          return
+        }
+        const r = canvas.getBoundingClientRect()
+        ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, (-(e.clientY - r.top) / r.height) * 2 + 1)
+        ray.setFromCamera(ptr, camera)
+        const pick = parts.filter(
+          (p) => p.material.userData.role !== 'case' || caseMode === 'closed',
+        )
+        const hit = ray.intersectObjects(pick, false)[0]
+        if (!hit) {
+          tip.style.display = 'none'
+          return
+        }
+        const [t, d] = LABELS[hit.object.userData.key] || ['', '']
+        tip.innerHTML = `<b>${t}</b><span>${d}</span>`
+        tip.style.display = 'block'
+        const x = Math.min(e.clientX - r.left + 16, r.width - 270),
+          y = Math.min(e.clientY - r.top + 16, r.height - 90)
+        tip.style.left = x + 'px'
+        tip.style.top = y + 'px'
+      }
+
+      // ---------- dad captions & readouts ----------
+      const DAD = {
+        N: 'เกียร์ว่าง: เฟืองทุกตัวยังหมุนตามเครื่องอยู่ แต่ไม่มีตัวไหนล็อกกับเพลาขาออก รถเลยไม่ไปไหน',
+        shift: 'เหยียบคลัตช์ก่อนนะ จานคลัตช์จะแยกออกจากล้อช่วยแรง แล้วก้ามปูถึงเลื่อนปลอกซินโครไปหาเฟืองตัวใหม่',
+        sync: 'แหวนทองเหลืองกำลังเสียดสีให้เฟืองกับเพลาหมุนเร็วเท่ากันก่อน ถึงจะล็อกได้แบบไม่มีเสียงครืด',
+        1: 'เกียร์ 1: เฟืองเล็กบนเพลารองหมุนเฟืองใหญ่ 42 ฟัน รอบลดลงราว 3.6 เท่า แต่แรงบิดเพิ่มราว 3.6 เท่า เอาไว้ออกตัว',
+        2: 'เกียร์ 2: เฟืองสองตัวขนาดใกล้กันขึ้น รอบลดน้อยลง รถเลยเร็วขึ้นแต่แรงน้อยลงหน่อย',
+        3: 'เกียร์ 3: เกือบเท่ากันแล้ว เครื่องหมุน 1.3 รอบ ล้อได้ 1 รอบ (ก่อนเข้าเฟืองท้าย)',
+        4: 'เกียร์ 4 ขับตรง: ปลอกซินโครล็อกเพลาขาเข้าติดเพลาขาออกตรง ๆ หมุนเท่ากัน 1:1 เพลารองหมุนตามเฉย ๆ ไม่ได้ส่งกำลัง',
+        5: 'เกียร์ 5 โอเวอร์ไดรฟ์: เฟืองใหญ่หมุนเฟืองเล็ก เพลาขาออกเลยหมุนเร็วกว่าเครื่อง ประหยัดน้ำมันตอนวิ่งทางไกล',
+        R: 'เกียร์ถอยหลัง: มีเฟืองตัวที่สามคั่นกลาง ทิศการหมุนเลยกลับด้าน และเป็นเฟืองฟันตรง เลยมีเสียงหอนตอนถอย',
+      }
+      let dadKey = ''
+      function dad(k) {
+        if (k === dadKey) return
+        dadKey = k
+        $('dadTxt').textContent = DAD[k]
+      }
+      const fmt = (n) => Math.round(n).toLocaleString('en-US')
+      const TEETH = { 1: '42:15', 2: '35:22', 3: '29:28', 5: '22:35', R: '34:13 (ผ่านเฟืองคั่น 18 ฟัน)' }
+      function readouts() {
+        const g = S.engaged,
+          R = RATIO[g]
+        $('oGear').textContent = g
+        $('oRatio').textContent = g === 'N' ? '–' : Math.abs(R).toFixed(2) + ' : 1'
+        $('oTq').textContent = g === 'N' ? '–' : '×' + Math.abs(R).toFixed(2)
+        $('oRpm').textContent = fmt(S.rpm)
+        const outRpm = (S.wOut / TAU) * 60
+        $('oOut').textContent = fmt(outRpm)
+        const kmh = ((outRpm / FINAL) * TIRE_C * 60) / 1000
+        $('oKmh').textContent = (kmh < -0.5 ? 'ถอย ' : '') + fmt(Math.abs(kmh))
+        $('oTeeth').textContent =
+          g === 'N'
+            ? 'เกียร์ว่าง: ไม่มีเฟืองไหนล็อกกับเพลาขาออก'
+            : g === '4'
+              ? 'ขับตรง: เพลาขาเข้าล็อกกับเพลาขาออก'
+              : `ฟัน 32:25 (เฟืองขับ) × ${TEETH[g]} = ${Math.abs(R).toFixed(3)}`
+        const st = []
+        if (S.clutch > 0.5) st.push('<span class="hot">เหยียบคลัตช์อยู่</span>')
+        if (S.syncing) {
+          st.push('<span class="hot">ซินโครกำลังปรับรอบ</span>')
+          dad('sync')
+        }
+        if (S.target !== S.engaged && !S.syncing) st.push('<span>กำลังเปลี่ยนเกียร์…</span>')
+        if (S.paused) st.push('<span>หยุดอยู่</span>')
+        $('status').innerHTML = st.join('')
+      }
+
+      // ---------- H-pattern shifter ----------
+      const SLOT = {
+        1: [30, 25],
+        2: [30, 145],
+        3: [100, 25],
+        4: [100, 145],
+        5: [170, 25],
+        R: [170, 145],
+        N: [100, 85],
+      }
+      $('gLabels').innerHTML = Object.entries(SLOT)
+        .filter(([g]) => g !== 'N')
+        .map(
+          ([g, [x, y]]) =>
+            `<text x="${x + (x === 170 ? -24 : 22)}" y="${y + 6}" data-g="${g}">${g}</text>`,
+        )
+        .join('')
+      const knob = $('knob'),
+        gate = $('gate')
+      let kx = 100,
+        ky = 85,
+        drag = false
+      function setKnob(x, y) {
+        kx = x
+        ky = y
+        knob.setAttribute('cx', x)
+        knob.setAttribute('cy', y)
+      }
+      function placeKnob(g) {
+        if (!drag) setKnob(...SLOT[g])
+      }
+      function svgPt(e) {
+        const r = gate.getBoundingClientRect()
+        return [((e.clientX - r.left) / r.width) * 200, ((e.clientY - r.top) / r.height) * 170]
+      }
+      gate.addEventListener('pointerdown', (e) => {
+        const t = e.target.closest('text')
+        if (t) {
+          requestGear(t.dataset.g)
+          return
+        }
+        drag = true
+        gate.setPointerCapture(e.pointerId)
+        gate.style.cursor = 'grabbing'
+      })
+      gate.addEventListener('pointermove', (e) => {
+        if (!drag) return
+        const [px, py] = svgPt(e),
+          cl = (v, a, b) => Math.max(a, Math.min(b, v))
+        if (Math.abs(ky - 85) < 2) {
+          const sx = [30, 100, 170].reduce((a, b) => (Math.abs(b - px) < Math.abs(a - px) ? b : a))
+          if (Math.abs(py - 85) > 10 && Math.abs(sx - kx) < 24) setKnob(sx, cl(py, 25, 145))
+          else setKnob(cl(px, 30, 170), 85)
+        } else setKnob(kx, cl(py, 25, 145))
+      })
+      gate.addEventListener('pointerup', () => {
+        if (!drag) return
+        drag = false
+        gate.style.cursor = ''
+        const col = { 30: ['1', '2'], 100: ['3', '4'], 170: ['5', 'R'] }[kx]
+        const g = ky < 55 && col ? col[0] : ky > 115 && col ? col[1] : 'N'
+        if (g === S.target) placeKnob(g)
+        else requestGear(g)
+      })
+
+      // ---------- controls wiring ----------
+      function segSet(id, v) {
+        for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.v === v)
+      }
+      $('lookSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('button')
+        if (b) applyLook(b.dataset.v)
+      })
+      $('caseSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('button')
+        if (b) setCase(b.dataset.v)
+      })
+      $('rpm').addEventListener('input', (e) => {
+        S.rpm = +e.target.value
+        $('rpmV').textContent = fmt(S.rpm) + ' rpm'
+      })
+      $('spd').addEventListener('input', (e) => {
+        S.anim = +e.target.value
+        $('spdV').textContent = S.anim.toFixed(2).replace(/0$/, '') + '×'
+      })
+      $('pause').addEventListener('click', () => {
+        S.paused = !S.paused
+        $('pause').textContent = S.paused ? 'เล่นต่อ' : 'หยุดชั่วคราว'
+      })
+      $('flow').addEventListener('change', (e) => (S.flow = e.target.checked))
+      $('lbl').addEventListener('change', (e) => {
+        S.labels = e.target.checked
+        if (!S.labels) $('tip').style.display = 'none'
+      })
+      const cbtn = $('clutch')
+      const hold = (v) => {
+        S.hold = v
+        cbtn.classList.toggle('on', v)
+        cbtn.setAttribute('aria-pressed', v)
+      }
+      cbtn.addEventListener('pointerdown', (e) => {
+        cbtn.setPointerCapture(e.pointerId)
+        hold(true)
+      })
+      cbtn.addEventListener('pointerup', () => hold(false))
+      cbtn.addEventListener('pointercancel', () => hold(false))
+      cbtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') hold(true)
+      })
+      cbtn.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') hold(false)
+      })
+      addEventListener('keydown', (e) => {
+        if (e.target.matches('input')) return
+        if (e.code === 'Space') {
+          e.preventDefault()
+          hold(true)
+          return
+        }
+        const k = e.key.toUpperCase()
+        if ('12345RN'.includes(k) && k.length === 1) requestGear(k)
+        if (k === 'C') setCase({ cut: 'closed', closed: 'hidden', hidden: 'cut' }[caseMode])
+      })
+      addEventListener('keyup', (e) => {
+        if (e.code === 'Space') hold(false)
+      })
+
+      // ---------- loop ----------
+      function resize() {
+        const w = stage.clientWidth,
+          h = stage.clientHeight
+        renderer.setSize(w, h, false)
+        camera.aspect = w / h
+        camera.updateProjectionMatrix()
+      }
+      new ResizeObserver(resize).observe(stage)
+      resize()
+      applyLook('studio')
+      goView('ภาพรวม', true)
+      $('load').remove()
+      const clock = new THREE.Clock()
+      let t = 0
+      function frame() {
+        const dt = Math.min(clock.getDelta(), 1 / 20)
+        t += dt
+        step(dt)
+        pose(dt)
+        paintFlow(t)
+        if (camTween) {
+          camTween.k = Math.min(1, camTween.k + dt / 0.9)
+          const e = camTween.k < 0.5 ? 2 * camTween.k ** 2 : 1 - (-2 * camTween.k + 2) ** 2 / 2
+          camera.position.lerpVectors(camTween.p0, camTween.p, e)
+          controls.target.lerpVectors(camTween.t0, camTween.t, e)
+          if (camTween.k >= 1) camTween = null
+        }
+        controls.update()
+        doHover()
+        readouts()
+        renderer.render(scene, camera)
+      }
+      renderer.setAnimationLoop(frame)
+      window.__gb = {
+        S,
+        requestGear,
+        applyLook,
+        setCase,
+        goView,
+        step,
+        pose,
+        frame,
+        renderer,
+        scene,
+        camera,
+      }
+
+      // keep the viewer's place across a republish
+      const hot = self.claude?.hot
+      hot?.snapshot?.(() => ({ gear: S.target, look, caseMode, rpm: S.rpm, anim: S.anim }))
+      hot?.ready?.((d) => {
+        if (!d) return
+        if (d.look) applyLook(d.look)
+        if (d.caseMode) setCase(d.caseMode)
+        if (d.rpm) {
+          S.rpm = d.rpm
+          $('rpm').value = d.rpm
+        }
+        if (d.gear) requestGear(d.gear)
+      })
+    </script>
+  </body>
+</html>
