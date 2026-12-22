@@ -88,6 +88,22 @@ export const DIMS = {
     y: [5.4, 9.6] as [number, number],
     z: [-5, 5] as [number, number],
     shell: 0.18,
+    /** side silhouette of the white body (x, y): flat against the wall, a softly bulging front, a slot for the outlet */
+    profile: [
+      [-0.2, 7.5],
+      [-0.2, 9.6],
+      [-3.8, 9.6],
+      [-3.95, 7.6],
+      [-3.6, 5.4],
+      [-3.1, 5.4],
+      [-3.1, 5.65],
+      [-0.9, 5.65],
+      [-0.9, 5.4],
+      [-0.2, 5.4],
+      [-0.2, 7.5],
+    ] as [number, number][],
+    round: 0.55,
+    bevel: 0.45,
     /** air leaves through the bottom opening, enters through the top one */
     outlet: [-3.1, -0.9] as [number, number],
     intake: [-3.2, -0.8] as [number, number],
@@ -167,6 +183,11 @@ export const DIMS = {
     y: [0.4, 6.0] as [number, number],
     z: [-2, 2] as [number, number],
     shell: 0.18,
+    /** corner radius of the case seen from the front, and the rounding of its edges */
+    corner: 0.55,
+    bevel: 0.14,
+    /** thickness of the front panel with the round opening */
+    panel: 0.3,
     /** round opening in the front panel, in front of the fan */
     opening: { c: [9.675, 3.25] as [number, number], r: 1.9 },
   },

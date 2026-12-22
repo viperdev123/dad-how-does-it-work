@@ -1,12 +1,29 @@
 import * as THREE from 'three'
 
 export type LookId = 'studio' | 'blueprint'
-export type MaterialRole = 'steel' | 'shaft' | 'dark' | 'brass' | 'friction' | 'fork' | 'case'
+export type MaterialRole =
+  | 'steel'
+  | 'shaft'
+  | 'dark'
+  | 'brass'
+  | 'friction'
+  | 'fork'
+  | 'case'
+  /** glossy painted metal; the colour can be set per part with a tint */
+  | 'paint'
+  | 'rubber'
+  /** see-through plastic */
+  | 'glass'
+  | 'chrome'
+  /** matt cast metal */
+  | 'cast'
 
 interface StudioMat {
   color: number
   metalness: number
   roughness: number
+  clearcoat?: number
+  opacity?: number
 }
 const STUDIO: Record<MaterialRole, StudioMat> = {
   steel: { color: 0xa9afb8, metalness: 1, roughness: 0.34 },
@@ -16,6 +33,11 @@ const STUDIO: Record<MaterialRole, StudioMat> = {
   friction: { color: 0x4a3c33, metalness: 0, roughness: 0.92 },
   fork: { color: 0x7d8794, metalness: 0.8, roughness: 0.45 },
   case: { color: 0x434a54, metalness: 0.6, roughness: 0.66 },
+  paint: { color: 0xc4161c, metalness: 0.2, roughness: 0.4, clearcoat: 1 },
+  rubber: { color: 0x1a1c1f, metalness: 0, roughness: 0.85 },
+  glass: { color: 0xcfe8ff, metalness: 0, roughness: 0.08, opacity: 0.3 },
+  chrome: { color: 0xdfe3e8, metalness: 1, roughness: 0.14 },
+  cast: { color: 0x7b7f86, metalness: 0.75, roughness: 0.6 },
 }
 const BLUEPRINT: Record<string, number> = {
   input: 0x7b61ff,
@@ -58,7 +80,7 @@ export interface LookTargets {
 export class LookSystem {
   look: LookId = 'studio'
   private meshes = new Set<THREE.Mesh | THREE.InstancedMesh>()
-  private materials = new Set<THREE.MeshStandardMaterial>()
+  private materials = new Set<THREE.MeshPhysicalMaterial>()
   private edges: THREE.LineSegments[] = []
   private edgeMaterial: THREE.LineBasicMaterial | null = null
   private listeners = new Set<(look: LookId) => void>()
@@ -66,17 +88,17 @@ export class LookSystem {
   constructor(private t: LookTargets) {}
 
   /** Create a material for a part and track it so themes can recolour it. */
-  material(role: MaterialRole, group: string): THREE.MeshStandardMaterial {
-    const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide })
-    m.userData = { role, group }
+  material(role: MaterialRole, group: string, tint?: number): THREE.MeshPhysicalMaterial {
+    const m = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide })
+    m.userData = { role, group, tint }
     this.materials.add(m)
     this.paint(m)
     return m
   }
 
   /** Create a tracked mesh with its own material. */
-  mesh(geo: THREE.BufferGeometry, role: MaterialRole, group: string) {
-    const mesh = new THREE.Mesh(geo, this.material(role, group))
+  mesh(geo: THREE.BufferGeometry, role: MaterialRole, group: string, tint?: number) {
+    const mesh = new THREE.Mesh(geo, this.material(role, group, tint))
     this.meshes.add(mesh)
     if (this.look === 'blueprint') this.addEdges(mesh)
     return mesh
@@ -106,19 +128,31 @@ export class LookSystem {
     this.listeners.forEach((cb) => cb(look))
   }
 
-  private paint(m: THREE.MeshStandardMaterial) {
-    const { role, group } = m.userData as { role: MaterialRole; group: string }
+  private paint(m: THREE.MeshPhysicalMaterial) {
+    const { role, group, tint } = m.userData as {
+      role: MaterialRole
+      group: string
+      tint?: number
+    }
     if (this.look === 'studio') {
       const s = STUDIO[role]
-      m.color.setHex(s.color)
+      m.color.setHex(tint ?? s.color)
       m.metalness = s.metalness
       m.roughness = s.roughness
+      m.clearcoat = s.clearcoat ?? 0
+      m.transparent = s.opacity !== undefined
+      m.opacity = s.opacity ?? 1
+      m.depthWrite = s.opacity === undefined
       m.envMapIntensity = role === 'case' ? 0.45 : 0.7
     } else {
       const key = role === 'brass' || role === 'friction' ? role : group
       m.color.setHex(BLUEPRINT[key] ?? BLUEPRINT_FALLBACK)
       m.metalness = 0
       m.roughness = 0.75
+      m.clearcoat = 0
+      m.transparent = false
+      m.opacity = 1
+      m.depthWrite = true
       m.envMapIntensity = 0.55
     }
     m.needsUpdate = true

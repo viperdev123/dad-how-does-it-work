@@ -1,3 +1,5 @@
 export * from './gears/involute'
 export * from './lathe'
 export * from './bearing'
+export * from './shapes'
+export * from './airfoil'

@@ -85,12 +85,38 @@ export const DIMS = {
       [1.36, 0.15],
     ] as [number, number][],
   },
-  hub: { r: 0.8, w: 0.4, x: 0.88 },
-  studs: { count: 5, ringR: 0.55, r: 0.07, len: 0.5, x: 1.3 },
+  /** the hub is a turned part: [radius, x] relative to its centre */
+  hub: {
+    r: 0.8,
+    w: 0.4,
+    x: 0.88,
+    profile: [
+      [0.35, -0.2],
+      [0.8, -0.2],
+      [0.8, 0.2],
+      [0.5, 0.2],
+      [0.5, 0.26],
+      [0.35, 0.26],
+    ] as [number, number][],
+  },
+  studs: { count: 5, ringR: 0.55, r: 0.07, len: 0.5, x: 1.3, nutR: 0.12, nutLen: 0.16 },
   axle: { r: 0.35, len: 3.9, cx: -1.25 },
   /** pads sit on the disc's mean radius; y is the radial centre, depth is along the rotation */
   pad: { y: 1.75, h: 0.9, depth: 1.5, backing: 0.05 },
-  piston: { r: 0.38, len: 0.55, y: 1.75, bore: 0.42 },
+  piston: {
+    r: 0.38,
+    len: 0.55,
+    y: 1.75,
+    bore: 0.42,
+    /** the piston is a cup: [radius, x] from its back to its pad face */
+    profile: [
+      [0, -0.275],
+      [0.38, -0.275],
+      [0.38, 0.275],
+      [0.3, 0.275],
+      [0, 0.275],
+    ] as [number, number][],
+  },
   caliper: {
     depth: 1.9,
     housing: { x: [-1.55, -0.5] as [number, number], y: [1.1, 2.7] as [number, number] },
@@ -166,6 +192,9 @@ export const OIL_PATH: [number, number, number][] = [
   [-1.0, 1.75, 0],
   [-1.25, 1.75, 0],
 ]
+
+/** Soft edges, in scene units (a real casting has no sharp corners). */
+export const FINISH = { caliperRound: 0.12, caliperBevel: 0.07, earRound: 0.05, padRound: 0.03 }
 
 /** Exploded view: world-space offset per part (docs §4). */
 export const EXPLODE: Record<string, [number, number, number]> = {

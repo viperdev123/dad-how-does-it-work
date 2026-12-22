@@ -1,10 +1,10 @@
 // Builds the air-conditioner scene graph. All numbers come from spec.ts.
 import * as THREE from 'three'
-import { cylX, ringX } from '@/kit'
+import { bevelExtrude, cylX, filletPolyline, ringX, roundedBox } from '@/kit'
 import type { LookSystem } from '@/stage/looks'
 import type { PartDef } from '../../types'
 import type { HeatId } from './model'
-import { partMeta } from './parts'
+import { PART_TINT, partMeta } from './parts'
 import { DIMS, PATHS } from './spec'
 
 const { segments } = DIMS
@@ -57,7 +57,7 @@ export function buildAc(looks: LookSystem): AcScene {
     let m = mats.get(id)
     if (!m) {
       const meta = partMeta(id)
-      m = looks.material(meta.material, meta.group)
+      m = looks.material(meta.material, meta.group, PART_TINT[id])
       mats.set(id, m)
     }
     return m
@@ -98,20 +98,13 @@ export function buildAc(looks: LookSystem): AcScene {
   const w = DIMS.wall
   root.add(def('wall', mesh('wall', g(box(w.x, w.y, w.z)))))
 
-  // ---------- indoor housing (open at the bottom outlet and the top intake) ----------
+  // ---------- indoor housing: one smooth white body (a side profile pushed along the wall) ----------
   const { indoor: ind } = DIMS
-  const t = ind.shell
   const housing = new THREE.Group()
-  const hb = (x: [number, number], y: [number, number], z: [number, number] = ind.z) =>
-    housing.add(mesh('indoor-housing', g(box(x, y, z))))
-  hb([ind.x[1] - t, ind.x[1]], ind.y) // back, against the wall
-  hb([ind.x[0], ind.x[0] + t], ind.y) // front
-  hb([ind.x[0], ind.intake[0]], [ind.y[1] - t, ind.y[1]]) // top, either side of the intake
-  hb([ind.intake[1], ind.x[1]], [ind.y[1] - t, ind.y[1]])
-  hb([ind.x[0], ind.outlet[0]], [ind.y[0], ind.y[0] + t]) // bottom, either side of the outlet
-  hb([ind.outlet[1], ind.x[1]], [ind.y[0], ind.y[0] + t])
-  hb(ind.x, ind.y, [ind.z[0], ind.z[0] + t]) // end caps
-  hb(ind.x, ind.y, [ind.z[1] - t, ind.z[1]])
+  const bodyShape = new THREE.Shape(
+    filletPolyline(ind.profile, ind.round, 6).map(([x, y]) => new THREE.Vector2(x, y)),
+  )
+  housing.add(mesh('indoor-housing', g(bevelExtrude(bodyShape, ind.z[1] - ind.z[0], ind.bevel, 4))))
   root.add(def('indoor-housing', housing))
 
   // ---------- filter: a grid of thin bars under the intake ----------
@@ -210,7 +203,7 @@ export function buildAc(looks: LookSystem): AcScene {
   flap.position.set(lv.pivot[0], lv.pivot[1], 0)
   const flapMesh = mesh(
     'louvres',
-    g(new THREE.BoxGeometry(lv.flapLen, lv.flapT, lv.flapZ[1] - lv.flapZ[0])),
+    g(roundedBox(lv.flapLen, lv.flapT, lv.flapZ[1] - lv.flapZ[0], lv.flapT * 0.45)),
   )
   flapMesh.position.set(lv.flapLen / 2, 0, mid(lv.flapZ))
   flap.add(flapMesh)
@@ -261,34 +254,48 @@ export function buildAc(looks: LookSystem): AcScene {
     def('discharge-line', mesh('discharge-line', g(pipe(PATHS.discharge, DIMS.pipe.discharge)))),
   )
 
-  // ---------- outdoor housing (front panel has a round opening) ----------
+  // ---------- outdoor housing: a rounded case; the front panel has a round opening ----------
   const od = DIMS.outdoor
-  const ot = od.shell
   const outdoor = new THREE.Group()
-  const ob = (x: [number, number], y: [number, number], z: [number, number]) =>
-    outdoor.add(mesh('outdoor-housing', g(box(x, y, z))))
-  ob(od.x, [od.y[0], od.y[0] + ot], od.z) // floor
-  ob(od.x, [od.y[1] - ot, od.y[1]], od.z) // roof
-  ob([od.x[0], od.x[0] + ot], od.y, od.z)
-  ob([od.x[1] - ot, od.x[1]], od.y, od.z)
-  ob(od.x, od.y, [od.z[0], od.z[0] + ot]) // back
-  const panel = new THREE.Shape()
-  panel.moveTo(od.x[0], od.y[0])
-  panel.lineTo(od.x[1], od.y[0])
-  panel.lineTo(od.x[1], od.y[1])
-  panel.lineTo(od.x[0], od.y[1])
-  panel.closePath()
+  const roundRect = () => {
+    const [x0, x1] = od.x
+    const [y0, y1] = od.y
+    const r = od.corner
+    const sh = new THREE.Shape()
+    sh.moveTo(x0 + r, y0)
+    sh.lineTo(x1 - r, y0)
+    sh.absarc(x1 - r, y0 + r, r, -Math.PI / 2, 0, false)
+    sh.lineTo(x1, y1 - r)
+    sh.absarc(x1 - r, y1 - r, r, 0, Math.PI / 2, false)
+    sh.lineTo(x0 + r, y1)
+    sh.absarc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, false)
+    sh.lineTo(x0, y0 + r)
+    sh.absarc(x0 + r, y0 + r, r, Math.PI, 1.5 * Math.PI, false)
+    return sh
+  }
+  const bodyDepth = od.z[1] - od.z[0] - od.panel
+  outdoor.add(
+    mesh(
+      'outdoor-housing',
+      g(bevelExtrude(roundRect(), bodyDepth, od.bevel, 3).translate(0, 0, od.z[0] + bodyDepth / 2)),
+    ),
+  )
+  const panelShape = roundRect()
   const hole = new THREE.Path()
   hole.absarc(od.opening.c[0], od.opening.c[1], od.opening.r, 0, Math.PI * 2, true)
-  panel.holes.push(hole)
-  const panelGeo = g(
-    new THREE.ExtrudeGeometry(panel, {
-      depth: ot,
-      bevelEnabled: false,
-      curveSegments: segments.round,
-    }).translate(0, 0, od.z[1] - ot),
+  panelShape.holes.push(hole)
+  outdoor.add(
+    mesh(
+      'outdoor-housing',
+      g(
+        bevelExtrude(panelShape, od.panel, od.bevel * 0.8, 3).translate(
+          0,
+          0,
+          od.z[1] - od.panel / 2,
+        ),
+      ),
+    ),
   )
-  outdoor.add(mesh('outdoor-housing', panelGeo))
   root.add(def('outdoor-housing', outdoor))
 
   // ---------- fan guard ----------
