@@ -3,7 +3,10 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { test } from '@playwright/test'
 
-const READY = [{ category: 'car', id: 'manual-gearbox' }]
+const READY = [
+  { category: 'car', id: 'manual-gearbox' },
+  { category: 'car', id: 'disc-brake' },
+]
 const OUT = 'public/thumbs'
 
 type Hook = {

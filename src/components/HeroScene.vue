@@ -75,12 +75,17 @@ onBeforeUnmount(() => {
     <img
       v-show="!live"
       :src="`/thumbs/${id}.webp`"
-      :alt="t('home.heroAlt')"
+      :alt="t('home.heroAlt', { name: t(`mech.${id}.name`) })"
       width="1200"
       height="630"
       fetchpriority="high"
     />
-    <canvas v-show="live" ref="canvas" role="img" :aria-label="t('home.heroAlt')"></canvas>
+    <canvas
+      v-show="live"
+      ref="canvas"
+      role="img"
+      :aria-label="t('home.heroAlt', { name: t(`mech.${id}.name`) })"
+    ></canvas>
   </div>
 </template>
 

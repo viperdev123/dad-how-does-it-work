@@ -1,0 +1,163 @@
+{
+  "name": "Disc brake",
+  "blurb": "A pedal press becomes oil pressure that squeezes pads onto a spinning disc",
+  "part": {
+    "pedal": {
+      "name": "Brake pedal",
+      "desc": "A lever: your foot force is multiplied 4 times before it reaches the pump"
+    },
+    "pushrod": {
+      "name": "Push rod",
+      "desc": "Carries the pedal force into the master cylinder"
+    },
+    "master": {
+      "name": "Master cylinder",
+      "desc": "A small cylinder: the piston pushes oil and makes the pressure"
+    },
+    "masterPiston": {
+      "name": "Master piston",
+      "desc": "Pushed by the rod, it squeezes the oil in front of it"
+    },
+    "reservoir": {
+      "name": "Brake fluid reservoir",
+      "desc": "Tops up the oil as the pads wear"
+    },
+    "line": {
+      "name": "Brake line",
+      "desc": "A steel pipe that carries the pressure; oil does not compress"
+    },
+    "hose": {
+      "name": "Flexible brake hose",
+      "desc": "Bends so the wheel can turn and move up and down"
+    },
+    "caliper": {
+      "name": "Caliper",
+      "desc": "Wraps over the disc and floats on its pins, so one piston can squeeze both sides"
+    },
+    "bracket": {
+      "name": "Caliper bracket",
+      "desc": "Bolted to the car, it holds the caliper and takes the braking force"
+    },
+    "pins": {
+      "name": "Slide pins",
+      "desc": "The caliper slides sideways on these when the pads squeeze"
+    },
+    "piston": {
+      "name": "Caliper piston",
+      "desc": "A big piston: the same pressure on a bigger area gives a much bigger force"
+    },
+    "pad": {
+      "name": "Brake pad",
+      "desc": "A friction lining on a steel plate. It rubs the disc and turns motion into heat"
+    },
+    "disc": {
+      "name": "Brake disc",
+      "desc": "Spins with the wheel. The hollow vanes between its two faces pump cool air through it"
+    },
+    "hub": {
+      "name": "Wheel hub",
+      "desc": "The disc and the wheel are bolted to this"
+    },
+    "studs": {
+      "name": "Wheel studs",
+      "desc": "Hold the wheel on"
+    },
+    "axle": {
+      "name": "Axle",
+      "desc": "Carries the hub and the wheel"
+    }
+  },
+  "dad": {
+    "rest": "The car is parked. Set a speed and press the pedal.",
+    "cruise": "Rolling along. The pads sit a hair away from the disc and touch nothing.",
+    "brake": "Pedal down: the oil pushes the piston, the pads pinch the disc, and your speed turns into heat.",
+    "fade": "The disc is too hot and the pads lose their grip. That is brake fade: the same push slows you less.",
+    "hot": "You stopped pressing, but the disc is still glowing. Heat leaves slowly.",
+    "stopped": "Stopped. All that motion went into the disc as heat."
+  },
+  "ctrl": {
+    "brake": "Press the brake",
+    "brakeHint": "Hold, or press Space",
+    "force": "Pedal force",
+    "cruise": "Driving speed"
+  },
+  "readout": {
+    "speed": "Car speed (km/h)",
+    "decel": "Slowing down",
+    "pressure": "Oil pressure (bar)",
+    "clamp": "Pad squeeze (kN)",
+    "torque": "Brake torque (N·m)",
+    "temp": "Disc temperature (°C)",
+    "dist": "Braking distance (m)",
+    "mu": "Friction used (μ)",
+    "heat": "Heat made (kW)",
+    "gain": "Hydraulic gain"
+  },
+  "status": {
+    "braking": "Braking",
+    "fade": "Brake fade"
+  },
+  "shortcut": {
+    "brake": "Brake (hold)",
+    "cruise": "Driving speed ±10"
+  },
+  "view": {
+    "overview": "Overview",
+    "caliper": "Caliper",
+    "hydraulics": "Oil system",
+    "disc": "Disc",
+    "top": "Top view"
+  },
+  "spec": {
+    "diameter": "Diameter",
+    "vanes": "Cooling vanes",
+    "bore": "Bore",
+    "lever": "Pedal lever",
+    "mu": "Friction (μ)"
+  },
+  "tour": {
+    "hint": {
+      "holdBrake": "Try holding the brake button"
+    },
+    "s1": {
+      "title": "What a brake does",
+      "kid": "Dad, how does a car stop?",
+      "dad": "A moving car carries energy. A brake does not erase it; it turns it into heat.",
+      "dad2": "So the question is how your small foot can make that much heat. Follow the push.",
+      "detail": "At 60 km/h one wheel carries about 49 kJ of the car's kinetic energy (350 kg per wheel)."
+    },
+    "s2": {
+      "title": "From foot to oil",
+      "kid": "But my foot is so weak!",
+      "dad": "The pedal is a lever. It multiplies your push by 4 and shoves a small piston into a tube of oil.",
+      "dad2": "Oil cannot be squashed, so the push travels down the pipe, however it bends.",
+      "detail": "Pressure = force ÷ area. 800 N on a 22 mm piston gives about 21 bar everywhere in the line (Pascal)."
+    },
+    "s3": {
+      "title": "Squeezing from both sides",
+      "kid": "Why does it squeeze from two sides?",
+      "dad": "The same pressure now pushes a much bigger piston. A bigger area means a bigger force: about 4.8 kN, like a heavy motorbike pressing on a disc.",
+      "dad2": "The piston pushes one pad, and the whole caliper slides the other way and pulls the other pad in. Both sides pinch.",
+      "detail": "Force = pressure × area. A 54 mm piston is about 6 times the area of the 22 mm master piston, so the lever and the areas together give about ×24."
+    },
+    "s4": {
+      "title": "Motion becomes heat",
+      "kid": "Where does the speed go?",
+      "dad": "The pads rub the disc, and rubbing makes heat. Watch the disc: from fast, one hard stop warms it a lot.",
+      "dad2": "The disc is hollow, so air flows through it and carries heat away.",
+      "detail": "Heat power = brake force × speed. At 110 km/h a 350 kg wheel load makes tens of kilowatts for a few seconds."
+    },
+    "s5": {
+      "title": "When the brake gets too hot",
+      "kid": "Can a brake stop working?",
+      "dad": "Yes. Past about 300 degrees the pads lose grip. You push just as hard and slow down less.",
+      "dad2": "That is brake fade. It is why we brake gently on a long mountain road and use a low gear.",
+      "detail": "Here the friction coefficient falls from 0.40 to about 0.22 between 300 and 600 °C."
+    },
+    "s6": {
+      "title": "Now you try",
+      "dad": "Pick a speed and press the pedal. Press harder, brake from faster, and brake again and again, then watch the disc.",
+      "detail": "Real brakes shed this heat through bigger vented discs, and race cars add cooling ducts."
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import discBrake from './car/disc-brake'
 import manualGearbox from './car/manual-gearbox'
 import type { CategoryDef, CategoryId, MechanismModule } from './types'
 
@@ -17,7 +18,7 @@ const soon = (id: string, category: CategoryId, order: number): MechanismModule 
 // The only file touched when adding a mechanism (plus its own folder).
 export const mechanisms: MechanismModule[] = [
   manualGearbox,
-  soon('disc-brake', 'car', 2),
+  discBrake,
   soon('four-stroke-engine', 'car', 3),
   soon('air-conditioner', 'home', 1),
   soon('electric-fan', 'home', 2),
