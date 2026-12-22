@@ -1,0 +1,109 @@
+{
+  "site": {
+    "name": "Dad, How Does It Work?",
+    "tagline": "Ever wondered how it works inside?",
+    "description": "Explore how everyday mechanisms work through 3D animation"
+  },
+  "nav": {
+    "home": "Home",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "cat": {
+    "car": {
+      "name": "Cars",
+      "blurb": "Gearboxes, brakes, engines and what's inside a car"
+    },
+    "home": {
+      "name": "Home",
+      "blurb": "Air conditioners, fans, air fryers and friends"
+    }
+  },
+  "home": {
+    "ready": "{n} ready",
+    "browse": "Browse"
+  },
+  "category": {
+    "soon": "Coming soon",
+    "empty": "No mechanisms in this category yet"
+  },
+  "mechanism": {
+    "loading": "Cutting every gear tooth…",
+    "noWebgl": "This browser cannot show 3D graphics. Try a recent Chrome, Edge or Safari.",
+    "paused": "Paused",
+    "dad": "Dad:",
+    "views": "Camera views",
+    "panel": "Controls",
+    "display": "Display",
+    "play": "Resume",
+    "pause": "Pause",
+    "speed": "Animation speed",
+    "case": {
+      "label": "Case",
+      "cut": "Cut",
+      "closed": "Closed",
+      "hidden": "Hidden"
+    },
+    "look": {
+      "label": "Look",
+      "studio": "Dark studio",
+      "blueprint": "Light blueprint"
+    },
+    "flow": "Highlight power path",
+    "labels": "Hover a part to see its name",
+    "selected": "Selected part",
+    "close": "Close",
+    "keys": {
+      "gear": "shift",
+      "clutch": "clutch",
+      "case": "case",
+      "pause": "pause",
+      "labels": "labels"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The link may be wrong, or the page doesn't exist yet.",
+    "back": "Back to home"
+  },
+  "soonName": {
+    "disc-brake": "Disc brake",
+    "four-stroke-engine": "Four-stroke engine",
+    "air-conditioner": "Air conditioner",
+    "electric-fan": "Electric fan",
+    "air-fryer": "Air fryer"
+  },
+  "dev": {
+    "title": "Kit lab (dev)",
+    "hint": "A helical gear pair meshing. Try hover, click and the case modes.",
+    "noWebgl": "This browser cannot show 3D graphics",
+    "canvas": "3D view of a gear pair",
+    "look": "Look",
+    "case": "Case",
+    "views": "Camera views",
+    "pause": "Pause",
+    "play": "Play",
+    "hover": "Hover",
+    "selected": "Selected",
+    "looks": {
+      "studio": "Dark studio",
+      "blueprint": "Light blueprint"
+    },
+    "cases": {
+      "cut": "Cut",
+      "closed": "Closed",
+      "hidden": "Hidden"
+    },
+    "view": {
+      "oblique": "Oblique",
+      "axial": "Axial"
+    },
+    "part": {
+      "drive-gear": "Drive gear, 25 teeth",
+      "driven-gear": "Driven gear, 32 teeth",
+      "drive-shaft": "Drive shaft",
+      "driven-shaft": "Driven shaft",
+      "case": "Case"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Cloudflare Pages (static, no backend). Dashboard settings:
+#   Build command: npm run build   Output directory: dist   NODE_VERSION=22
+# No 404.html at the root, so Pages serves index.html as the SPA fallback.
+name = "dad-how-does-it-work"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

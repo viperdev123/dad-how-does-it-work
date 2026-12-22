@@ -1,0 +1,55 @@
+:root,
+[data-look='studio'] {
+  --bg: #111317;
+  --bg2: #1b1f26;
+  --panel: #171a20;
+  --line: #2a2f38;
+  --ink: #eef0f3;
+  --mute: #9aa3ad;
+  --acc: #ff6a1a;
+  --chip: #232831;
+  --font-head: 'Mitr', sans-serif;
+  --font-body: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --radius: 12px;
+  color-scheme: dark;
+}
+[data-look='blueprint'] {
+  --bg: #e8eef6;
+  --bg2: #f6f9fc;
+  --panel: #ffffff;
+  --line: #d3dce8;
+  --ink: #15202d;
+  --mute: #5b6878;
+  --acc: #ff4f00;
+  --chip: #eef3f9;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font-body);
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

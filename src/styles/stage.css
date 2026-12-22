@@ -1,0 +1,16 @@
+.stage-bg {
+  background: radial-gradient(120% 90% at 40% 35%, #252a33 0%, #111317 70%);
+}
+[data-look='blueprint'] .stage-bg {
+  background-color: #eef3f9;
+  background-image:
+    linear-gradient(#d6e0ec 1px, transparent 1px),
+    linear-gradient(90deg, #d6e0ec 1px, transparent 1px),
+    linear-gradient(#e3eaf3 1px, transparent 1px),
+    linear-gradient(90deg, #e3eaf3 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+}
