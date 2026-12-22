@@ -19,6 +19,7 @@ export class FocusFx {
   private byId: Map<string, PartDef>
   private focusIds: string[] = []
   private hoverId: string | null = null
+  private selectedId: string | null = null
   private saved = new Map<
     THREE.Material,
     { transparent: boolean; opacity: number; depthWrite: boolean }
@@ -38,6 +39,7 @@ export class FocusFx {
     if (!this.post) return
     const ids = new Set(this.focusIds)
     if (this.hoverId) ids.add(this.hoverId)
+    if (this.selectedId) ids.add(this.selectedId)
     const objs: THREE.Object3D[] = []
     for (const id of ids) {
       const p = this.byId.get(id)
@@ -50,6 +52,10 @@ export class FocusFx {
     this.focusIds = ids
     this.applyOutline()
     if (this.dimOn) this.setDim(true)
+  }
+  setSelected(id: string | null) {
+    this.selectedId = id
+    this.applyOutline()
   }
   setHover(id: string | null) {
     this.hoverId = id

@@ -94,7 +94,7 @@ export class Stage {
       rim: this.rim,
     })
     this.looks.onChange((look) => {
-      this.post?.setColor(look === 'studio' ? 0xff6a1a : 0xff4f00)
+      this.post?.setLook(look)
       this.cutaway.translucentWhenClosed = look === 'blueprint'
       this.cutaway.apply()
     })
@@ -135,6 +135,7 @@ export class Stage {
     const w = Math.max(1, p.clientWidth)
     const h = Math.max(1, p.clientHeight)
     this.renderer.setSize(w, h, false)
+    this.post?.setSize(w, h)
     this.camera.aspect = w / h
     this.camera.updateProjectionMatrix()
   }
@@ -162,7 +163,8 @@ export class Stage {
       this.renderer.setPixelRatio(next)
       this.resize()
     }
-    this.renderer.render(this.scene, this.camera)
+    if (this.post) this.post.render(dt)
+    else this.renderer.render(this.scene, this.camera)
   }
 
   dispose() {

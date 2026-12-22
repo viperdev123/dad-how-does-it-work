@@ -4,6 +4,8 @@ import type { Stage } from '@/stage/Stage'
 import type { LookSystem, MaterialRole } from '@/stage/looks'
 import type { CameraView } from '@/stage/camera'
 import type { TourStep } from '@/stage/tour/types'
+import type { AudioParams } from '@/stage/audio'
+import type { FlowTube } from '@/stage/tubeFlow'
 
 export type { TourStep, TourAction } from '@/stage/tour/types'
 
@@ -33,6 +35,10 @@ export interface PartDef {
   flowId?: string
   /** cut by the cutaway plane (the case) */
   clip?: boolean
+  /** world-space offset in the exploded view */
+  explode?: [number, number, number]
+  /** numbers shown on the part card in detail mode */
+  specs?: { labelKey: string; value: string }[]
 }
 
 export type ControlDef =
@@ -110,6 +116,10 @@ export interface MechanismInstance {
   tour?: TourStep[]
   /** set mechanism state from a tour step: `instant` jumps, otherwise animates */
   applyTourState?(patch: Record<string, unknown>, instant: boolean): void
+  /** what the mechanism sounds like right now (sound is off by default) */
+  audio?(): AudioParams
+  /** optional glowing tubes that show the power path (SPEC §6.4) */
+  flowTubes?: FlowTube[]
   /** flow ids that currently carry power */
   powerFlow?(): Set<string>
   status?(): StatusChip[]

@@ -58,7 +58,9 @@
       "clutch": "clutch",
       "case": "case",
       "pause": "pause",
-      "labels": "labels"
+      "labels": "labels",
+      "explode": "explode",
+      "tour": "tour"
     },
     "tour": {
       "label": "Tour",
@@ -72,7 +74,13 @@
       "step": "Step {n} of {total}",
       "kid": "Kid:",
       "progress": "Tour progress"
-    }
+    },
+    "detail": "Detail mode",
+    "detailHint": "Show numbers, technical terms and part specs",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off",
+    "tubes": "Power path as tubes",
+    "explode": "Exploded view"
   },
   "notFound": {
     "title": "Page not found",

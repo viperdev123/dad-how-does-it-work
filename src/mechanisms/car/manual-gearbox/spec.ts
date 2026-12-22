@@ -236,3 +236,25 @@ export const VIEWS = [
   // tour only: zoomed inside the 1-2 synchro (not offered as a view button)
   { id: 'synchro-inside', position: [-0.2, 1.1, 2.2], target: [-0.75, 0.55, 0], tourOnly: true },
 ] as const
+
+/** Exploded view (manual-gearbox.md §4): world-space offsets per group of parts. */
+export const EXPLODE = {
+  countershaft: [0, -1.6, 0],
+  case: [0, 0, -3.5],
+  clutch: [-1.8, 0, 0],
+  fork: [0, 1.2, 0],
+  idler: [0, 0, 1.2],
+  /** main-shaft parts spread along x by `1 + factor` around `fromX` */
+  spread: { factor: 0.25, fromX: -0.6 },
+} as const
+
+/** Sound (manual-gearbox.md §11). */
+export const AUDIO = {
+  whineGain: 0.02,
+  /** output speed (rad/s) at which the whine reaches full gain */
+  whineFullW: 60,
+  reverseGainFactor: 4,
+} as const
+
+/** Power-path tubes start at the crankshaft end and finish at the output flange. */
+export const FLOW_TUBE = { startX: -7.0, endX: 4.45 } as const

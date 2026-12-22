@@ -6,13 +6,15 @@ import { site } from '@/app/site.config'
 import Logo from './Logo.vue'
 import Breadcrumb from './Breadcrumb.vue'
 import LangSwitch from './LangSwitch.vue'
+import { useUiStore } from '@/stores/ui'
 
 const route = useRoute()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
+const store = useUiStore()
+const onMechanism = computed(() => !!route.meta.full)
 const home = computed(() => `/${locale.value}`)
 const sub = computed(() => (locale.value === 'th' ? site.brand : site.name.th))
 const main = computed(() => (locale.value === 'th' ? site.name.th : site.brand))
-void route
 </script>
 
 <template>
@@ -25,11 +27,54 @@ void route
       </span>
     </RouterLink>
     <Breadcrumb />
-    <LangSwitch class="push" />
+    <div class="push tools">
+      <template v-if="onMechanism">
+        <label class="detail" :title="t('mechanism.detailHint')">
+          <input v-model="store.detail" type="checkbox" role="switch" data-testid="detail" />
+          {{ t('mechanism.detail') }}
+        </label>
+        <button
+          type="button"
+          class="sound"
+          :aria-pressed="store.sound"
+          :aria-label="store.sound ? t('mechanism.soundOff') : t('mechanism.soundOn')"
+          :title="store.sound ? t('mechanism.soundOff') : t('mechanism.soundOn')"
+          data-testid="sound"
+          @click="store.sound = !store.sound"
+        >
+          {{ store.sound ? '🔊' : '🔇' }}
+        </button>
+      </template>
+      <LangSwitch />
+    </div>
   </header>
 </template>
 
 <style scoped>
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--mute);
+  cursor: pointer;
+}
+.sound {
+  font-size: 16px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.sound[aria-pressed='true'] {
+  border-color: var(--acc);
+}
 header {
   display: flex;
   align-items: center;

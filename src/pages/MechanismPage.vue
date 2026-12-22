@@ -7,10 +7,12 @@ import ControlRenderer from '@/components/ControlRenderer.vue'
 import DadBubble from '@/components/DadBubble.vue'
 import Segmented from '@/components/Segmented.vue'
 import TourPlayer from '@/stage/tour/TourPlayer.vue'
+import { useUiStore } from '@/stores/ui'
 
 // Generic: knows nothing about any particular mechanism. Everything comes from the instance.
 const route = useRoute()
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const store = useUiStore()
 const category = String(route.params.category)
 const id = String(route.params.id)
 const canvas = ref<HTMLCanvasElement>()
@@ -27,14 +29,16 @@ const caseOptions = computed(() =>
 const lookOptions = computed(() =>
   (['studio', 'blueprint'] as const).map((v) => ({ value: v, label: t(`mechanism.look.${v}`) })),
 )
-const shown = computed(() => m.readouts.value.filter((r) => !r.detailOnly)) // detail mode arrives in phase 4
+const shown = computed(() => m.readouts.value.filter((r) => store.detail || !r.detailOnly))
 const big = computed(() => shown.value.filter((r) => r.big))
 const small = computed(() => (tourUi.value.active ? [] : shown.value.filter((r) => !r.big)))
 const tip = computed(() => {
   const h = m.hover.value
-  return h
-    ? { name: t(`${h.part.labelKey}.name`), desc: t(`${h.part.labelKey}.desc`), x: h.x, y: h.y }
-    : null
+  if (!h) return null
+  const key = `${h.part.labelKey}.name`
+  // detail mode adds the English name next to a Thai one
+  const en = store.detail && locale.value !== 'en' ? t(key, {}, { locale: 'en' }) : ''
+  return { name: t(key), en, desc: t(`${h.part.labelKey}.desc`), x: h.x, y: h.y }
 })
 </script>
 
@@ -95,6 +99,7 @@ const tip = computed(() => {
           data-testid="tip"
         >
           <b>{{ tip.name }}</b>
+          <i v-if="tip.en">{{ tip.en }}</i>
           <span>{{ tip.desc }}</span>
         </div>
       </div>
@@ -119,6 +124,7 @@ const tip = computed(() => {
       <TourPlayer
         v-if="tourUi.active"
         :tour="tourUi"
+        :detail="store.detail"
         @next="m.tour.next()"
         @prev="m.tour.prev()"
         @replay="m.tour.replay()"
@@ -165,7 +171,23 @@ const tip = computed(() => {
           />{{ t('mechanism.flow') }}</label
         >
         <label class="chk"
+          ><input
+            type="checkbox"
+            :checked="ui.tubes"
+            data-testid="tubes"
+            @change="m.setTubes(($event.target as HTMLInputElement).checked)"
+          />{{ t('mechanism.tubes') }}</label
+        >
+        <label class="chk"
           ><input v-model="ui.labels" type="checkbox" />{{ t('mechanism.labels') }}</label
+        >
+        <label class="chk"
+          ><input
+            type="checkbox"
+            :checked="ui.explode"
+            data-testid="explode"
+            @change="m.setExplode(($event.target as HTMLInputElement).checked)"
+          />{{ t('mechanism.explode') }}</label
         >
       </section>
 
@@ -173,6 +195,19 @@ const tip = computed(() => {
         <h2>{{ t('mechanism.selected') }}</h2>
         <b>{{ t(`${m.selected.value.labelKey}.name`) }}</b>
         <p>{{ t(`${m.selected.value.labelKey}.desc`) }}</p>
+        <dl
+          v-if="store.detail && m.selected.value.specs?.length"
+          class="specs"
+          data-testid="part-specs"
+        >
+          <template v-for="sp in m.selected.value.specs" :key="sp.labelKey">
+            <dt>{{ t(sp.labelKey) }}</dt>
+            <dd>{{ sp.value }}</dd>
+          </template>
+        </dl>
+        <p v-if="store.detail && m.selected.value.detailKey" class="detailtxt">
+          {{ t(m.selected.value.detailKey) }}
+        </p>
         <button type="button" @click="m.selected.value = null">{{ t('mechanism.close') }}</button>
       </section>
 
@@ -180,13 +215,35 @@ const tip = computed(() => {
         <kbd v-for="k in ['1–5', 'R', 'N']" :key="k">{{ k }}</kbd> {{ t('mechanism.keys.gear') }} ·
         <kbd>Space</kbd> {{ t('mechanism.keys.clutch') }} · <kbd>C</kbd>
         {{ t('mechanism.keys.case') }} · <kbd>P</kbd> {{ t('mechanism.keys.pause') }} · <kbd>L</kbd>
-        {{ t('mechanism.keys.labels') }}
+        {{ t('mechanism.keys.labels') }} · <kbd>E</kbd> {{ t('mechanism.keys.explode') }} ·
+        <kbd>T</kbd>
+        {{ t('mechanism.keys.tour') }}
       </p>
     </aside>
   </section>
 </template>
 
 <style scoped>
+.specs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.specs dt {
+  color: var(--mute);
+}
+.specs dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.tip i {
+  display: block;
+  font-style: normal;
+  color: var(--mute);
+  font-size: 12px;
+}
 .bubbles {
   display: grid;
   gap: 8px;

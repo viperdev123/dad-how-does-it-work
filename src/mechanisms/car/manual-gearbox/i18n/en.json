@@ -200,5 +200,10 @@
       "holdClutch": "Try holding the clutch button",
       "shift1": "Try shifting into first"
     }
+  },
+  "spec": {
+    "teeth": "Teeth",
+    "module": "Module",
+    "helix": "Helix angle"
   }
 }

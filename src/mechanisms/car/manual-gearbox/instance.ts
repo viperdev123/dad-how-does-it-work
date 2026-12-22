@@ -5,6 +5,7 @@ import { createControls, createReadouts, createShortcuts, createStatus } from '.
 import { advance, createState, dadKey, flowSet, requestGear as request, setGear } from './model'
 import { NS } from './parts'
 import { poseGearbox } from './pose'
+import { audioParams, decorateParts, flowTubes } from './extras'
 import { tour } from './tour'
 import { GEAR_IDS, MODEL, VIEWS, type Gear } from './spec'
 
@@ -16,6 +17,9 @@ export function create(ctx: StageContext): MechanismInstance {
 
   poseGearbox(sc, state)
   ctx.stage.scene.add(sc.root)
+  decorateParts(sc.parts, sc.root)
+  let prevGear = state.engaged
+  let clicks = 0
 
   return {
     root: sc.root,
@@ -46,7 +50,17 @@ export function create(ctx: StageContext): MechanismInstance {
       // model time = scaled dt × timeBase so the default 0.5× animation speed matches the prototype
       advance(state, dt * MODEL.timeBase)
       poseGearbox(sc, state)
+      if (state.engaged !== prevGear) {
+        prevGear = state.engaged
+        clicks++
+      }
     },
+    audio() {
+      const c = clicks
+      clicks = 0
+      return audioParams(state, c)
+    },
+    flowTubes: flowTubes(),
     powerFlow: () => flowSet(state),
     status: createStatus(state),
     dadLine: () => `${NS}.dad.${dadKey(state)}`,

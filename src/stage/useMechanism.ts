@@ -1,4 +1,4 @@
-import { onBeforeUnmount, reactive, ref, shallowRef, type Ref } from 'vue'
+import { onBeforeUnmount, reactive, ref, shallowRef, watch, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import * as THREE from 'three'
 import { findMechanism } from '@/mechanisms/registry'
@@ -7,6 +7,10 @@ import { Stage, webgl2Supported } from './Stage'
 import { Picking, type PickHit } from './picking'
 import { PowerFlow } from './powerFlow'
 import { FocusFx } from './focus'
+import { Explode } from './explode'
+import { TubeFlow } from './tubeFlow'
+import { AudioEngine } from './audio'
+import { useUiStore } from '@/stores/ui'
 import { TourEngine } from './tour/TourEngine'
 import type { TourHost, TourSnapshot } from './tour/types'
 import type { CaseMode } from './cutaway'
@@ -48,7 +52,10 @@ export function useMechanism(
     look: 'studio' as LookId,
     flow: true,
     labels: true,
+    explode: false,
+    tubes: true,
   })
+  const store = useUiStore()
   const hover = ref<Hover | null>(null)
   const selected = ref<PartDef | null>(null)
   const readouts = ref<
@@ -64,10 +71,19 @@ export function useMechanism(
   let flow: PowerFlow | null = null
   let fx: FocusFx | null = null
   let engine: TourEngine | null = null
+  let explode: Explode | null = null
+  let tubes: TubeFlow | null = null
+  const audio = new AudioEngine()
   let userSpeed: number | null = null
   let off: (() => void) | null = null
   let disposed = false
   const keys = new Map<string, () => void>() // pending key-ups
+
+  watch(selected, (p) => fx?.setSelected(p?.id ?? null))
+  watch(
+    () => store.sound,
+    (on) => void (on ? audio.enable() : audio.disable()),
+  )
 
   const nf = (v: number, o?: Intl.NumberFormatOptions) =>
     new Intl.NumberFormat(locale.value, o).format(v)
@@ -108,6 +124,8 @@ export function useMechanism(
       flow.setParts(inst.parts)
       const byId = new Map(inst.parts.map((p) => [p.id, p]))
       fx = new FocusFx(inst.parts, s.cutaway, s.post)
+      explode = new Explode(inst.parts, s.scene)
+      if (inst.flowTubes?.length) tubes = new TubeFlow(inst.flowTubes, s.scene)
       if (inst.tour?.length) {
         hasTour.value = true
         engine = new TourEngine(
@@ -142,9 +160,14 @@ export function useMechanism(
 
       let acc = TICK
       off = s.onFrame((dt, elapsed) => {
+        explode?.before()
         if (!ui.paused) inst.update(dt * ui.speed)
+        explode?.after()
         engine?.update(dt)
-        flow!.update(elapsed, inst.powerFlow?.() ?? null, s.looks.look)
+        const on = inst.powerFlow?.() ?? null
+        flow!.update(elapsed, on, s.looks.look)
+        tubes?.update(elapsed, on, s.looks.look)
+        audio.update(ui.paused ? null : (inst.audio?.() ?? null))
         picking!.update()
         acc += dt
         if (acc >= TICK) {
@@ -192,7 +215,7 @@ export function useMechanism(
       dim: (on) => fx?.setDim(on),
       isolate: (ids) => fx?.setIsolate(ids),
       caseMode: (m) => setCase(m),
-      explode: () => {},
+      explode: (on) => setExplode(on),
       timeScale: (v) => {
         if (v === null) {
           if (userSpeed !== null) ui.speed = userSpeed
@@ -227,6 +250,14 @@ export function useMechanism(
     ui.look = l
     stage?.looks.set(l)
   }
+  function setExplode(v: boolean) {
+    ui.explode = v
+    explode?.set(v)
+  }
+  function setTubes(v: boolean) {
+    ui.tubes = v
+    if (tubes) tubes.enabled = v
+  }
   function setFlow(v: boolean) {
     ui.flow = v
     if (flow) flow.enabled = v
@@ -239,6 +270,7 @@ export function useMechanism(
     c: () => setCase(({ cut: 'closed', closed: 'hidden', hidden: 'cut' } as const)[ui.caseMode]),
     p: () => (ui.paused = !ui.paused),
     l: () => (ui.labels = !ui.labels),
+    e: () => setExplode(!ui.explode),
     t: () => tour.toggle(),
     arrowright: () => engine?.active && engine.next(),
     arrowleft: () => engine?.active && engine.prev(),
@@ -283,6 +315,9 @@ export function useMechanism(
     off?.()
     picking?.dispose()
     flow?.dispose()
+    tubes?.dispose()
+    explode?.dispose()
+    audio.dispose()
     fx?.dispose()
     engine?.dispose()
     instance.value?.dispose()
@@ -311,6 +346,8 @@ export function useMechanism(
     setCase,
     setLook,
     setFlow,
+    setExplode,
+    setTubes,
     goView,
   }
 }

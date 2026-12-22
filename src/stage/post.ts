@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import {
   BlendFunction,
+  KernelSize,
   Effect,
   EffectComposer,
   EffectPass,
@@ -41,12 +42,13 @@ export class PostFx {
     })
     this.composer.addPass(new RenderPass(scene, camera))
     this.outline = new OutlineEffect(scene, camera, {
-      blendFunction: BlendFunction.NORMAL,
-      edgeStrength: 4,
+      blendFunction: BlendFunction.SCREEN,
+      edgeStrength: 6,
       visibleEdgeColor: 0xff6a1a,
       hiddenEdgeColor: 0xff6a1a,
       xRay: true,
-      blur: false,
+      blur: true,
+      kernelSize: KernelSize.SMALL,
       height: 720,
     })
     const tone = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC })
@@ -57,7 +59,11 @@ export class PostFx {
     this.exposureEffect.exposure = v
   }
 
-  setColor(hex: number) {
+  /** Light backgrounds need a dark, alpha-blended outline; SCREEN only brightens. */
+  setLook(look: 'studio' | 'blueprint') {
+    const light = look === 'blueprint'
+    this.outline.blendMode.blendFunction = light ? BlendFunction.ALPHA : BlendFunction.SCREEN
+    const hex = light ? 0xe04400 : 0xff6a1a
     this.outline.visibleEdgeColor.setHex(hex)
     this.outline.hiddenEdgeColor.setHex(hex)
   }
