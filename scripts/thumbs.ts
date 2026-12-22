@@ -2,11 +2,12 @@
 // <id>.webp for the cards and <id>.jpg for Open Graph. Run with `npm run thumbs`.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { test } from '@playwright/test'
+import { mechanisms } from '../src/mechanisms/registry'
 
-const READY = [
-  { category: 'car', id: 'manual-gearbox' },
-  { category: 'car', id: 'disc-brake' },
-]
+// every ready mechanism in the registry gets a cover: adding a mechanism needs no edit here
+const READY = mechanisms
+  .filter((m) => m.status === 'ready')
+  .map((m) => ({ category: m.category, id: m.id }))
 const OUT = 'public/thumbs'
 
 type Hook = {
