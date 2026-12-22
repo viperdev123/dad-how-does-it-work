@@ -1,0 +1,147 @@
+{
+  "name": "Air fryer",
+  "blurb": "A small oven with a strong fan: fast hot air makes food crisp with almost no oil",
+  "part": {
+    "housing": {
+      "name": "Housing",
+      "desc": "The outer shell. It keeps the hot air inside and is cut open here so you can see in"
+    },
+    "tempDial": {
+      "name": "Temperature dial",
+      "desc": "Sets the temperature the thermostat holds, from 80 to 200 °C"
+    },
+    "timerDial": {
+      "name": "Timer dial",
+      "desc": "Sets how many minutes to cook. It turns back toward zero as time runs out"
+    },
+    "element": {
+      "name": "Heating element",
+      "desc": "A coil of resistance wire. Electricity heats it until it glows, like the coil in a toaster"
+    },
+    "fan": {
+      "name": "Fan",
+      "desc": "Blows the hot air down past the food and sucks it back up again, over and over"
+    },
+    "motor": {
+      "name": "Fan motor",
+      "desc": "Spins the fan. It sits above the coil so it stays away from the heat"
+    },
+    "sensor": {
+      "name": "Temperature sensor",
+      "desc": "Measures the air. The thermostat switches the coil on and off by what it reads"
+    },
+    "basket": {
+      "name": "Basket",
+      "desc": "A tray with holes, so hot air can flow through the food from every side. It slides out like a drawer"
+    },
+    "food": {
+      "name": "Food (chips)",
+      "desc": "It turns from pale to golden as its surface dries out and browns"
+    },
+    "switch": {
+      "name": "Safety switch",
+      "desc": "The basket presses it when it is home. Pull the basket out and the switch cuts the power to the coil and the fan"
+    }
+  },
+  "dad": {
+    "rest": "Cold and switched off. Press start and watch the coil and the fan.",
+    "cooling": "Switched off, but the air inside is still hot. It cools slowly.",
+    "out": "The basket is out, so the safety switch cut the power. The timer waits. Push the basket back and it carries on.",
+    "done": "Ding! The timer ran out and the power is off. Look at the colour of the chips.",
+    "preheat": "Warming up. The coil is on full power (1500 W) until the air reaches the set temperature.",
+    "hold": "At temperature. The thermostat clicks the coil on and off to keep the air steady.",
+    "steam": "The surface is at 100 °C and the water on it is boiling away as steam. The food is drying out.",
+    "brown": "Dry and hotter than 150 °C: now the surface browns and goes crisp."
+  },
+  "ctrl": {
+    "temp": "Temperature",
+    "timer": "Timer",
+    "run": "Start cooking",
+    "basket": "Basket in"
+  },
+  "readout": {
+    "air": "Air temperature (°C)",
+    "doneness": "Doneness",
+    "set": "Set temperature (°C)",
+    "element": "Heating element",
+    "on": "On",
+    "off": "Off",
+    "timer": "Timer (min:sec)",
+    "food": "Food surface (°C)",
+    "fan": "Fan speed",
+    "core": "Food centre (°C)",
+    "water": "Water left on the surface (g)",
+    "h": "Heat transfer (W/m²·K)",
+    "power": "Electric power now (W)",
+    "energy": "Energy used (Wh)"
+  },
+  "status": {
+    "heating": "Heating",
+    "basketOut": "Basket out",
+    "done": "Done"
+  },
+  "shortcut": {
+    "run": "Start / stop",
+    "basket": "Basket in / out",
+    "temp": "Temperature ±10"
+  },
+  "view": {
+    "overview": "Overview",
+    "inside": "Inside",
+    "heater": "Coil and fan",
+    "basket": "Basket",
+    "panel": "Controls"
+  },
+  "spec": {
+    "power": "Power",
+    "turns": "Turns",
+    "blades": "Blades",
+    "holes": "Holes",
+    "chips": "Chips",
+    "range": "Range",
+    "band": "Thermostat band"
+  },
+  "tour": {
+    "s1": {
+      "title": "A small oven with a fan",
+      "kid": "Dad, how can it fry without oil?",
+      "dad": "It does not really fry. An air fryer is a small oven with a very strong fan, so the hot air rushes around the food.",
+      "dad2": "Three things do the work: a hot coil on top, a fan next to it, and a basket with holes. Watch them start.",
+      "detail": "Cooking by moving hot air is called convection. This is a countertop convection oven, small enough that the air changes very quickly."
+    },
+    "s2": {
+      "title": "The hot coil",
+      "kid": "Where does the heat come from?",
+      "dad": "From the coil. Electricity pushes through thin resistance wire, and the wire gets hot until it glows. It uses 1500 W, about as much as a kettle.",
+      "dad2": "The little sensor next to it measures the air. When the air is too cool the thermostat turns the coil on, and when it is hot enough, off.",
+      "detail": "1500 W for 3 minutes is 270 kJ. The air alone would heat in seconds; most of the energy warms the metal and walls, and some leaks out."
+    },
+    "s3": {
+      "title": "The fan",
+      "kid": "Why does it need a fan?",
+      "dad": "Still hot air barely helps. A cool, damp layer sticks to the food and protects it. The fan blows that layer away, again and again.",
+      "dad2": "It pushes the air down through the coil, around the food, under the basket, and up the sides back to the fan. A loop that never stops.",
+      "detail": "Heat flows into the food as h × area × temperature difference. With the fan on, h goes from about 8 to about 70 W/m²·K, almost nine times more."
+    },
+    "s4": {
+      "title": "The water boils away",
+      "kid": "Why does the food go crisp?",
+      "dad": "Raw food is wet on the outside. The surface cannot get hotter than 100 °C while there is water on it. The water has to boil away first.",
+      "dad2": "Fast hot air carries the steam off. Watch the surface temperature stop at 100 °C, then climb once it is dry.",
+      "detail": "Turning 1 kg of water to steam takes 2.26 MJ. The 15 g on the chips needs about 34 kJ, which is why the surface waits at 100 °C."
+    },
+    "s5": {
+      "title": "Browning",
+      "kid": "Why does it turn brown and taste good?",
+      "dad": "Once the surface is dry it can go above 150 °C. Then the sugars and proteins on it react and turn golden brown. That is where the crisp and the taste come from.",
+      "dad2": "Hotter means faster, but too hot or too long and it burns. That is why you set the temperature and the timer.",
+      "detail": "This is the Maillard reaction. In the model it starts at 150 °C and reaches full speed at 200 °C. Doneness is half dryness and half browning."
+    },
+    "s6": {
+      "title": "Thermostat, timer and safety",
+      "dad": "The thermostat lets the air drift about 5 degrees above and below the set value, then clicks the coil on or off. The timer counts down, and when it ends everything stops.",
+      "dad2": "Now the basket comes out. The safety switch lets go and cuts the power to the coil and the fan, so you never touch a live coil. Push it back and it carries on.",
+      "detail": "The on-off band (hysteresis) is ±5 °C, so the coil does not click many times a second. Now you try: change the temperature and the time."
+    }
+  }
+}

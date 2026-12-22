@@ -10,13 +10,12 @@ describe('registry', () => {
   it('every mechanism belongs to a known category', () => {
     for (const m of mechanisms) expect(categories.map((c) => c.id)).toContain(m.category)
   })
-  it('the ready mechanisms are the gearbox and the disc brake, in card order', () => {
-    const ready = mechanisms.filter((m) => m.status === 'ready').map((m) => m.id)
-    expect(ready).toEqual(['manual-gearbox', 'disc-brake'])
-    expect(
-      byCategory('car')
+  it('the ready mechanisms are listed in card order per category', () => {
+    const ready = (c: 'car' | 'home') =>
+      byCategory(c)
+        .filter((m) => m.status === 'ready')
         .map((m) => m.id)
-        .slice(0, 2),
-    ).toEqual(ready)
+    expect(ready('car')).toEqual(['manual-gearbox', 'disc-brake'])
+    expect(ready('home')).toEqual(['air-conditioner', 'electric-fan', 'air-fryer'])
   })
 })

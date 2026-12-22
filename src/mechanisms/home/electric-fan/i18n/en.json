@@ -1,0 +1,203 @@
+{
+  "name": "Electric fan",
+  "blurb": "A motor turns the blades to push air, and a small gearbox on its tail swings the whole head left and right",
+  "part": {
+    "housing": {
+      "name": "Motor housing",
+      "desc": "Covers the coils and the rotor; cut in half so you can see inside"
+    },
+    "stator": {
+      "name": "Stator",
+      "desc": "The iron core that stays still. The coils are wound on it and make a magnetic field that follows the mains"
+    },
+    "coils": {
+      "name": "Coils",
+      "desc": "Copper wire wound in loops. Mains current (50 Hz) makes a magnetic field. The speed switch picks which tap of the coil gets the power"
+    },
+    "rotor": {
+      "name": "Rotor",
+      "desc": "A spinning drum ringed by short-circuited aluminium bars, with no wire connected. The stator's field induces currents in it and drags it round"
+    },
+    "shaft": {
+      "name": "Motor shaft",
+      "desc": "One shaft carries the rotor, the blades and the worm at the tail end"
+    },
+    "hub": {
+      "name": "Blade hub",
+      "desc": "Holds the five blades on the shaft"
+    },
+    "blades": {
+      "name": "Blades",
+      "desc": "Pitched about 25° like a screw. As they turn they scoop air from behind and push it forward"
+    },
+    "frontGuard": {
+      "name": "Front guard",
+      "desc": "A dome of wire that keeps fingers out of the blades and still lets the air through"
+    },
+    "rearGuard": {
+      "name": "Rear guard",
+      "desc": "A flat grille behind the blades, fixed to the motor, that keeps fingers out from the back"
+    },
+    "gearbox": {
+      "name": "Oscillation gearbox",
+      "desc": "A small case at the tail of the motor holding a gear train that slows the motor down a lot. Cut open to show the gears"
+    },
+    "worm": {
+      "name": "Worm",
+      "desc": "A screw thread on the motor shaft. It takes 24 turns to push the wheel round once"
+    },
+    "wormWheel": {
+      "name": "Worm wheel",
+      "desc": "A 24-tooth wheel meshing with the worm: it cuts the speed by 24 times"
+    },
+    "pinion": {
+      "name": "Pinion",
+      "desc": "An 8-tooth gear on the same axle as the worm wheel. It meshes with the bigger output gear"
+    },
+    "outputGear": {
+      "name": "Output gear",
+      "desc": "A 48-tooth gear, 6 times bigger than the pinion, so it turns 6 times slower again"
+    },
+    "clutch": {
+      "name": "Oscillation knob",
+      "desc": "Push down and the gears mesh: the head swings. Pull up and they come apart: the head stays put, though the blades keep spinning"
+    },
+    "crank": {
+      "name": "Crank arm",
+      "desc": "A short arm under the output gear. Its tip goes round a small circle and takes the rod with it"
+    },
+    "rod": {
+      "name": "Connecting rod",
+      "desc": "One end is on the crank tip, the other on a post fixed to the stand. The rod never changes length, so the head has to turn as the crank goes round"
+    },
+    "post": {
+      "name": "Rod post",
+      "desc": "A small post fixed to the stand. It does not move with the head. The rod hooks on here"
+    },
+    "neck": {
+      "name": "Neck",
+      "desc": "A sleeve that turns on the pole so the head can swing, with a hinge so the head can tilt up and down"
+    },
+    "tilt": {
+      "name": "Tilt knob",
+      "desc": "Loosen it, tip the head up or down, then tighten it again"
+    },
+    "pole": {
+      "name": "Pole",
+      "desc": "The tube that lifts the head up high. Many real fans let you adjust its height"
+    },
+    "base": {
+      "name": "Base",
+      "desc": "A heavy round foot that stops the fan toppling over"
+    },
+    "switch": {
+      "name": "Speed switch",
+      "desc": "Chooses which tap of the coil gets the power: off, low, medium, high"
+    }
+  },
+  "dad": {
+    "rest": "The fan is off. Pick a speed and watch how slowly the blades pick up.",
+    "spinup": "The blades are not up to speed yet. They are heavy, so they need a moment to get going.",
+    "run": "The speed is steady. The pull from the coils matches the push back from the air, so the breeze is even.",
+    "swing": "The head swings because the gears slow the crank right down, and the rod then tugs the head left and right.",
+    "coast": "You switched off, but the blades keep spinning on momentum and slow down only because of the air.",
+    "tilt": "The head is tipped up, so the breeze goes higher too. Tilt it and watch the rod follow."
+  },
+  "ctrl": {
+    "speed": "Fan speed",
+    "speed0": "Off",
+    "speed1": "Low",
+    "speed2": "Med",
+    "speed3": "High",
+    "oscillate": "Swing the head (knob pushed down)",
+    "tilt": "Tilt"
+  },
+  "readout": {
+    "rpm": "Blade speed (rpm)",
+    "airflow": "Airflow (m³/min)",
+    "airspeed": "Air speed (m/s)",
+    "angle": "Head angle now",
+    "range": "Widest swing",
+    "period": "One swing there and back (s)",
+    "tap": "Power into the coil",
+    "slip": "Slip (rotor behind the field)",
+    "power": "Power given to the air (W)",
+    "crank": "Crank speed (rpm)",
+    "reduction": "Gear reduction"
+  },
+  "status": {
+    "swinging": "Swinging",
+    "coasting": "Coasting",
+    "tilted": "Head tilted"
+  },
+  "shortcut": {
+    "speed": "Fan speed (0–3)",
+    "oscillate": "Swing on/off"
+  },
+  "view": {
+    "overview": "Overview",
+    "motor": "Motor",
+    "gearbox": "Gearbox",
+    "linkage": "Rod",
+    "blades": "Blades",
+    "top": "Top view"
+  },
+  "spec": {
+    "count": "Number of blades",
+    "diameter": "Diameter",
+    "pitch": "Blade pitch",
+    "taps": "Power to the coil (low / med / high)",
+    "poles": "Poles",
+    "slip": "Slip at full speed",
+    "starts": "Thread starts",
+    "teeth": "Teeth",
+    "reduction": "Total reduction",
+    "radius": "Arm radius",
+    "length": "Length",
+    "range": "Tilt"
+  },
+  "tour": {
+    "s1": {
+      "title": "What a fan really does",
+      "kid": "Dad, does a fan make the air colder?",
+      "dad": "No, it does not. A fan does not cool the air at all. It just pushes the air around.",
+      "dad2": "But moving air helps the sweat on your skin dry faster, and drying sweat takes heat away with it. That is why you feel cool. Let's see how this one pushes air.",
+      "detail": "Run a fan in an empty room and the room gets no cooler. The motor even gives off a little heat."
+    },
+    "s2": {
+      "title": "A motor with no wires to the rotor",
+      "kid": "The blades are on the rotor and the rotor has no wires. How does it turn?",
+      "dad": "The copper coils stay still. They get mains power that flips direction 50 times a second, so they make a magnetic field that slides around the motor.",
+      "dad2": "That sliding field passes the rotor's aluminium bars and makes a current in them, and the field pushes on that current. So the rotor follows the field, but always lags a little behind.",
+      "detail": "The field turns at 1,500 rpm (50 Hz, 4 poles). The rotor runs about 13% slower, about 1,300 rpm at full speed. If it ever caught up, no current would be induced in the bars and nothing would pull it. That lag is called slip."
+    },
+    "s3": {
+      "title": "Low, medium, high",
+      "kid": "Why does it turn slower when I press a different button?",
+      "dad": "The coil has several taps. On low, less power reaches the coil, so the field is weaker and it pulls the rotor less hard.",
+      "dad2": "The air's push-back on the blades grows very quickly with speed. The fan settles where the pull from the coils equals the push-back of the air. A stronger coil settles at a higher speed.",
+      "detail": "The pull on the rotor goes with the voltage squared (low at 35% gives only about 12% of the full pull). Air drag goes with speed squared. That balances at about 800, 1,050 and 1,300 rpm."
+    },
+    "s4": {
+      "title": "How the blades push the air",
+      "kid": "Why are the blades tilted?",
+      "dad": "A flat blade would just spin and push the air nowhere. Tilt it like the thread of a screw and it scoops air from behind and slides it forward.",
+      "dad2": "Spin twice as fast and you get twice the air. The guard is only there to keep fingers out; its thin wires hardly block the breeze.",
+      "detail": "Air speed ≈ 0.2 × ω × R × tan(25°). At 1,300 rpm that is about 1.8 m/s. Over a 0.066 m² disc that is about 7 m³/min. The 0.2 is the share that slips around the blades."
+    },
+    "s5": {
+      "title": "Gears that slow things right down",
+      "kid": "So how does it swing? The blades turn over a thousand times a minute!",
+      "dad": "A worm on the back of the shaft turns 24 times before the wheel turns once. Then an 8-tooth gear driving a 48-tooth one slows it 6 times more.",
+      "dad2": "That is 144 times in all. The blades turn about 1,300 times a minute and the last gear only about 9, which is slow enough for a gentle swing.",
+      "detail": "24 × 6 = 144 : 1. At 1,300 rpm the output gear turns 9 times a minute, so one swing there and back takes 6.6 s. On screen the motor shaft is slowed so you can follow it, but the gear train at the back runs at its true speed."
+    },
+    "s6": {
+      "title": "The rod swings the head",
+      "kid": "The gear just goes round and round. How does the head go side to side?",
+      "dad": "Under the gear there is a short arm whose tip goes round in a small circle. A rod links the tip to a post on the stand, which never moves.",
+      "dad2": "The rod never changes length, so as the arm goes round the head is pulled one way, then the other. Pull the knob up and the gears come apart, and the head stops where it is. It is the same idea as the rod on a steam train's wheel.",
+      "detail": "A 45 mm arm and a 155 mm rod swing the head about ±42°. A shorter arm would swing it less."
+    }
+  }
+}

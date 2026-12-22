@@ -1,5 +1,8 @@
 import discBrake from './car/disc-brake'
 import manualGearbox from './car/manual-gearbox'
+import airConditioner from './home/air-conditioner'
+import airFryer from './home/air-fryer'
+import electricFan from './home/electric-fan'
 import type { CategoryDef, CategoryId, MechanismModule } from './types'
 
 export const categories: CategoryDef[] = [
@@ -20,9 +23,9 @@ export const mechanisms: MechanismModule[] = [
   manualGearbox,
   discBrake,
   soon('four-stroke-engine', 'car', 3),
-  soon('air-conditioner', 'home', 1),
-  soon('electric-fan', 'home', 2),
-  soon('air-fryer', 'home', 3),
+  airConditioner,
+  electricFan,
+  airFryer,
 ]
 
 export const isCategory = (v: string): v is CategoryId => categories.some((c) => c.id === v)

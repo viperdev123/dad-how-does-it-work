@@ -1,0 +1,179 @@
+{
+  "name": "Air conditioner",
+  "blurb": "It does not make cold: a pump of refrigerant carries heat from inside the room to the air outside",
+  "part": {
+    "wall": {
+      "name": "Wall",
+      "desc": "Inside on one side, outside on the other. Only two thin copper pipes go through it"
+    },
+    "indoorCase": {
+      "name": "Indoor unit case",
+      "desc": "Warm room air comes in at the top and cooled air goes out at the bottom"
+    },
+    "filter": {
+      "name": "Air filter",
+      "desc": "A fine mesh that catches dust so the cold coil stays clean. Wash it now and then"
+    },
+    "evaporator": {
+      "name": "Evaporator coil",
+      "desc": "A copper pipe in thin aluminium fins. The refrigerant boils inside it at about 10 °C and soaks up heat from the room air"
+    },
+    "blower": {
+      "name": "Blower fan",
+      "desc": "A long drum that pulls room air through the coil and pushes it out of the unit"
+    },
+    "louvres": {
+      "name": "Louvres",
+      "desc": "The flap and the slats aim the cool air where you want it"
+    },
+    "sensor": {
+      "name": "Room sensor",
+      "desc": "Measures the air coming in. The thermostat compares it with the number you set"
+    },
+    "valve": {
+      "name": "Expansion valve",
+      "desc": "A tiny opening. The refrigerant squeezes through, the pressure drops and the liquid turns cold"
+    },
+    "suction": {
+      "name": "Suction pipe",
+      "desc": "The thick pipe: cold low-pressure gas goes back to the compressor"
+    },
+    "liquid": {
+      "name": "Liquid pipe",
+      "desc": "The thin pipe: warm liquid under high pressure goes to the indoor unit"
+    },
+    "discharge": {
+      "name": "Discharge pipe",
+      "desc": "Carries the hot, squeezed gas from the compressor to the outdoor coil. Too hot to touch"
+    },
+    "outdoorCase": {
+      "name": "Outdoor unit case",
+      "desc": "Protects the compressor and the coil from rain and sun, and lets the air through"
+    },
+    "guard": {
+      "name": "Fan guard",
+      "desc": "A grille so nobody puts a finger into the fan"
+    },
+    "condFan": {
+      "name": "Outdoor fan",
+      "desc": "Blows outside air across the hot coil so the heat can leave"
+    },
+    "condenser": {
+      "name": "Condenser coil",
+      "desc": "The refrigerant gives up its heat here to the outside air and turns back into a liquid"
+    },
+    "compressor": {
+      "name": "Compressor",
+      "desc": "Squeezes the gas to a high pressure. Squeezing makes it hot, hotter than the air outside"
+    },
+    "motor": {
+      "name": "Compressor motor",
+      "desc": "The one part that uses a lot of electricity. It pays for moving the heat uphill"
+    }
+  },
+  "dad": {
+    "off": "Switched off. The room slowly warms up to the temperature outside.",
+    "cooling": "The compressor is running. Heat goes from the room into the refrigerant, and out through the outdoor coil.",
+    "hotday": "A very hot day. The outdoor coil has to be even hotter to push heat into that air, so the compressor works harder and the COP drops.",
+    "idle": "The room has reached your number, so the compressor rests. The fan keeps the air moving, and the room warms up again slowly.",
+    "wait": "The room is warm again, but the compressor waits a couple of minutes before restarting. It does not like starting against high pressure."
+  },
+  "ctrl": {
+    "power": "Power on",
+    "set": "Set temperature",
+    "out": "Outdoor temperature",
+    "fan": "Indoor fan",
+    "fan1": "Low",
+    "fan2": "Medium",
+    "fan3": "High"
+  },
+  "comp": {
+    "off": "Off",
+    "running": "Running",
+    "standby": "Resting",
+    "wait": "Waiting"
+  },
+  "readout": {
+    "room": "Room temperature (°C)",
+    "cooling": "Cooling power (kW)",
+    "set": "Set temperature (°C)",
+    "comp": "Compressor",
+    "elec": "Electric power (kW)",
+    "cop": "COP (heat moved per electricity)",
+    "energy": "Energy used (kWh)",
+    "hot": "Heat given outside (kW)",
+    "tevap": "Evaporator temperature (°C)",
+    "tcond": "Condenser temperature (°C)",
+    "plow": "Low-side pressure (bar)",
+    "phigh": "High-side pressure (bar)",
+    "tdis": "Gas leaving the compressor (°C)",
+    "tliq": "Liquid leaving the condenser (°C)",
+    "carnot": "Best possible COP (Carnot)"
+  },
+  "status": {
+    "cooling": "Cooling",
+    "hot": "Hot day: heavy load"
+  },
+  "shortcut": {
+    "power": "Power on / off",
+    "set": "Set temperature ±1"
+  },
+  "view": {
+    "overview": "Overview",
+    "indoor": "Indoor unit",
+    "outdoor": "Outdoor unit",
+    "compressor": "Compressor",
+    "valve": "Expansion valve",
+    "top": "Top view"
+  },
+  "spec": {
+    "capacity": "Cooling capacity",
+    "efficiency": "Share of the best possible COP",
+    "fins": "Fins",
+    "blades": "Blades",
+    "refrigerant": "Refrigerant"
+  },
+  "tour": {
+    "s1": {
+      "title": "It moves heat, it does not make cold",
+      "kid": "Dad, does the air conditioner make cold air?",
+      "dad": "Not quite. Nothing here makes cold. It picks up heat inside the room and carries it outside, like a bucket that bails water out of a boat.",
+      "dad2": "Inside the copper pipes a liquid called refrigerant goes round and round, and never leaves. Follow the glowing dashes.",
+      "detail": "The heat leaving the room is about 3.4 kW. The outdoor unit gets rid of 4.4 kW: the room's heat plus the 1 kW of electricity (Q_hot = Q_cool + W)."
+    },
+    "s2": {
+      "title": "Indoors: the coil takes the heat",
+      "kid": "But the air that comes out is cold!",
+      "dad": "The fan pulls warm room air through the filter and over a coil that is only about 10 degrees. The refrigerant inside boils at that low temperature, and boiling soaks up heat, like a pan of water taking heat from the stove.",
+      "dad2": "The air gives its heat to the coil and leaves cold. Dust stays in the filter.",
+      "detail": "The coil sits below the room air by Q ÷ UA = 3.4 kW ÷ 176 W/K ≈ 19.5 K. A faster indoor fan raises that UA, so the coil is warmer and the unit works more efficiently."
+    },
+    "s3": {
+      "title": "The compressor squeezes the gas",
+      "kid": "Why does the gas have to be squeezed?",
+      "dad": "Now the gas is full of the room's heat but it is still cool, only about 15 degrees. Outside it is 35. Heat only flows from hot to cold by itself, so we squeeze it: squeezed gas gets hot, like a bicycle pump. Out comes gas at about 80 degrees.",
+      "dad2": "The motor is the only part that uses much electricity: about 1 kW to move 3.4 kW of heat. We pay for moving heat uphill.",
+      "detail": "COP = efficiency × T_evap ÷ (T_cond − T_evap) = 0.45 × 283.6 K ÷ 36.8 K ≈ 3.5. Pressure goes from about 11 bar to 30 bar (R32)."
+    },
+    "s4": {
+      "title": "Outdoors: the heat goes out",
+      "kid": "Why is the air outside hot?",
+      "dad": "Because that is where all the heat goes. The hot gas, about 47 degrees, runs through the outdoor coil. The fan blows 35-degree air over it, and the gas gives its heat to that air and turns back into a liquid.",
+      "dad2": "The air out there carries away the room's heat and the electricity's heat, 3.4 plus 1.0, about 4.4 kW. On a hot day the coil has to be hotter still, and that costs more electricity.",
+      "detail": "Condensing temperature = outdoor air + Q_hot ÷ UA = 35 + 4.4 kW ÷ 360 W/K ≈ 47 °C. Raise the outdoor temperature and watch the COP fall."
+    },
+    "s5": {
+      "title": "The valve makes it cold again",
+      "kid": "How does a tiny hole make something cold?",
+      "dad": "The liquid is still warm and under high pressure. It squeezes through a very small opening and the pressure drops. A bit of it boils at once and takes heat from the rest, so the whole stream drops to about 10 degrees.",
+      "dad2": "A spray can feels cold in your hand for the same reason. Now the refrigerant is cold again and goes back to the coil indoors, round and round.",
+      "detail": "The pressure falls from about 30 bar to 11 bar. Saturation temperature follows pressure: R32 boils at 47 °C under 30 bar and at 10 °C under 11 bar."
+    },
+    "s6": {
+      "title": "The thermostat and your turn",
+      "dad": "The room is almost at your number. At 1 degree below the setting the thermostat stops the compressor, and the room warms up slowly. At 1 degree above, it starts again. Try a lower set temperature or a hotter day, and watch the COP.",
+      "dad2": "That is why the unit hums on and off. A compressor that stops too often wears out, so it waits two minutes before it restarts.",
+      "detail": "Thermostat hysteresis ±1 K. Room: C·dT/dt = UA·(T_out − T) + 300 W − Q_cool, with C = 200 kJ/K and UA = 130 W/K."
+    }
+  }
+}
