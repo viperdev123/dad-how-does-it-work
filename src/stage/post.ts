@@ -40,6 +40,8 @@ export class PostFx {
       frameBufferType: THREE.HalfFloatType,
       multisampling: 4,
     })
+    // draw calls of every pass add up over a frame (reset in render), so the count means the whole frame
+    renderer.info.autoReset = false
     this.composer.addPass(new RenderPass(scene, camera))
     this.outline = new OutlineEffect(scene, camera, {
       blendFunction: BlendFunction.SCREEN,
@@ -87,6 +89,7 @@ export class PostFx {
   }
 
   render(dt: number) {
+    this.composer.getRenderer()?.info.reset()
     this.composer.render(dt)
   }
 

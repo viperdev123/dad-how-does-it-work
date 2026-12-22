@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "thumbs": "echo \"thumbs: implemented in phase 5\"",
+    "thumbs": "playwright test -c scripts/thumbs.config.ts",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

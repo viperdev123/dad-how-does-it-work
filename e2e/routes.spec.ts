@@ -33,6 +33,7 @@ test('root redirects to a language and html lang follows', async ({ page }) => {
 
 test('language switch keeps the page', async ({ page }) => {
   await page.goto('/th/car/manual-gearbox')
+  await expect(page.locator('h1')).toBeAttached() // the route has resolved, so the links point at it
   await page.getByRole('link', { name: 'EN' }).click()
   await expect(page).toHaveURL('/en/car/manual-gearbox')
 })

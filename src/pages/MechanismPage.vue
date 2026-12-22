@@ -44,6 +44,7 @@ const tip = computed(() => {
 
 <template>
   <section class="mech">
+    <h1 class="sr-only">{{ t(`mech.${id}.name`) }}</h1>
     <div class="stage-col">
       <div class="stage stage-bg">
         <canvas ref="canvas" :aria-label="t(`mech.${id}.name`)" data-testid="mech-canvas"></canvas>
@@ -224,6 +225,14 @@ const tip = computed(() => {
 </template>
 
 <style scoped>
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .specs {
   display: grid;
   grid-template-columns: auto 1fr;

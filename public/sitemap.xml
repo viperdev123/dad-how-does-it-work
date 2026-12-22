@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.pages.dev/th</loc></url>
+  <url><loc>https://example.pages.dev/en</loc></url>
+  <url><loc>https://example.pages.dev/th/car</loc></url>
+  <url><loc>https://example.pages.dev/en/car</loc></url>
+  <url><loc>https://example.pages.dev/th/home</loc></url>
+  <url><loc>https://example.pages.dev/en/home</loc></url>
+  <url><loc>https://example.pages.dev/th/car/manual-gearbox</loc></url>
+  <url><loc>https://example.pages.dev/en/car/manual-gearbox</loc></url>
+</urlset>

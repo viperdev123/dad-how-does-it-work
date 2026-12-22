@@ -21,7 +21,10 @@
   },
   "home": {
     "ready": "{n} ready",
-    "browse": "Browse"
+    "browse": "Browse",
+    "lead": "Watch the teeth mesh, watch the synchro sleeve slide, then shift gears yourself, with Dad explaining.",
+    "cta": "Explore the {name}",
+    "heroAlt": "A 3D view of a manual gearbox, slowly turning"
   },
   "category": {
     "soon": "Coming soon",

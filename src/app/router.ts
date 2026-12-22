@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { detectLang, i18n, isLang, loadMechanismMessages, setLang } from './i18n'
-import { byCategory, findMechanism, isCategory } from '@/mechanisms/registry'
+import { byCategory, findMechanism, isCategory, mechanisms } from '@/mechanisms/registry'
 import type { CategoryId } from '@/mechanisms/types'
+import { applySeo, buildSeo } from './seo'
 
 const HomePage = () => import('@/pages/HomePage.vue')
 const CategoryPage = () => import('@/pages/CategoryPage.vue')
@@ -49,6 +50,12 @@ router.beforeEach(async (to) => {
   setLang(lang)
   const { category, id } = to.params as Record<string, string | undefined>
   if (category && !isCategory(category)) return notFound()
+  if (to.name === 'home') {
+    // the hero names the newest ready mechanism
+    await Promise.all(
+      mechanisms.filter((m) => m.status === 'ready').map((m) => loadMechanismMessages(m.id)),
+    )
+  }
   if (category && !id) {
     // ready mechanisms ship their own i18n namespace; cards need their names
     const ready = byCategory(category as CategoryId).filter((m) => m.status === 'ready')
@@ -62,14 +69,29 @@ router.beforeEach(async (to) => {
 })
 
 router.afterEach((to) => {
+  if (to.name === 'kit') {
+    document.title = `${i18n.global.t('dev.title')} · ${i18n.global.t('site.name')}`
+    return
+  }
   const t = i18n.global.t
-  const site = t('site.name')
+  const lang = isLang(to.params.lang) ? to.params.lang : 'en'
   const { category, id } = to.params as Record<string, string | undefined>
-  let title = site
-  if (to.name === 'kit') title = `${t('dev.title')} · ${site}`
-  else if (to.name === 'not-found') title = `${t('notFound.title')} · ${site}`
-  else if (id) title = `${t(`mech.${id}.name`)} · ${site}`
-  else if (category) title = `${t(`cat.${category}.name`)} · ${site}`
-  document.title = title
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t('site.description'))
+  const latest = mechanisms.filter((m) => m.status === 'ready').at(-1)
+  const seo = (path: string, title: string, description: string, image: string) =>
+    applySeo(buildSeo({ lang, path, title, description, image }))
+  if (to.name === 'not-found') {
+    document.title = `${t('notFound.title')} · ${t('site.name')}`
+  } else if (id && category) {
+    const blurb = `mech.${id}.blurb`
+    seo(
+      `${category}/${id}`,
+      t(`mech.${id}.name`),
+      i18n.global.te(blurb) ? t(blurb) : t('site.description'),
+      id,
+    )
+  } else if (category) {
+    seo(category, t(`cat.${category}.name`), t(`cat.${category}.blurb`), latest?.id ?? '')
+  } else {
+    seo('', '', t('site.description'), latest?.id ?? '')
+  }
 })
