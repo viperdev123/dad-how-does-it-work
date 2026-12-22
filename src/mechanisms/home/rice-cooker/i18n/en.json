@@ -1,0 +1,202 @@
+{
+  "name": "Rice cooker",
+  "blurb": "A hot plate, a magnet and a spring: how the cooker knows the rice is done and clicks off by itself",
+  "part": {
+    "body": {
+      "name": "Body",
+      "desc": "The outer shell. It holds the heating plate and the parts underneath, and is cut open here so you can see in"
+    },
+    "pot": {
+      "name": "Inner pot",
+      "desc": "A thin aluminium pot that lifts out for washing. Its flat bottom sits right on the heating plate"
+    },
+    "lid": {
+      "name": "Lid",
+      "desc": "Keeps the heat and the steam in. It opens on a hinge at the back"
+    },
+    "vent": {
+      "name": "Steam vent",
+      "desc": "A small hole in the lid with a little cap on top. When the water boils hard, the steam lifts the cap and puffs out"
+    },
+    "water": {
+      "name": "Water",
+      "desc": "It carries the heat to the rice. While there is water in the pot, the temperature cannot go above 100 °C"
+    },
+    "rice": {
+      "name": "Rice",
+      "desc": "The grains soak up water, swell and go soft and white. That is what cooking rice means"
+    },
+    "steam": {
+      "name": "Steam",
+      "desc": "Water that has boiled away. Every gram that leaves takes a lot of heat with it"
+    },
+    "plate": {
+      "name": "Heating plate",
+      "desc": "A heavy cast disc that the pot sits on. It spreads the heat from the element evenly across the bottom of the pot"
+    },
+    "element": {
+      "name": "Heating element",
+      "desc": "A ring of resistance wire inside a metal tube, under the plate. Electricity heats it until it glows"
+    },
+    "sensor": {
+      "name": "Pot sensor",
+      "desc": "A brass cap that pushes up against the bottom of the pot, so it always feels the pot's temperature"
+    },
+    "sensorSpring": {
+      "name": "Sensor spring",
+      "desc": "Keeps the cap pressed to the pot, even when the pot is lifted out and put back"
+    },
+    "ferrite": {
+      "name": "Ferrite disc",
+      "desc": "A magnetic ceramic. A magnet sticks to it when it is cool, but at about 103 °C it stops being magnetic. That temperature is called the Curie point"
+    },
+    "magnet": {
+      "name": "Permanent magnet",
+      "desc": "It is lifted up against the ferrite disc when you press the lever, and it holds the lever down while the disc is magnetic"
+    },
+    "releaseSpring": {
+      "name": "Release spring",
+      "desc": "Squeezed when the lever is pressed. It pushes on the magnet all the time, but the magnet is stronger until the ferrite lets go"
+    },
+    "lever": {
+      "name": "Cook lever",
+      "desc": "Press it down and the magnet catches the ferrite and holds it. When the magnet lets go, the lever springs back up with a click"
+    },
+    "contacts": {
+      "name": "Power contacts",
+      "desc": "Two brass contacts that carry the current to the element. The lever presses them together and lets them apart"
+    },
+    "bimetal": {
+      "name": "Keep-warm bimetal",
+      "desc": "Two metals glued together that expand differently, so the strip bends as it warms. It switches a small heater on and off around 65 °C"
+    },
+    "lamp": {
+      "name": "Keep-warm lamp",
+      "desc": "Lights up when the cooker has finished and is keeping the rice warm"
+    }
+  },
+  "dad": {
+    "rest": "Cold and empty of power. Press the cook lever and watch the heating plate.",
+    "heating": "The plate is on full power. The water is warming up and the rice is slowly soaking it in.",
+    "boiling": "Boiling. The temperature stays at 100 °C because all the heat is busy turning water into steam.",
+    "dry": "The water is gone, so the heat has nowhere to go and the pot is climbing past 100 °C. The click is very close.",
+    "click": "Click! The lever popped up. The pot is still hot, and the keep-warm circuit has taken over.",
+    "warm": "Keeping warm. The bimetal switches a little heater on and off to hold the rice at about 65 °C.",
+    "hot": "The cooker is off but the pot is still hot. Be careful."
+  },
+  "ctrl": {
+    "water": "Water",
+    "rice": "Rice",
+    "cook": "Press the cook lever",
+    "lid": "Lid open"
+  },
+  "readout": {
+    "temp": "Pot temperature (°C)",
+    "state": "State",
+    "water": "Water left in the pot (g)",
+    "time": "Cooking time (min:sec)",
+    "sensor": "Ferrite disc (°C)",
+    "cooked": "Rice cooked",
+    "soaked": "Water inside the rice (g)",
+    "soak": "Rice soaked",
+    "pull": "Magnet pull / spring (N)",
+    "power": "Electric power now (W)",
+    "energy": "Energy used (Wh)",
+    "bimetal": "Keep-warm contact",
+    "open": "Open",
+    "closed": "Closed",
+    "phase": {
+      "off": "Off",
+      "heating": "Heating",
+      "boiling": "Boiling",
+      "dry": "Dry",
+      "warm": "Warm"
+    }
+  },
+  "status": {
+    "heating": "Heating",
+    "boiling": "Boiling",
+    "warm": "Keeping warm"
+  },
+  "shortcut": {
+    "cook": "Press / lift the cook lever",
+    "lid": "Lid open / closed"
+  },
+  "view": {
+    "overview": "Overview",
+    "inside": "Cut open",
+    "pot": "Inner pot",
+    "sensor": "Sensor and magnet",
+    "lever": "Lever",
+    "lid": "Lid"
+  },
+  "spec": {
+    "power": "Power",
+    "curie": "Curie point",
+    "trip": "Lets go at",
+    "pull": "Pull when cold",
+    "force": "Spring force",
+    "angle": "Lever travel",
+    "band": "Switching band",
+    "bore": "Hole diameter"
+  },
+  "tour": {
+    "s1": {
+      "title": "A pot that knows when to stop",
+      "kid": "Dad, how does the rice cooker know the rice is done?",
+      "dad": "It does not know anything about rice. It only has a hot plate under the pot and a very clever switch. We will find the switch in a minute.",
+      "dad2": "First, the easy part: press the lever and the plate starts to heat the pot.",
+      "detail": "A mechanical rice cooker has no timer and no computer. One magnet, one spring and one little ceramic disc decide when it is finished."
+    },
+    "s2": {
+      "title": "The heating plate",
+      "kid": "Where does the heat come from?",
+      "dad": "From a ring of wire under the plate. Electricity struggles to get through the wire, so the wire gets hot, just like the coil in a toaster. It is about 650 W.",
+      "dad2": "The heavy plate spreads that heat across the whole bottom of the pot, so the rice does not burn in one spot.",
+      "detail": "The element is a resistance wire sealed in a metal tube. All of the electrical energy turns into heat: 650 W is 650 joules every second."
+    },
+    "s3": {
+      "title": "Water and rice",
+      "kid": "What is the water for?",
+      "dad": "The water carries the heat to every grain. The rice drinks it, swells up and goes soft. Raw rice is hard because it is dry.",
+      "dad2": "The rice can only take so much water, about as much as it weighs. So the amount of water you put in decides what happens later.",
+      "detail": "Cooking starch needs both water and heat above about 70 °C. The starch swells and turns from hard crystals into a soft gel."
+    },
+    "s4": {
+      "title": "Why it stops at 100 °C",
+      "kid": "Why does the temperature stop going up when it boils?",
+      "dad": "All the heat is busy. Turning water into steam takes a huge amount of energy, so the plate keeps pouring in heat but the water just stays at 100 °C.",
+      "dad2": "Look at the temperature. It will not move while there is still water to boil away. The steam lifts the little cap on the lid.",
+      "detail": "Water needs 2260 J per gram to become steam, about five times what it takes to warm it from 20 to 100 °C. This is the latent heat of vaporisation."
+    },
+    "s5": {
+      "title": "Keeping warm",
+      "kid": "What happens after the rice is done?",
+      "dad": "The cooker switches to keep-warm. A strip of two metals bends as it warms, and it turns a small heater on and off to hold the rice at about 65 °C.",
+      "dad2": "The little lamp tells you it is in keep-warm mode. Watch the strip lift away from its contact when it is hot enough.",
+      "detail": "A bimetal strip is two metals bonded together that expand by different amounts. The strip curves, and the curve opens or closes the contact."
+    },
+    "s6": {
+      "title": "The sensor under the pot",
+      "kid": "So how does it know the water has gone?",
+      "dad": "There is a brass cap under the pot, pushed up by a spring. It touches the pot's bottom, so it feels the same temperature.",
+      "dad2": "As long as there is water, the pot's bottom stays at 100 °C. When the water is gone, the bottom heats up fast. The cap feels that first.",
+      "detail": "The cap carries the ferrite disc. The spring makes sure it keeps touching the pot, even if the pot is not quite flat."
+    },
+    "s7": {
+      "title": "The magnet that holds the lever",
+      "kid": "What keeps the lever down?",
+      "dad": "A magnet. When you press the lever, it lifts the magnet up to the ferrite disc and the two stick together. That also closes the power contacts.",
+      "dad2": "Meanwhile a spring pushes the magnet down. The magnet wins, as long as it can still grip the disc.",
+      "detail": "The magnet pulls with about 5 N when cold. The release spring pushes with only 0.5 N. The pull is much stronger than the spring until the ferrite is nearly at its Curie point."
+    },
+    "s8": {
+      "title": "Why does it click off?",
+      "kid": "Dad, why did it click by itself?",
+      "dad": "The water is gone, so the pot's bottom is rising past 100 °C. Press the lever and watch the ferrite disc.",
+      "dad2": "Almost there. The disc is glowing hot now, and its magnetism is fading.",
+      "wait": "Wait for the click",
+      "detail": "At about 103 °C (the Curie point) the ferrite stops being magnetic. The pull falls below the 0.5 N spring, the magnet drops, the lever pops up, the contacts open and the keep-warm lamp comes on. The pot can only get that hot once the water has gone, so the cooker clicks off just as the water runs out."
+    }
+  }
+}

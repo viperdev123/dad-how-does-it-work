@@ -1,0 +1,245 @@
+{
+  "name": "Mechanical watch",
+  "blurb": "A spring, some gears and a tiny balance that beats four times a second: a watch that runs with no battery",
+  "part": {
+    "case": {
+      "name": "Case",
+      "desc": "The steel case that holds everything. It is cut in half here so you can look inside"
+    },
+    "crystal": {
+      "name": "Sapphire crystal",
+      "desc": "A dome of sapphire glass. It is almost as hard as diamond, so it hardly ever scratches"
+    },
+    "dial": {
+      "name": "Dial",
+      "desc": "The face with the hour marks and the little seconds circle. The gears that move the hands hide just under it"
+    },
+    "hourHand": {
+      "name": "Hour hand",
+      "desc": "Goes round once in 12 hours. It sits on the hour wheel"
+    },
+    "minuteHand": {
+      "name": "Minute hand",
+      "desc": "Goes round once an hour. It sits on the cannon pinion, a tube on the centre wheel's shaft"
+    },
+    "secondsHand": {
+      "name": "Seconds hand",
+      "desc": "Sits on the fourth wheel, so it goes round exactly once a minute. It moves in 8 tiny steps every second"
+    },
+    "crown": {
+      "name": "Crown",
+      "desc": "Turn it to wind the spring. Pull it out and you can set the time"
+    },
+    "stem": {
+      "name": "Winding stem",
+      "desc": "The shaft from the crown into the movement. The little gear on its end turns the crown wheel"
+    },
+    "crownWheel": {
+      "name": "Crown wheel",
+      "desc": "Turned by the stem. It passes the winding on to the ratchet wheel: 5 turns of the crown wind the barrel one turn"
+    },
+    "ratchet": {
+      "name": "Ratchet wheel",
+      "desc": "Sits on top of the barrel and winds the spring. It can only turn one way, so the spring cannot unwind backwards"
+    },
+    "barrel": {
+      "name": "Barrel",
+      "desc": "A round drum with teeth. The spring is inside; as it uncoils it turns the barrel once in 8 hours. The lid is left off here so you can see the spring"
+    },
+    "mainspring": {
+      "name": "Mainspring",
+      "desc": "A long thin steel strip coiled inside the barrel. Winding coils it tight round the middle, and it pushes to uncoil. This is the engine of the watch"
+    },
+    "centreWheel": {
+      "name": "Centre wheel",
+      "desc": "64 teeth, with a 10-leaf pinion below. It turns exactly once an hour and carries the minute hand"
+    },
+    "thirdWheel": {
+      "name": "Third wheel",
+      "desc": "60 teeth with an 8-leaf pinion. A middle step that slows the turning down some more"
+    },
+    "fourthWheel": {
+      "name": "Fourth wheel",
+      "desc": "96 teeth with an 8-leaf pinion. It turns once a minute and carries the seconds hand"
+    },
+    "escapeWheel": {
+      "name": "Escape wheel",
+      "desc": "15 pointed teeth. It wants to spin fast, but the pallet fork lets only one tooth go at a time. It turns 16 times a minute"
+    },
+    "palletFork": {
+      "name": "Pallet fork",
+      "desc": "A tiny lever with two red ruby stones. It locks the escape wheel, lets one tooth slip past, then locks it again: the tick and the tock"
+    },
+    "balanceWheel": {
+      "name": "Balance wheel",
+      "desc": "A small heavy ring that swings back and forth 4 times a second, 28,800 beats an hour. It decides how fast time passes"
+    },
+    "hairspring": {
+      "name": "Hairspring",
+      "desc": "A spiral spring as thin as a hair. It pulls the balance back every time, like the string of a pendulum"
+    },
+    "cannonPinion": {
+      "name": "Cannon pinion",
+      "desc": "A small tube on the centre wheel's shaft. It carries the minute hand and drives the motion works. It slips a little so you can set the time"
+    },
+    "minuteWheel": {
+      "name": "Minute wheel",
+      "desc": "Meshes with the cannon pinion: 40 teeth against 10, so it turns four times slower. A 10-leaf pinion on the same shaft drives the hour wheel"
+    },
+    "hourWheel": {
+      "name": "Hour wheel",
+      "desc": "30 teeth against a 10-leaf pinion: three times slower again. 4 × 3 = 12, so the hour hand turns 12 times slower than the minute hand"
+    },
+    "mainPlate": {
+      "name": "Main plate",
+      "desc": "The base plate. Every wheel stands on it, its thin ends turning in ruby jewels"
+    },
+    "barrelBridge": {
+      "name": "Barrel bridge",
+      "desc": "Holds the top end of the barrel's shaft"
+    },
+    "trainBridge": {
+      "name": "Train bridge",
+      "desc": "Holds the top ends of the shafts of the centre, third and fourth wheels"
+    },
+    "palletBridge": {
+      "name": "Pallet bridge",
+      "desc": "Holds the top ends of the escape wheel and the pallet fork"
+    },
+    "balanceCock": {
+      "name": "Balance cock",
+      "desc": "Holds the top of the balance, and the outer end of the hairspring"
+    },
+    "jewels": {
+      "name": "Jewels",
+      "desc": "Tiny synthetic rubies with a hole, where the thin ends of the shafts turn. They are very hard and smooth, so they wear out very slowly"
+    },
+    "screws": {
+      "name": "Screws",
+      "desc": "Hold the bridges down onto the plate"
+    }
+  },
+  "spec": {
+    "teeth": "Teeth (wheel / pinion)",
+    "turns": "Turns",
+    "hours": "Hours per barrel turn",
+    "reserve": "Power reserve",
+    "rate": "Speed",
+    "ratio": "Ratio",
+    "stones": "Ruby stones",
+    "swing": "Fork swing",
+    "beat": "Beat rate",
+    "freq": "Frequency",
+    "count": "Count"
+  },
+  "dad": {
+    "normal": "Watch the seconds hand: 8 tiny steps every second. Each step is one tick of the escapement.",
+    "fast": "Time is running much faster than real, so the balance is only a blur. The spring and the gears do exactly the same job as before.",
+    "slow": "In slow motion you can see the fork flip, let one tooth go, and the wheel give the balance a little push.",
+    "winding": "Winding: the crown turns gears that coil the spring tighter. More coil means more energy stored.",
+    "full": "The spring is full, about 40 hours of running. The crown will not turn any more.",
+    "low": "The spring is nearly unwound. See how the balance swings a little less far. Time to wind it.",
+    "empty": "The spring ran out of energy, so the watch stopped. Hold the wind button to start it again.",
+    "stopped": "The watch is stopped (as if the crown were pulled out). The spring still has energy waiting.",
+    "stalled": "The balance has stopped against the fork. Wind it a little and it starts again."
+  },
+  "ctrl": {
+    "speed": "Time speed",
+    "wind": "Wind (hold the crown)",
+    "windHint": "Hold to turn the crown",
+    "run": "Watch running",
+    "bridges": "Show bridges"
+  },
+  "speed": {
+    "x002": "0.02×",
+    "x025": "0.25×",
+    "x1": "1×",
+    "x60": "60×",
+    "x600": "600×"
+  },
+  "readout": {
+    "time": "Time",
+    "reserve": "Power reserve",
+    "beat": "Beat rate",
+    "beatValue": "{vph} per hour · {hz} Hz",
+    "stopped": "Stopped",
+    "amplitude": "Balance swing",
+    "hours": "Hours of running left",
+    "turns": "Barrel turns stored",
+    "torque": "Spring torque (% of full)",
+    "escape": "Escape wheel (turns / min)",
+    "fork": "Pallet fork angle",
+    "speed": "Time speed"
+  },
+  "status": {
+    "winding": "Winding",
+    "stopped": "Stopped",
+    "fast": "Fast time",
+    "slow": "Slow motion"
+  },
+  "shortcut": {
+    "run": "Run / stop",
+    "wind": "Wind (hold)",
+    "speed": "Next time speed"
+  },
+  "view": {
+    "face": "Face",
+    "overview": "Overview",
+    "barrel": "Barrel and spring",
+    "train": "Gear train",
+    "escapement": "Escapement",
+    "balance": "Balance wheel",
+    "motion": "Hands gears",
+    "winding": "Winding"
+  },
+  "tour": {
+    "s1": {
+      "title": "A watch with no battery",
+      "kid": "Dad, how does a watch tick with no battery?",
+      "dad": "It runs on a spring. You wind it up, the spring pushes, and a chain of gears turns the hands. Here the time runs 60 times faster so you can watch.",
+      "dad2": "Let's follow the energy: spring, gears, a small part that makes it tick, and last the hands. Now look inside.",
+      "detail": "This kind of movement beats 28,800 times an hour (4 Hz, 8 beats a second). Everything on the dial counts those beats."
+    },
+    "s2": {
+      "title": "The spring: the energy store",
+      "kid": "Where does the energy come from?",
+      "dad": "From the mainspring, a long steel strip coiled inside a drum called the barrel. Turning the crown coils it tighter, like winding up a toy.",
+      "dad2": "Watch: I am winding it now. The coil grows tighter around the middle. A full wind stores about 40 hours.",
+      "detail": "A full spring is 5 barrel turns. The barrel makes one turn every 8 hours (80 teeth / 10), so 5 × 8 = 40 hours. The torque fades as the spring unwinds."
+    },
+    "s3": {
+      "title": "The gear train",
+      "kid": "So the spring just spins the gears?",
+      "dad": "Yes, but each pair of gears changes the speed. The centre wheel makes one turn an hour. That is the minute hand. The fourth wheel makes one turn a minute. That is the seconds hand.",
+      "dad2": "Count the teeth: 64 ÷ 8 = 8, then 60 ÷ 8 = 7.5. And 8 × 7.5 = 60, so the fourth wheel turns 60 times for each turn of the centre wheel.",
+      "detail": "Barrel 80 / centre pinion 10 = 8; centre wheel 64 / third pinion 8 = 8; third wheel 60 / fourth pinion 8 = 7.5; fourth wheel 96 / escape pinion 6 = 16. Neighbouring wheels turn in opposite directions."
+    },
+    "s4": {
+      "title": "The escapement: letting go a bit at a time",
+      "kid": "Why doesn't the spring unwind all at once?",
+      "dad": "Because the last gear, the escape wheel, is held by a little lever called the pallet fork. The fork lets one tooth go, then catches the next. It flips back and forth: tick, tock.",
+      "dad2": "This is slow motion, 50 times slower than real. Each flip lets the wheel move half a tooth, and the wheel gives the fork a little push as it goes.",
+      "detail": "The wheel has 15 teeth and moves half a tooth (12°) every beat, so 30 beats make one turn: 3.75 s at 8 beats a second."
+    },
+    "s5": {
+      "title": "The balance: the heartbeat",
+      "kid": "What decides when the fork lets go?",
+      "dad": "The balance wheel. It swings back and forth like a pendulum, 4 times a second, pulled back by a spring as thin as a hair. Each time it passes the middle, it flips the fork.",
+      "dad2": "Now it is real speed. Every watch like this beats at the same rate, so it keeps steady time even as the main spring weakens.",
+      "detail": "28,800 vph is 8 beats a second, 4 full swings. The swing is about 300° with a full spring and about 200° when nearly run down, but the beat rate stays the same: that is the hairspring's job."
+    },
+    "s6": {
+      "title": "The gears under the dial",
+      "kid": "How do the hour and minute hands go at different speeds?",
+      "dad": "The minute hand sits on the cannon pinion, on the centre wheel's shaft, so it turns once an hour. Under the dial two more pairs of gears slow it down: first 4 times, then 3 times.",
+      "dad2": "4 × 3 = 12, so the hour wheel turns once for every 12 turns of the minute hand. Watch them go at 60 times speed.",
+      "detail": "Cannon pinion 10 / minute wheel 40 = 4; minute pinion 10 / hour wheel 30 = 3. Two reversals, so the hour hand goes the same way as the minute hand."
+    },
+    "s7": {
+      "title": "Tick, tick: the result",
+      "dad": "Look at the seconds hand. It does not glide, it moves in 8 tiny steps every second, one for each beat. That is the escape wheel letting go, step by step.",
+      "dad2": "So the energy goes spring, gears, escapement, balance, and out comes the time. When the spring runs out, after about 40 hours, the watch stops until you wind it again. Now the time runs faster.",
+      "detail": "Each beat moves the seconds hand 0.75° (12° / 16). A full spring is 5 turns × 8 h = 40 h of power reserve."
+    }
+  }
+}

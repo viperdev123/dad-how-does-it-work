@@ -1,0 +1,222 @@
+{
+  "name": "Blood pressure monitor",
+  "blurb": "A cuff squeezes your arm shut, then lets go slowly. The tiny pulses it feels on the way down tell it your blood pressure",
+  "part": {
+    "arm": {
+      "name": "Arm (skin and flesh)",
+      "desc": "The upper arm, cut open lengthways. It gets squeezed in where the cuff is full of air"
+    },
+    "bone": {
+      "name": "Upper-arm bone",
+      "desc": "The humerus. It sits behind the artery, so the cuff can pinch the artery against something firm"
+    },
+    "artery": {
+      "name": "Brachial artery",
+      "desc": "The main artery of the upper arm. Drawn about five times wider than real so you can see it. It flattens under the cuff and swells a little with each heartbeat"
+    },
+    "blood": {
+      "name": "Blood cells",
+      "desc": "They flow along the artery when it is open, jiggle about when the flow is rough, and stop when the cuff pinches the artery shut"
+    },
+    "bladder": {
+      "name": "Air bladder",
+      "desc": "A flat rubber bag inside the cuff. Air makes it swell and press on the arm"
+    },
+    "sleeve": {
+      "name": "Cloth cuff",
+      "desc": "A strap of cloth that wraps round the arm and holds the bladder in, so it presses inward instead of bulging outward"
+    },
+    "port": {
+      "name": "Air connector",
+      "desc": "Where the hose plugs into the cuff. It stretches as the cuff swells"
+    },
+    "hose": {
+      "name": "Air hose",
+      "desc": "A soft tube that carries air between the cuff and the monitor, both ways"
+    },
+    "case": {
+      "name": "Monitor case",
+      "desc": "The plastic body. The front wall is cut away here so you can see inside"
+    },
+    "display": {
+      "name": "Display",
+      "desc": "Three rows: top number (systolic, the arrow up), bottom number (diastolic, the arrow down) and pulse (the dot). While measuring, the top row shows the pressure in the cuff"
+    },
+    "digits": {
+      "name": "Seven-segment digits",
+      "desc": "Each digit is seven little bars. Switch the right ones on and you get a number"
+    },
+    "button": {
+      "name": "Start button",
+      "desc": "Press it and the monitor does the whole measurement by itself"
+    },
+    "pump": {
+      "name": "Air pump",
+      "desc": "A small DC motor turns a crank pin that pushes a rubber diaphragm in and out, a bit like a bicycle pump that runs by itself"
+    },
+    "valve": {
+      "name": "Release valve",
+      "desc": "A coil (solenoid) pulls a plunger to open a tiny hole. Partly open, it lets the air out slowly. Fully open, it dumps the air at the end"
+    },
+    "sensor": {
+      "name": "Pressure sensor",
+      "desc": "A thin silicon diaphragm whose electrical resistance changes as it bends. It feels both the slow fall of the cuff and the tiny pulses riding on it"
+    },
+    "board": {
+      "name": "Circuit board",
+      "desc": "Carries the chip, the capacitors and the wires to the pump, valve, sensor and display"
+    },
+    "mcu": {
+      "name": "Microcontroller",
+      "desc": "The brain. It switches the pump and valve, reads the sensor, finds the pulses and does the sums"
+    },
+    "tubes": {
+      "name": "Air tubes inside",
+      "desc": "Join the hose, the pump, the sensor and the valve into one air line"
+    },
+    "graphPanel": {
+      "name": "Graph panel",
+      "desc": "The monitor draws this graph in its memory. Here we show it so you can watch it grow"
+    },
+    "graphAxes": {
+      "name": "Graph axes",
+      "desc": "Across: pressure in the cuff, falling to the right as time passes. Up: how tall the pulses are, in mmHg"
+    },
+    "bars": {
+      "name": "Pulse bars",
+      "desc": "One bar for every heartbeat: how tall the pulse was at that cuff pressure"
+    },
+    "ribbon": {
+      "name": "Envelope",
+      "desc": "The line through the tops of the bars. It rises to a peak and falls again, like a hill"
+    },
+    "threshold": {
+      "name": "55% and 75% lines",
+      "desc": "The monitor takes the tallest pulse and draws these two lines. The green one at 55% is for systolic, the blue one at 75% for diastolic"
+    },
+    "cursor": {
+      "name": "Cuff pressure marker",
+      "desc": "Slides along the graph with the pressure in the cuff right now"
+    },
+    "markers": {
+      "name": "Result markers",
+      "desc": "Green: systolic. Red: the peak, the mean pressure (MAP). Blue: diastolic"
+    }
+  },
+  "dad": {
+    "rest": "Switched off, the cuff empty. Press start and watch the pump fill the cuff.",
+    "inflate": "The pump is filling the cuff. Watch the artery flatten and the blood slow down and stop.",
+    "squeezed": "The cuff is tighter than the highest pressure in the artery, so no blood gets through. Now the valve starts to let air out, slowly.",
+    "bleed": "Still tighter than the heart can push. Nothing gets through yet, so there is nothing to feel. The pressure drops about 3 every second.",
+    "pulses": "The pressure is just under the top pressure of each beat. A little blood squeezes through at the peak of each beat and the sensor feels a tiny pulse. The bars start to grow.",
+    "peak": "The biggest pulses are here, where the cuff pressure is the average pressure in the artery. It is the top of the hill.",
+    "fade": "The artery opens a bit more every beat, so the pulses get smaller again. Soon the blood will flow freely.",
+    "open": "The cuff is now looser than the lowest pressure in the artery. The blood flows freely and the pulses have faded away.",
+    "release": "The valve opens wide and the cuff goes slack.",
+    "done": "Done. Systolic is the top number, diastolic the bottom, then the pulse. This is a model for learning, not a way to check your own health. Ask a doctor about your own numbers.",
+    "error": "It could not find a clear hill in the pulses. Real monitors show an error like this too. Press start and try again."
+  },
+  "ctrl": {
+    "sbp": "True top pressure (systolic)",
+    "dbp": "True bottom pressure (diastolic)",
+    "hr": "Heart rate",
+    "tight": "Cuff snugness",
+    "run": "Start measuring"
+  },
+  "readout": {
+    "cuff": "Pressure in the cuff (mmHg)",
+    "pulseHeight": "Pulse size (mmHg)",
+    "sys": "Systolic found (mmHg)",
+    "dia": "Diastolic found (mmHg)",
+    "pulse": "Pulse found (per min)",
+    "flow": "Blood flow",
+    "flowState": {
+      "occluded": "Squeezed shut",
+      "turbulent": "Squeezing through",
+      "free": "Flowing freely"
+    },
+    "map": "Mean pressure found (mmHg)",
+    "mapTrue": "True mean pressure (mmHg)",
+    "pa": "Pressure in the artery now (mmHg)",
+    "phase": "What the monitor is doing",
+    "phaseName": {
+      "idle": "Waiting",
+      "inflate": "Pumping",
+      "hold": "Holding",
+      "deflate": "Letting air out slowly",
+      "release": "Dumping the air",
+      "done": "Finished"
+    },
+    "beats": "Heartbeats recorded"
+  },
+  "status": {
+    "inflating": "Pumping",
+    "bleeding": "Measuring",
+    "done": "Done",
+    "error": "Error"
+  },
+  "shortcut": {
+    "run": "Start / stop"
+  },
+  "view": {
+    "overview": "Overview",
+    "artery": "Arm and cuff",
+    "inside": "Inside the monitor",
+    "graph": "Pulse graph",
+    "screen": "Display"
+  },
+  "spec": {
+    "inflate": "Pumping rate",
+    "target": "Stops at",
+    "bleed": "Letting out",
+    "kind": "Type",
+    "ratioSys": "Systolic at",
+    "ratioDia": "Diastolic at",
+    "caps": "Capacitors",
+    "drawn": "Drawn size",
+    "amp": "Tallest pulse"
+  },
+  "tour": {
+    "s1": {
+      "title": "Pump up the cuff",
+      "kid": "How can a cuff measure what is inside my arm?",
+      "dad": "First the pump blows the cuff up, higher than your blood can push. You can feel your arm get squeezed. Watch the pressure number climb.",
+      "dad2": "The cuff is a bag of air inside a cloth strap. The cloth makes it press inward on your arm.",
+      "detail": "The pump runs until the cuff is about 30 mmHg above the expected systolic pressure. mmHg is millimetres of mercury, the old unit for blood pressure."
+    },
+    "s2": {
+      "title": "The artery is pinched shut",
+      "kid": "Why does the blood stop?",
+      "dad": "Look at the artery: the cuff has squashed it flat. The heart pushes, but the cuff pushes harder, so the blood cannot get past. It stops.",
+      "dad2": "Your hand does not mind this for a few seconds. Now the valve begins to let a little air out.",
+      "detail": "The cuff pressure is above the systolic pressure, the highest pressure of each heartbeat, so the artery stays shut at every moment of the beat."
+    },
+    "s3": {
+      "title": "Letting the air out slowly",
+      "kid": "Why so slowly?",
+      "dad": "This little valve opens a tiny hole. The pressure falls about 3 every second. It has to go slowly so that every heartbeat gets its own measurement.",
+      "dad2": "The sensor reads the cuff pressure all the time, both the slow fall and the tiny pulses riding on it.",
+      "detail": "The sensor is a silicon diaphragm. As it bends, its resistance changes and the chip reads that as a voltage. About 3 mmHg per second gives 2 to 3 mmHg between heartbeats."
+    },
+    "s4": {
+      "title": "The pulses begin: systolic",
+      "kid": "When does the monitor know the top number?",
+      "dad": "When the cuff falls just under the highest pressure of each beat, a little blood squeezes through at the peak. The artery opens for a moment and the cuff feels a tiny pulse. The bars start to grow.",
+      "dad2": "The monitor does not listen for sounds like a doctor with a stethoscope. It only measures how tall each pulse is.",
+      "detail": "The monitor waits for the tallest pulse, then looks back to where the pulses were 55% as tall. That cuff pressure is the systolic number. The 55% is a fixed ratio found by comparing with other methods, it is not a law of physics."
+    },
+    "s5": {
+      "title": "The tallest pulse: the mean pressure",
+      "kid": "Why do the pulses get bigger and then smaller?",
+      "dad": "When the cuff is about the same as the average pressure in the artery, the artery wall moves the most with each beat. That makes the biggest pulses. This is the top of the hill.",
+      "dad2": "After the peak the cuff is looser, and the artery opens more. The pulses get smaller again.",
+      "detail": "The peak sits at the mean arterial pressure, MAP = (systolic + 2 × diastolic) / 3. The diastolic part counts double because the heart spends about two thirds of each beat at low pressure."
+    },
+    "s6": {
+      "title": "The pulses fade: diastolic",
+      "dad": "The pulses die away as the cuff falls under the lowest pressure of the beat. The monitor looks past the peak for where the pulses are 75% as tall. That is the diastolic number.",
+      "dad2": "It has all it needs. It dumps the air, does the sums and shows the answer. Now the pulse: the time between beats.",
+      "detail": "This is a model for learning, not a way to diagnose yourself. Now you try: change the pressures, the heart rate and the snugness of the cuff, and see how the graph moves. A loose cuff reads too high."
+    }
+  }
+}

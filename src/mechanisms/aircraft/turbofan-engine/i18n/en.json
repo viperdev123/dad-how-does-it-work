@@ -1,0 +1,187 @@
+{
+  "name": "Turbofan jet engine",
+  "blurb": "A giant fan, a squeezed flame and two spinning shafts: how an airliner engine makes its push",
+  "part": {
+    "nacelle": {
+      "name": "Nacelle",
+      "desc": "The smooth outer shell. Its rounded lip lets air slide in, and it wraps the fan so air can only go through the engine or round it"
+    },
+    "spinner": {
+      "name": "Spinner",
+      "desc": "The cone at the front. It steers the air onto the fan blades, and its shape keeps ice from building up"
+    },
+    "fanDisc": {
+      "name": "Fan disc",
+      "desc": "A heavy wheel that holds the fan blades and is bolted to the low-pressure shaft"
+    },
+    "fanBlades": {
+      "name": "Fan blades",
+      "desc": "20 wide, twisted blades 3 m across. They work like a propeller in a tube and give most of the push"
+    },
+    "bypassVanes": {
+      "name": "Bypass guide vanes",
+      "desc": "Fixed vanes that straighten the swirling air behind the fan so it flows straight back"
+    },
+    "coreCasing": {
+      "name": "Core casing",
+      "desc": "The strong shell round the engine's core. It holds the stationary vanes and keeps the hot gas inside. Cut open here"
+    },
+    "lpcRotor": {
+      "name": "Low-pressure compressor",
+      "desc": "Three rows of small blades on the fan's shaft. They give the core air its first squeeze"
+    },
+    "lpcStators": {
+      "name": "Low-pressure stators",
+      "desc": "Fixed vanes between the spinning rows. They turn the air so the next row can grab it again"
+    },
+    "hpcRotor": {
+      "name": "High-pressure compressor",
+      "desc": "Six rows of blades that turn much faster than the fan. They squeeze the air about 14 times more"
+    },
+    "hpcStators": {
+      "name": "High-pressure stators",
+      "desc": "Fixed vanes that guide the air from row to row. The passage narrows as the air gets denser"
+    },
+    "liner": {
+      "name": "Combustor liner",
+      "desc": "A ring-shaped flame tube. Fuel burns in it and the glow shows how hot it runs. Air flows round its outside to cool it"
+    },
+    "fuelNozzles": {
+      "name": "Fuel nozzles",
+      "desc": "18 nozzles that spray fuel as a fine mist into the compressed air so it burns steadily"
+    },
+    "hptNozzle": {
+      "name": "Turbine nozzle vanes",
+      "desc": "Fixed vanes straight after the flame. They speed the gas up and aim it at the turbine blades"
+    },
+    "hpt": {
+      "name": "High-pressure turbine",
+      "desc": "The first turbine meets gas hotter than the metal can stand, so its blades are hollow and cooled by air. It drives the high-pressure compressor"
+    },
+    "lptRotor": {
+      "name": "Low-pressure turbine",
+      "desc": "Four big rows that take the energy left in the gas. They drive the fan through the long inner shaft"
+    },
+    "lptStators": {
+      "name": "Low-pressure turbine vanes",
+      "desc": "Fixed vanes between the rows that aim the gas at the next set of blades"
+    },
+    "plug": {
+      "name": "Exhaust cone",
+      "desc": "The tail cone. It shapes the hot gas leaving the engine so it flows out smoothly"
+    },
+    "lpShaft": {
+      "name": "Low-pressure shaft (N1)",
+      "desc": "The long inner shaft. It joins the fan and booster at the front to the low-pressure turbine at the back"
+    },
+    "hpShaft": {
+      "name": "High-pressure shaft (N2)",
+      "desc": "A hollow shaft round the first one. It joins the high-pressure compressor to its turbine and spins faster"
+    },
+    "bearings": {
+      "name": "Bearings",
+      "desc": "Ball and roller bearings that hold both shafts in place while they spin thousands of times a minute"
+    }
+  },
+  "dad": {
+    "idle": "Idle. The engine is running but barely pushing: the fan turns slowly and the core is only just burning.",
+    "spoolUp": "You pushed the lever and fuel went up at once. The small high-pressure shaft speeds up first and the heavy fan follows slowly. See how the exhaust gets extra hot while they catch up.",
+    "spoolDown": "Less fuel now, but the spinning parts are heavy, so they take a few seconds to slow down.",
+    "full": "Full power. The fan makes most of the push and the hot core makes the rest.",
+    "steady": "Steady running. Each shaft has settled at its own speed and the push is constant.",
+    "bypass": "Look at the highlighted duct: all that air only goes round the core, and it still makes most of the push."
+  },
+  "ctrl": {
+    "throttle": "Throttle",
+    "airflow": "Show the airflow",
+    "bypass": "Highlight the bypass air"
+  },
+  "readout": {
+    "thrust": "Thrust (kN)",
+    "n1": "Fan speed N1 (%)",
+    "n2": "Core speed N2 (%)",
+    "egt": "Exhaust temperature (°C)",
+    "opr": "Pressure ratio",
+    "fuel": "Fuel flow (kg/s)",
+    "tit": "Turbine inlet temperature (°C)",
+    "bpr": "Bypass ratio",
+    "air": "Air through the fan (kg/s)",
+    "share": "Thrust from the bypass air (%)",
+    "jets": "Jet speed, bypass / core (m/s)"
+  },
+  "status": {
+    "spooling": "Speeding up",
+    "hot": "Hot exhaust"
+  },
+  "shortcut": {
+    "throttle": "Throttle ±10",
+    "bypass": "Highlight bypass",
+    "airflow": "Show the airflow"
+  },
+  "view": {
+    "overview": "Overview",
+    "fan": "Fan",
+    "bypass": "Bypass duct",
+    "compressor": "Compressors",
+    "combustor": "Combustor",
+    "turbine": "Turbines",
+    "exhaust": "Exhaust"
+  },
+  "spec": {
+    "blades": "Number of blades",
+    "diameter": "Diameter",
+    "vanes": "Number of vanes",
+    "stages": "Stages",
+    "pr": "Pressure ratio",
+    "nozzles": "Number of nozzles"
+  },
+  "tour": {
+    "s1": {
+      "title": "What a jet engine does",
+      "kid": "Dad, how does a plane engine push the plane?",
+      "dad": "It throws air backwards and the plane goes forwards. Four steps: suck the air in, squeeze it, burn fuel in it, blow it out the back.",
+      "dad2": "See the blue lines? That is cold air. It turns orange as it gets hot. Let's follow it.",
+      "detail": "Thrust = air mass per second × how much its speed changes. This engine can push about 330 kN, roughly the weight of 33 tonnes."
+    },
+    "s2": {
+      "title": "Suck",
+      "kid": "What is that huge fan for?",
+      "dad": "The fan is 3 metres across. It sucks in about a tonne of air every second, and each blade is twisted like a propeller blade.",
+      "dad2": "Only a small part of that air goes into the engine's core. The rest goes round it. We'll come back to that.",
+      "detail": "At full power the fan takes in about 1,100 kg of air per second, roughly a small car's weight, every second."
+    },
+    "s3": {
+      "title": "Squeeze",
+      "kid": "Why squeeze the air?",
+      "dad": "Air burns far better when it is squeezed. Each row of blades pushes it a bit harder, and squeezing it also makes it hot.",
+      "dad2": "Look at the pressure ratio now. By the last row the air is squeezed to about 38 times the outside pressure.",
+      "detail": "Fan 1.5 × low-pressure compressor 1.8 × high-pressure compressor 14 ≈ 38. The air leaves the compressor near 630 °C before any fuel is added."
+    },
+    "s4": {
+      "title": "Bang",
+      "kid": "So that is where the fire is?",
+      "dad": "Yes. The nozzles spray fuel into the squeezed air and it burns in a ring-shaped chamber. It is not an explosion but one steady flame, and it never goes out.",
+      "dad2": "Watch the glow. The gas leaves the flame at about 1,500 °C, hotter than the metal itself could stand.",
+      "detail": "At full power it burns about 3 kg of fuel per second. Air round the outside of the liner and in the blades keeps the metal below its melting point."
+    },
+    "s5": {
+      "title": "Blow",
+      "kid": "And the hot gas just blows out?",
+      "dad": "First it spins the turbines, which sit in its path. Turbines grab the energy and pass it along the shafts to run the compressors and the big fan.",
+      "dad2": "There are two shafts, one inside the other. The inner one turns the fan, the outer one turns the high-pressure compressor, and they run at different speeds.",
+      "detail": "The turbines take back a large part of the gas's energy. What is left leaves the core nozzle at about 580 m/s."
+    },
+    "s6": {
+      "title": "The bypass duct",
+      "kid": "Where does the rest of the air go?",
+      "dad": "It flows round the core in this duct, about nine times more air than goes through the core. It is only pushed a little, but there is so much of it.",
+      "dad2": "That is why modern airliners use big fans. Moving a lot of air gently makes more push than a little air very fast, and it is quieter and burns less fuel.",
+      "detail": "Bypass ratio about 9:1. The bypass air leaves at about 265 m/s and gives roughly 80% of the thrust."
+    },
+    "s7": {
+      "title": "Try it yourself",
+      "dad": "Move the throttle and watch the two shafts. The small one speeds up quickly and the fan follows slowly. Slam it forward and look at the exhaust temperature.",
+      "detail": "Pilots move the lever slowly because the fan takes seconds to catch up, and extra fuel makes the exhaust hot."
+    }
+  }
+}

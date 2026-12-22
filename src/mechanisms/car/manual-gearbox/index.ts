@@ -5,6 +5,7 @@ const mod: MechanismModule = {
   category: 'car',
   status: 'ready',
   order: 1,
+  hero: true,
   i18n: async () => ({
     th: (await import('./i18n/th.json')).default,
     en: (await import('./i18n/en.json')).default,

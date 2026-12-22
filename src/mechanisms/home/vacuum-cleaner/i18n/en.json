@@ -1,0 +1,209 @@
+{
+  "name": "Cyclone vacuum cleaner",
+  "blurb": "A fast fan makes the pressure inside low, so air carries the dust in; a cyclone then spins the air to fling the dust into the bin, and filters catch the finest dust",
+  "part": {
+    "floor": {
+      "name": "Floor",
+      "desc": "Switch between a hard floor and carpet. The pile of the carpet blocks the air and hides dust deeper than a hard floor does"
+    },
+    "nozzle": {
+      "name": "Floor nozzle",
+      "desc": "A wide mouth that sits on the floor. Air runs in through a narrow gap under it, fast enough to carry dust along"
+    },
+    "brush": {
+      "name": "Brush roll",
+      "desc": "A spinning brush that flicks dust out of the carpet so the air can take it"
+    },
+    "wand": {
+      "name": "Wand",
+      "desc": "A rigid tube from the nozzle up to the handle. The air runs through it"
+    },
+    "handle": {
+      "name": "Handle",
+      "desc": "Where your hand goes. It joins the rigid wand to the flexible hose to the machine"
+    },
+    "hose": {
+      "name": "Hose",
+      "desc": "A flexible tube that carries air and dust from the handle to the machine. If something blocks it the air almost stops"
+    },
+    "blockage": {
+      "name": "Blockage",
+      "desc": "A rag or paper stuck in the hose so air cannot pass. It appears when you switch on 'Hose blocked'"
+    },
+    "inlet": {
+      "name": "Tangential inlet",
+      "desc": "The air enters along the wall of the bin, on a tangent to the circle, so it has to go round the bin instead of straight into the middle"
+    },
+    "bin": {
+      "name": "Clear dust bin",
+      "desc": "A clear plastic bin so you can see how full it is. The dust that the cyclone throws out falls and piles up on the bottom"
+    },
+    "cone": {
+      "name": "Cyclone cone",
+      "desc": "The cone wall makes the air spin faster and faster as it spirals down. Dust is thrown against the wall and slides down to the tip"
+    },
+    "finder": {
+      "name": "Vortex finder",
+      "desc": "The tube in the middle where the cleaner air, with only the finest dust left, turns back up. Heavy dust cannot get in because it has already been thrown to the wall"
+    },
+    "lid": {
+      "name": "Cyclone lid",
+      "desc": "Closes the top of the bin. The air that comes up the middle tube turns into a pipe to the side and goes on to the filter"
+    },
+    "heap": {
+      "name": "Dust heap",
+      "desc": "The dust kept in the bin. The longer you vacuum the higher it grows. Once it reaches the tip of the cone, the air starts blowing dust back out"
+    },
+    "preFilter": {
+      "name": "Pre-motor filter",
+      "desc": "Pleated foam or paper that catches the fine dust that got past the cyclone and protects the fan and motor. The more it clogs, the less air gets through"
+    },
+    "impeller": {
+      "name": "Centrifugal impeller",
+      "desc": "A disc with curved vanes that spins at tens of thousands of rpm. It draws air in at the centre and throws it out sideways, which lowers the pressure in front of it"
+    },
+    "motor": {
+      "name": "Motor",
+      "desc": "Spins the impeller at about 28,000 rpm. The air that passes through also cools the motor"
+    },
+    "coils": {
+      "name": "Motor coils",
+      "desc": "Copper wire wound in loops. The current in them makes the magnetic force that turns the rotor"
+    },
+    "shaft": {
+      "name": "Motor shaft",
+      "desc": "One shaft joins the motor to the impeller"
+    },
+    "hepa": {
+      "name": "HEPA filter",
+      "desc": "A tightly pleated filter behind the motor. It catches 99.97% of dust as small as 0.3 micrometres before the air is let out"
+    },
+    "exhaust": {
+      "name": "Exhaust grille",
+      "desc": "The cleaned air leaves through slots at the back of the machine"
+    },
+    "housing": {
+      "name": "Motor housing",
+      "desc": "Covers the filters, the impeller and the motor. Cut in half so you can see inside"
+    },
+    "chassis": {
+      "name": "Chassis",
+      "desc": "The base plate that the bin and the housing sit on, with wheels so that it follows you"
+    },
+    "wheels": {
+      "name": "Wheels",
+      "desc": "Two big wheels at the back and small ones at the front, so the machine rolls along behind you"
+    },
+    "switch": {
+      "name": "Power switch",
+      "desc": "A button on the machine. Press it to feed the motor"
+    }
+  },
+  "dad": {
+    "rest": "The machine is off. Pick a power and watch the motor pick up speed and the air start to flow.",
+    "spinup": "The motor is not up to speed yet. As it speeds up, the fan pulls harder on the air.",
+    "run": "Air goes in at the nozzle, spins in the cyclone, passes the filter and the fan, and leaves at the back. Heavy dust keeps dropping into the bin.",
+    "blocked": "The hose is blocked. Almost no air flows, but the suction number shoots up to its highest, because the fan has no air to push. Listen to the motor change its note.",
+    "clogged": "The filter is clogged, so the air has a harder time getting through. Less air flows, and the suction at the nozzle gets weaker too. Time to wash the filter.",
+    "carpet": "The carpet pile holds back the air, so less flows than on a hard floor. But more dust hides in carpet, so the bin fills faster.",
+    "full": "The bin is nearly full. The heap is almost at the cone and the air starts to blow dust back up. Time to empty it (press E).",
+    "coast": "You switched it off, but the light, fast impeller keeps spinning on momentum for a moment before it stops."
+  },
+  "ctrl": {
+    "power": "Power",
+    "power0": "Off",
+    "power1": "Low",
+    "power2": "Med",
+    "power3": "Max",
+    "blocked": "Hose blocked",
+    "clog": "Filter clogged",
+    "floor": "Floor",
+    "floor_hard": "Hard floor",
+    "floor_carpet": "Carpet"
+  },
+  "readout": {
+    "suction": "Suction (kPa)",
+    "flow": "Airflow (L/s)",
+    "power": "Air power (W)",
+    "bin": "Dust in the bin",
+    "nozzle": "Suction at the nozzle (kPa)",
+    "inlet": "Air speed into the cyclone (m/s)",
+    "accel": "Spin force (times gravity)",
+    "cut": "Dust size caught half the time (µm)",
+    "collected": "Dust kept by the cyclone (by weight)",
+    "rpm": "Motor speed (rpm)"
+  },
+  "status": {
+    "blocked": "Hose blocked",
+    "clogged": "Filter clogged",
+    "full": "Bin nearly full"
+  },
+  "shortcut": {
+    "power": "Power (0–3)",
+    "blocked": "Block / unblock the hose",
+    "empty": "Empty the bin"
+  },
+  "view": {
+    "overview": "Overview",
+    "nozzle": "Nozzle",
+    "hose": "Hose",
+    "cyclone": "Cyclone",
+    "filter": "Filter",
+    "fan": "Fan",
+    "exhaust": "Exhaust"
+  },
+  "spec": {
+    "diameter": "Diameter",
+    "speed": "Air speed at max power",
+    "accel": "Spin force at the wall",
+    "cut": "Dust size caught half the time",
+    "hepa": "Efficiency",
+    "vanes": "Number of vanes",
+    "rpm": "Top speed",
+    "flow": "Airflow at max power"
+  },
+  "tour": {
+    "s1": {
+      "title": "The nozzle: lifting the dust",
+      "kid": "Dad, how does a vacuum cleaner suck dust up?",
+      "dad": "It does not really suck, you know. The fan inside makes the air thin, and the heavier air outside pushes in through the narrow gap under the nozzle and brings the dust with it.",
+      "dad2": "The brush roll flicks the dust out of the carpet pile so the air can carry it off. On a hard floor the dust sits on top, so it is easier to pick up. Notice that on carpet there is less airflow, because the pile holds the air back.",
+      "detail": "The brush turns about 5,000 rpm. Carpet makes the nozzle about 2.2 times more resistant, so the flow falls from 25 to 23 L/s, but there is more dust in carpet, so the bin fills about 2.5 times faster."
+    },
+    "s2": {
+      "title": "The hose: why a block makes suction stronger",
+      "kid": "If the hose is blocked, the vacuum cannot work, right?",
+      "dad": "Watch. Right now the air flows normally, but I will block the hose in a moment.",
+      "dad2": "Blocked. The air almost stops, yet the suction number shoots up to its highest, because the fan has no air to push. It is like putting your finger over the end of a pipe: strong pull, but nothing comes in. So no dust gets in either.",
+      "detail": "At full power the clean machine moves about 25 L/s at about 5.7 kPa. Block the hose and the flow falls below 1 L/s while suction goes close to 20 kPa, the most this fan can make. But the air power, suction times flow, falls to under a tenth."
+    },
+    "s3": {
+      "title": "The cyclone: spinning the dust out",
+      "kid": "So where does the dust go? Why does it not stay in the air?",
+      "dad": "The air comes in at the side of the bin along the wall, so it has to go round and round. Dust is heavier than air, so it is thrown out against the wall, like you leaning outwards when a car takes a bend.",
+      "dad2": "Against the wall the dust slides down the cone, drops out at the tip and falls into the bin. The cleaner air curls back up the tube in the middle. Look for the coarse specks that fall into the bin and the fine ones that float up with the air.",
+      "detail": "The air enters the small pipe at about 13 m/s and goes round a 10 cm radius, so the spin force at the wall is about 166 times gravity. Dust larger than about 5 micrometres is caught more than half the time. That size shrinks as the air goes faster (the size caught goes as one over the square root of the spin force). Overall about 89% of the dust, by weight, is kept."
+    },
+    "s4": {
+      "title": "The filter: last stop for fine dust",
+      "kid": "If dust is tiny, the cyclone cannot throw it out, right?",
+      "dad": "Right. Very fine dust is too light to be thrown out, so it follows the air up the middle and lands on this pleated filter. The pre-motor filter protects the fan.",
+      "dad2": "But when dust piles up and the filter clogs, the air has a harder time getting through. Less air flows, and the suction at the nozzle gets weaker. The cyclone also catches less because the air is slower. That is why you wash the filter regularly.",
+      "detail": "A filter that is 90% clogged is more than 20 times as resistant. The flow falls from 25 to about 18 L/s and the suction at the nozzle roughly halves (from 2.5 to 1.3 kPa). The size the cyclone catches half the time grows from 5.2 to 6.1 micrometres."
+    },
+    "s5": {
+      "title": "The fan: making the low pressure",
+      "kid": "How does the fan inside pull the air?",
+      "dad": "The impeller spins very fast and throws the air at its centre out sideways. That leaves the centre empty with low pressure, and air from the filter side rushes in to fill the gap.",
+      "dad2": "The more air flows through, the less suction the fan can make, and the less air, the more suction. It is a straight line going down. What you get at home is where the fan's line crosses the machine's own resistance.",
+      "detail": "This fan can make at most 20 kPa when no air flows, and nothing when 35 L/s flows. The machine's resistance (the suction it uses goes as the square of the flow) crosses it at about 25 L/s and 5.7 kPa at full power. At half the speed, the suction falls to a quarter."
+    },
+    "s6": {
+      "title": "The HEPA filter and the exhaust",
+      "kid": "Does the air that comes out bring the dust with it?",
+      "dad": "No. Before it leaves the machine the air has to pass a HEPA filter, which catches 99.97% of dust as small as 0.3 micrometres. What comes out is clean.",
+      "dad2": "So that is the whole way: nozzle, hose, cyclone, filter, fan, out. Each part holds the air back a little, and the fan must beat them all. The more something clogs, the less air flows.",
+      "detail": "At full power the fan gives the air about 140 W (5.7 kPa times 25 L/s). The rest of the motor's power turns into heat, and the air going past the motor carries some of it away."
+    }
+  }
+}

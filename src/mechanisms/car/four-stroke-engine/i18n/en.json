@@ -1,0 +1,233 @@
+{
+  "name": "Four-stroke engine",
+  "blurb": "Intake, compression, power, exhaust: four piston strokes make one burst of power",
+  "part": {
+    "block": {
+      "name": "Engine block and crankcase",
+      "desc": "The strong housing that holds the crankshaft and carries the cylinder"
+    },
+    "cylinder": {
+      "name": "Cylinder",
+      "desc": "A smooth round tube the piston slides in. The fins on the outside shed heat to the air"
+    },
+    "head": {
+      "name": "Cylinder head",
+      "desc": "The lid of the cylinder. It holds the valves, the spark plug and the air passages"
+    },
+    "cover": {
+      "name": "Cam cover",
+      "desc": "Keeps the camshafts and valve springs clean and oily"
+    },
+    "gas": {
+      "name": "Air and fuel mixture",
+      "desc": "Blue is fresh mixture, orange is it burning, grey is the spent exhaust gas"
+    },
+    "piston": {
+      "name": "Piston",
+      "desc": "Goes up and down in the cylinder. It squeezes the mixture and is pushed down by the burning gas"
+    },
+    "rings": {
+      "name": "Piston rings",
+      "desc": "Springy rings that seal the gap between the piston and the cylinder wall"
+    },
+    "rod": {
+      "name": "Connecting rod",
+      "desc": "Joins the piston to the crank and turns the up-and-down push into a turning push"
+    },
+    "crank": {
+      "name": "Crankshaft",
+      "desc": "A bent shaft. Every push on the piston makes it turn, and the heavy counterweights keep it smooth"
+    },
+    "flywheel": {
+      "name": "Flywheel",
+      "desc": "A heavy wheel that stores energy from the power stroke and carries the engine through the other three"
+    },
+    "intakeValve": {
+      "name": "Intake valve",
+      "desc": "Opens to let the air and fuel in, then shuts tight"
+    },
+    "exhaustValve": {
+      "name": "Exhaust valve",
+      "desc": "Opens to let the burnt gas out. It is hotter than the intake valve, so it is made of tougher steel"
+    },
+    "intakeCam": {
+      "name": "Intake camshaft",
+      "desc": "The egg-shaped lobe pushes the intake valve open once every two turns of the crank"
+    },
+    "exhaustCam": {
+      "name": "Exhaust camshaft",
+      "desc": "Its lobe pushes the exhaust valve open at just the right moment"
+    },
+    "sprocket": {
+      "name": "Crank sprocket",
+      "desc": "A small toothed wheel on the crankshaft that drives the timing belt"
+    },
+    "belt": {
+      "name": "Timing belt",
+      "desc": "A toothed belt that keeps the camshafts in step with the crank. The cam wheels are twice as big, so they turn half as fast"
+    },
+    "plug": {
+      "name": "Spark plug",
+      "desc": "Makes a spark that lights the squeezed mixture at exactly the right moment"
+    },
+    "manifold": {
+      "name": "Intake manifold",
+      "desc": "The pipe that carries air from the throttle to the intake valve"
+    },
+    "throttle": {
+      "name": "Throttle",
+      "desc": "A flap that decides how much air gets in. More air means more fuel and more power"
+    },
+    "filter": {
+      "name": "Air filter",
+      "desc": "Cleans the air before it goes into the engine"
+    },
+    "injector": {
+      "name": "Fuel injector",
+      "desc": "Sprays a fine mist of petrol into the air stream"
+    },
+    "exhaust": {
+      "name": "Exhaust pipe and silencer",
+      "desc": "Carries the burnt gas away and quiets the bangs from the cylinder"
+    }
+  },
+  "stroke": {
+    "intake": "Intake",
+    "compression": "Compression",
+    "power": "Power",
+    "exhaust": "Exhaust"
+  },
+  "dad": {
+    "intake": "Intake: the piston goes down and the intake valve is open, so air and fuel are sucked in.",
+    "compression": "Compression: both valves are shut and the piston squeezes the mixture. Squeezed gas is hot and ready to burn.",
+    "power": "Power: the spark lights the mixture, the hot gas pushes the piston down, and this is the only stroke that gives power.",
+    "exhaust": "Exhaust: the piston goes up and the exhaust valve is open, so it pushes the burnt gas out.",
+    "misfire": "No spark, so nothing burns. The piston just squeezes the mixture and the gas pushes it back up."
+  },
+  "ctrl": {
+    "rpm": "Engine speed",
+    "throttle": "Throttle",
+    "ignition": "Spark on",
+    "mode": "Mode",
+    "modeRun": "Run",
+    "modeStep": "Stroke by stroke",
+    "next": "Next stroke",
+    "nextHint": "Hold, or press N"
+  },
+  "readout": {
+    "angle": "Crank angle (of 720°)",
+    "stroke": "Stroke",
+    "pressure": "Cylinder pressure (bar)",
+    "temp": "Gas temperature (°C)",
+    "volume": "Cylinder volume (cm³)",
+    "torque": "Torque (N·m)",
+    "power": "Power (kW)",
+    "intakeLift": "Intake valve opening (mm)",
+    "exhaustLift": "Exhaust valve opening (mm)",
+    "cam": "Camshaft angle (of 360°)",
+    "imep": "Mean pressure on the piston (bar)",
+    "ratio": "Compression ratio",
+    "camLift": "Cam lift (mm)"
+  },
+  "status": {
+    "noSpark": "No spark"
+  },
+  "shortcut": {
+    "next": "Next stroke (stroke mode)",
+    "rpm": "Engine speed ±200"
+  },
+  "view": {
+    "overview": "Overview",
+    "cylinder": "Cylinder",
+    "valvetrain": "Valves and cams",
+    "crank": "Crankshaft",
+    "timing": "Timing belt (from behind)",
+    "side": "Side"
+  },
+  "spec": {
+    "bore": "Bore",
+    "stroke": "Stroke",
+    "displacement": "Displacement",
+    "ratio": "Compression ratio",
+    "rings": "Rings",
+    "length": "Length (centre to centre)",
+    "throw": "Crank radius",
+    "opensBefore": "Opens before top dead centre",
+    "lift": "Lift",
+    "camRatio": "Speed of the cam to the crank",
+    "teeth": "Teeth",
+    "advance": "Spark before top dead centre",
+    "valves": "Valves",
+    "seat": "Seat width"
+  },
+  "tour": {
+    "s1": {
+      "title": "A small engine, cut open",
+      "kid": "Dad, how does a car engine work?",
+      "dad": "It burns a little petrol in a closed tube and uses the push of the hot gas to shove a piston. This one is cut in half so you can see inside.",
+      "dad2": "The piston pushes a crank and the crank turns. Every part here works for one goal: make that push happen again and again.",
+      "detail": "A single cylinder with a bore of 80 mm and a stroke of 88 mm has a displacement of about 442 cm³ and a compression ratio of 10 : 1."
+    },
+    "s2": {
+      "title": "Stroke 1: intake",
+      "kid": "Where does the fuel come from?",
+      "dad": "The piston moves down and the intake valve opens. The falling piston sucks air in, and the injector has added a mist of petrol to it.",
+      "dad2": "Watch the blue mixture fill the space above the piston. The throttle flap decides how much air can get in.",
+      "detail": "Intake runs from 0° to 180° of the crank. The valve opens 10° early and closes 40° after the piston reaches the bottom, so it keeps filling a little while the piston rises."
+    },
+    "s3": {
+      "title": "Stroke 2: compression",
+      "kid": "Why squeeze it?",
+      "dad": "Both valves are shut. The piston rises and squeezes the mixture into a tenth of the space. Squeezed gas gets hot and burns harder.",
+      "dad2": "Look at the pressure reading go up. That is why the engine needs a strong cylinder and tight rings.",
+      "detail": "Compression ratio 10 : 1 means the volume falls from about 510 cm³ to 49 cm³. The gas is squeezed to about 17 bar and heats to over 600 °C, with no flame yet."
+    },
+    "s4": {
+      "title": "Stroke 3: power",
+      "kid": "So this is where it goes bang?",
+      "dad": "A little before the piston reaches the top, the spark plug fires. The mixture burns in a flash and the hot gas shoves the piston down.",
+      "dad2": "This is the only stroke that gives power. The other three use a little of it. The pressure is five times higher than at the end of compression.",
+      "detail": "The spark comes 25° before top dead centre because the burn takes time. The pressure peaks about 10° after top dead centre, at 50 bar and about 2000 °C."
+    },
+    "s5": {
+      "title": "Stroke 4: exhaust",
+      "kid": "And where does the burnt gas go?",
+      "dad": "The exhaust valve opens and the piston rises, pushing the burnt gas out through the pipe. Then the cycle starts again with a new intake.",
+      "dad2": "Two full turns of the crank gave one power stroke. That is the whole cycle: 720 degrees.",
+      "detail": "The exhaust valve opens 40° before the bottom of the power stroke so the pressure falls away. For a few degrees around top dead centre both valves are open (valve overlap)."
+    },
+    "s6": {
+      "title": "The valves open on time",
+      "kid": "Who opens the valves?",
+      "dad": "The camshafts. Each has an egg-shaped lobe. When the lobe comes round it pushes the valve down, and the spring pushes it back up when the lobe leaves.",
+      "dad2": "Look at the two lobes. They point down at different moments: one for intake, one for exhaust. The valves are shut all the time in between.",
+      "detail": "The lobe is a flat-follower profile of base radius 18 mm and lift 12 mm. Each valve is open for 230° of crank angle."
+    },
+    "s7": {
+      "title": "The timing belt and 2 : 1",
+      "kid": "How do the cams know when?",
+      "dad": "A toothed belt ties them to the crankshaft. The wheel on the crank has 10 teeth and each cam wheel has 20, so the cams turn half as fast.",
+      "dad2": "The yellow marks line up at the start. After one crank turn the cam marks have only gone half way. After two turns they all meet again.",
+      "detail": "Each valve opens once per cycle of 720°, which is two turns of the crank and one turn of the cam. If the belt skips a tooth the timing is wrong, and in some engines the valves hit the piston."
+    },
+    "s8": {
+      "title": "Crank and flywheel",
+      "kid": "Why does it keep turning between the bangs?",
+      "dad": "The rod turns the piston's push into a turn of the crank. The flywheel is heavy, so once it spins it keeps spinning through the three strokes that give no power.",
+      "dad2": "The big counterweights on the crank balance the weight of the piston and rod so the engine does not shake itself apart.",
+      "detail": "The gas torque comes in pulses, high in the power stroke and even negative in the others. The flywheel's inertia smooths them into an even turn."
+    },
+    "s9": {
+      "title": "The throttle sets the power",
+      "kid": "How does the pedal control the engine?",
+      "dad": "The accelerator pedal opens the throttle flap. With the flap almost shut only a little air gets in, so there is little to burn and the pressure is low.",
+      "dad2": "Now with the flap wide open the cylinder fills fully. More air and fuel means a bigger bang. Look at the pressure and the power.",
+      "detail": "The pressure in the intake pipe (manifold) is about 0.3 bar of atmosphere with the throttle shut and close to 1 bar wide open. Pressure in the cylinder and the power follow it."
+    },
+    "s10": {
+      "title": "Your turn",
+      "dad": "Turn the speed and the throttle, switch off the spark, or go stroke by stroke. Try to guess what the next stroke will do.",
+      "detail": "Switch off the spark and the piston still goes up and down, but the pressure curve is symmetrical and no power is made."
+    }
+  }
+}

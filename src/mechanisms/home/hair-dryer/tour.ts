@@ -1,0 +1,127 @@
+// The guided tour is data (docs/mechanisms/hair-dryer.md §6). Texts live in i18n/*.json under `tour`.
+import type { TourStep } from '@/stage/tour/types'
+import { NS } from './parts'
+
+const k = (key: string) => `${NS}.tour.${key}`
+const s = (n: number) => `s${n}`
+
+/** Every step sets the switches, the cool shot and the blocked intake itself, so #tour-N works from cold. */
+const base = { speed: '2', heat: '2', cool: false, blocked: false }
+
+export const tour: TourStep[] = [
+  {
+    id: 'what-it-is',
+    titleKey: k(`${s(1)}.title`),
+    view: 'overview',
+    state: { ...base },
+    caseMode: 'closed',
+    focus: ['dryer-body'],
+    kidKey: k(`${s(1)}.kid`),
+    dadKey: k(`${s(1)}.dad`),
+    actions: [{ at: 6, say: 'dad', key: k(`${s(1)}.dad2`) }],
+    detailKey: k(`${s(1)}.detail`),
+  },
+  {
+    id: 'intake',
+    titleKey: k(`${s(2)}.title`),
+    view: 'intake',
+    state: { ...base },
+    caseMode: 'cut',
+    focus: ['intake-cap', 'intake-filter'],
+    kidKey: k(`${s(2)}.kid`),
+    dadKey: k(`${s(2)}.dad`),
+    actions: [{ at: 5, say: 'dad', key: k(`${s(2)}.dad2`) }],
+    detailKey: k(`${s(2)}.detail`),
+  },
+  {
+    id: 'motor',
+    titleKey: k(`${s(3)}.title`),
+    view: 'motor',
+    state: { ...base },
+    caseMode: 'cut',
+    focus: ['motor-magnets', 'armature', 'commutator', 'brushes'],
+    kidKey: k(`${s(3)}.kid`),
+    dadKey: k(`${s(3)}.dad`),
+    actions: [{ at: 6, say: 'dad', key: k(`${s(3)}.dad2`) }],
+    detailKey: k(`${s(3)}.detail`),
+  },
+  {
+    id: 'fan',
+    titleKey: k(`${s(4)}.title`),
+    view: 'fan',
+    state: { ...base },
+    caseMode: 'cut',
+    focus: ['fan-blades'],
+    kidKey: k(`${s(4)}.kid`),
+    dadKey: k(`${s(4)}.dad`),
+    actions: [{ at: 5.5, say: 'dad', key: k(`${s(4)}.dad2`) }],
+    detailKey: k(`${s(4)}.detail`),
+  },
+  {
+    id: 'coil',
+    titleKey: k(`${s(5)}.title`),
+    view: 'coil',
+    state: { ...base, heat: '0' },
+    caseMode: 'cut',
+    focus: ['heating-coil', 'mica-frame'],
+    kidKey: k(`${s(5)}.kid`),
+    dadKey: k(`${s(5)}.dad`),
+    actions: [
+      { at: 3, set: { heat: '1' } },
+      { at: 9, set: { heat: '2' } },
+      { at: 15, say: 'dad', key: k(`${s(5)}.dad2`) },
+    ],
+    detailKey: k(`${s(5)}.detail`),
+  },
+  {
+    id: 'switches',
+    titleKey: k(`${s(6)}.title`),
+    view: 'handle',
+    state: { ...base },
+    caseMode: 'cut',
+    focus: ['power-switch', 'rectifier'],
+    kidKey: k(`${s(6)}.kid`),
+    dadKey: k(`${s(6)}.dad`),
+    actions: [
+      { at: 4, set: { speed: '1', heat: '1' } },
+      { at: 4, focus: ['rectifier', 'heat-switch'] },
+      { at: 10, set: { speed: '2', heat: '2' } },
+      { at: 10, say: 'dad', key: k(`${s(6)}.dad2`) },
+    ],
+    detailKey: k(`${s(6)}.detail`),
+  },
+  {
+    id: 'safety',
+    titleKey: k(`${s(7)}.title`),
+    view: 'safety',
+    state: { ...base },
+    caseMode: 'cut',
+    focus: ['thermostat'],
+    kidKey: k(`${s(7)}.kid`),
+    dadKey: k(`${s(7)}.dad`),
+    actions: [
+      { at: 4, set: { blocked: true } },
+      { at: 14, say: 'dad', key: k(`${s(7)}.dad2`) },
+      { at: 20, focus: ['thermal-fuse'] },
+      { at: 21, say: 'dad', key: k(`${s(7)}.dad3`) },
+      { at: 26, set: { blocked: false } },
+    ],
+    detailKey: k(`${s(7)}.detail`),
+  },
+  {
+    id: 'cool-shot',
+    titleKey: k(`${s(8)}.title`),
+    view: 'overview',
+    state: { ...base },
+    caseMode: 'closed',
+    focus: ['cool-shot-button'],
+    kidKey: k(`${s(8)}.kid`),
+    dadKey: k(`${s(8)}.dad`),
+    actions: [
+      { at: 5, set: { cool: true } },
+      { at: 14, set: { cool: false } },
+      { at: 15, say: 'dad', key: k(`${s(8)}.dad2`) },
+    ],
+    detailKey: k(`${s(8)}.detail`),
+  },
+]

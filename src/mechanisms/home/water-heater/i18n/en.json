@@ -1,0 +1,251 @@
+{
+  "name": "Water heater",
+  "blurb": "No tank at all: cold water is heated in the few seconds it takes to pass through, and a row of safety switches guards every step",
+  "part": {
+    "wall": {
+      "name": "Wall",
+      "desc": "The heater hangs on it. The water pipe comes out of the wall and the socket is on it"
+    },
+    "socket": {
+      "name": "Wall socket",
+      "desc": "Mains 230 V comes from here. A proper socket has a third hole for the earth wire"
+    },
+    "housing": {
+      "name": "White housing",
+      "desc": "Plastic cover that keeps water and fingers away from the live parts. Only the breaker buttons come through the front"
+    },
+    "knob": {
+      "name": "Heat knob",
+      "desc": "Chooses how many heating coils are on: off, low (1.8 kW), medium (2.7 kW) or high (4.5 kW)"
+    },
+    "tapValve": {
+      "name": "Water valve",
+      "desc": "The valve on the supply pipe. How far you open it decides how much water flows"
+    },
+    "tapHandle": {
+      "name": "Valve lever",
+      "desc": "Along the pipe means open, across the pipe means closed. In between you get a thin stream"
+    },
+    "inletPipe": {
+      "name": "Cold water pipe",
+      "desc": "Brings cold water from the supply to the heater. It glows blue when the incoming water is cold"
+    },
+    "sensor": {
+      "name": "Flow sensor",
+      "desc": "A small tube with a piston inside, cut open here. Water pushes the piston up against a spring"
+    },
+    "piston": {
+      "name": "Piston",
+      "desc": "The more water flows, the higher the stream lifts it. With no flow the spring pushes it back down"
+    },
+    "magnet": {
+      "name": "Magnet",
+      "desc": "Rides under the piston. When it rises past the reed switch, its magnetic field closes the switch"
+    },
+    "spring": {
+      "name": "Return spring",
+      "desc": "Pushes the piston down when the water stops, so the heater turns itself off"
+    },
+    "reed": {
+      "name": "Reed switch",
+      "desc": "Two thin metal tongues. A magnet nearby makes them touch and the electricity can flow. It sits outside the water, so it never leaks"
+    },
+    "connectPipe": {
+      "name": "Connecting pipe",
+      "desc": "Takes the water that passed the sensor into the heating chamber"
+    },
+    "chamber": {
+      "name": "Heating chamber",
+      "desc": "A steel can that the water flows through. It is earthed, so a leak never makes it live"
+    },
+    "water": {
+      "name": "Water in the chamber",
+      "desc": "Blue when cold, orange when hot. Only a cupful sits here at any moment, which is why there is no waiting for a tank to warm"
+    },
+    "element": {
+      "name": "Heating element",
+      "desc": "A coil of resistance wire in a metal sheath. Current makes it hot and the water takes the heat away as it passes"
+    },
+    "cutout": {
+      "name": "Thermal cut-out",
+      "desc": "A small cup against the hot chamber. If the heat gets too high it cuts the power by itself, and it switches back on when things cool down"
+    },
+    "bimetal": {
+      "name": "Bimetal disc",
+      "desc": "Two metals glued together, one swells more than the other. At 85 °C the disc snaps inside out and opens the circuit"
+    },
+    "relief": {
+      "name": "Pressure relief valve",
+      "desc": "A spring-loaded cap. If steam builds up it lifts and lets the pressure out before anything bursts"
+    },
+    "outletPipe": {
+      "name": "Hot water pipe",
+      "desc": "Takes the heated water from the top of the chamber down to the outlet under the heater"
+    },
+    "elcb": {
+      "name": "Earth leakage breaker (ELCB)",
+      "desc": "Compares the current going in with the current coming back. If even 30 mA goes missing, it cuts the power in a fraction of a second"
+    },
+    "testButton": {
+      "name": "Test button",
+      "desc": "Pretends there is a leak. If the breaker does not drop when you press it, it is broken. Press it once a month"
+    },
+    "lever": {
+      "name": "Breaker lever",
+      "desc": "Up means on. It drops by itself when the breaker trips, and you push it up again to reset"
+    },
+    "wiring": {
+      "name": "Internal wiring",
+      "desc": "Breaker, reed switch, thermal cut-out and element are all in one line. If any one is open the heater is off"
+    },
+    "earth": {
+      "name": "Earth wire",
+      "desc": "Joins the metal chamber to the earth pin of the plug. If electricity leaks, it has an easy way out and never goes through you"
+    },
+    "cord": {
+      "name": "Power cord",
+      "desc": "Thick wires, because 4.5 kW means almost 20 A"
+    },
+    "plug": {
+      "name": "Plug",
+      "desc": "Plugs into the wall socket. Never cut the earth pin off or use an adapter that has none"
+    },
+    "hose": {
+      "name": "Shower hose",
+      "desc": "Flexible metal hose that carries the warm water to the shower head"
+    },
+    "head": {
+      "name": "Shower head",
+      "desc": "Splits the stream into many little jets. A blocked head slows the flow, and slow flow means hotter water"
+    },
+    "nozzles": {
+      "name": "Spray nozzles",
+      "desc": "Soft rubber studs that you can rub clean to remove limescale"
+    },
+    "drops": {
+      "name": "Water drops",
+      "desc": "The more you open the tap, the more drops. Their colour shows the temperature"
+    }
+  },
+  "dad": {
+    "danger": "Dangerous! There is a fault and no earth wire, so the metal parts and the water pipe are carrying 230 V. The breaker cannot notice until someone touches it. Switch off at the wall and do not touch anything.",
+    "tripped": "The breaker has dropped, so nothing is heating. Push the lever up to switch on again. If it drops again straight away, something is leaking and needs a technician.",
+    "cutout": "Too hot! The thermal cut-out has opened and cut the power. It switches back on by itself once the chamber has cooled.",
+    "jam": "The flow sensor is stuck, so the heater thinks water is flowing when none is. The element heats an empty chamber, and only the thermal cut-out saves it.",
+    "closed": "The tap is shut, so nothing flows and nothing heats. The heater waits for water.",
+    "cold": "The knob is at off. Water passes through but nothing warms it.",
+    "lowflow": "The water is too slow, below 1.5 litres a minute. The flow switch stays open, so the heater stays off and you get cold water. Open the tap a bit more.",
+    "scald": "Very hot water, careful! Slow water stays in the chamber longer. Open the tap more or turn the knob down.",
+    "heating": "Water is flowing, the switch has closed and the element is heating it as it passes. Open the tap more for cooler water, less for hotter."
+  },
+  "ctrl": {
+    "tap": "Tap opening",
+    "knob": "Heat knob",
+    "knob_off": "Off",
+    "knob_low": "Low",
+    "knob_mid": "Medium",
+    "knob_high": "High",
+    "inlet": "Cold water temperature",
+    "elcb": "Breaker on",
+    "test": "Test breaker",
+    "testHint": "Hold",
+    "earth": "Earth wire connected",
+    "fault": "Insulation fault (leak)",
+    "jam": "Flow sensor jammed"
+  },
+  "switchState": {
+    "open": "Open",
+    "closed": "Closed"
+  },
+  "readout": {
+    "out": "Water temperature (°C)",
+    "flow": "Water flow (L/min)",
+    "power": "Power (W)",
+    "current": "Current (A)",
+    "rise": "Temperature rise (K)",
+    "switch": "Flow switch",
+    "chamber": "Chamber temperature (°C)",
+    "ohm": "Element resistance (Ω)",
+    "leak": "Leakage current (mA)",
+    "touch": "Voltage on the body (V)",
+    "body": "Current through a person (mA)"
+  },
+  "status": {
+    "heating": "Heating",
+    "lowflow": "Water too slow: not heating",
+    "cutout": "Thermal cut-out open",
+    "tripped": "Breaker tripped",
+    "danger": "Danger: the body is live"
+  },
+  "shortcut": {
+    "tap": "Tap opening ±10 %"
+  },
+  "view": {
+    "overview": "Overview",
+    "tap": "Water valve",
+    "sensor": "Flow sensor",
+    "chamber": "Heating chamber",
+    "safety": "Safety parts",
+    "elcb": "Breaker",
+    "shower": "Shower head"
+  },
+  "spec": {
+    "powerA": "Element A",
+    "powerB": "Element B",
+    "switchOn": "Switches on at",
+    "cutout": "Opens at / closes at",
+    "relief": "Opens at",
+    "trip": "Trips at a leak of"
+  },
+  "tour": {
+    "s1": {
+      "title": "No tank: heated as it passes",
+      "kid": "Dad, where is the hot water stored?",
+      "dad": "Nowhere. There is no tank. Cold water comes in from the pipe, passes a hot coil for a couple of seconds, and comes out the shower head already warm. We have cut the heater open so you can see.",
+      "dad2": "Follow the glowing dashes: valve, flow sensor, chamber, down the pipe on the right, then the hose. Warm water for as long as you like, but only while the water is moving.",
+      "detail": "The temperature rise is ΔT = P ÷ (ṁ · c). With P = 4500 W, flow 4 L/min (ṁ = 0.067 kg/s) and c = 4186 J/(kg·K) it is 16 K, so 25 °C becomes about 41 °C."
+    },
+    "s2": {
+      "title": "Why no heat when the water is too slow",
+      "kid": "I opened the tap just a little and the water came out cold. Is it broken?",
+      "dad": "No, it is on purpose. Look at the piston. With a thin stream, about 1 litre a minute, the water cannot lift it high enough, and the magnet underneath stays too far from the reed switch. The switch stays open, so the coil stays off.",
+      "dad2": "Now the tap is wider. The flow pushes the piston up, the magnet reaches the switch, the tongues touch, and the heater turns on. Without that, the coil would heat a few drops of water until it boiled.",
+      "detail": "The flow switch closes at 1.5 L/min and opens again below 1.2 L/min (hysteresis, so it does not flutter). Without this check, ΔT = P ÷ (ṁ · c) would shoot up: at 0.3 L/min the same 4.5 kW would mean +215 K."
+    },
+    "s3": {
+      "title": "The coil and the numbers",
+      "kid": "How hot can the water get?",
+      "dad": "It depends on two things: how much electricity goes into the coil and how fast the water runs past. At the highest setting the coil takes 4.5 kW, and with this tap opening the water comes out at about 45 degrees.",
+      "dad2": "Now I turned the knob down to medium. Only one coil is on, 2.7 kW, and the water is lukewarm.",
+      "detail": "Two coils: A = 1.8 kW (29.4 Ω) and B = 2.7 kW (19.6 Ω); high = A + B = 4.5 kW. Current I = P ÷ V = 4500 ÷ 230 = 19.6 A, which is why the cord and the circuit must be heavy."
+    },
+    "s4": {
+      "title": "Hot water or strong water?",
+      "kid": "Why does the water get cooler when I open the tap more?",
+      "dad": "The coil gives the same heat every second. A thin stream soaks it all up and gets very hot, about 57 degrees here. Careful, that can scald!",
+      "dad2": "Open the tap fully and the same heat is shared by four times as much water. It is only a few degrees warmer than when it came in. A heater like this cannot give strong and hot at once.",
+      "detail": "ΔT ∝ 1 ÷ flow. Doubling the flow halves the rise. At 8 L/min and 4.5 kW the rise is only 8 K."
+    },
+    "s5": {
+      "title": "When it gets too hot",
+      "kid": "What if the sensor gets stuck?",
+      "dad": "Here the sensor is jammed with scale and thinks there is always water, though the tap is shut. The coil heats an almost still chamber, and the temperature shoots up. Watch the disc.",
+      "dad2": "At 85 degrees the bimetal disc snaps inside out and opens the circuit. Power is cut. When the chamber has cooled to 60 it snaps back and the cycle repeats. If even that failed, the relief valve would let the steam out.",
+      "detail": "Bimetal: two metals with different expansion bonded together. The cut-out opens at 85 °C and closes at 60 °C. The relief valve lifts at 95 °C. All three devices sit in series with the element."
+    },
+    "s6": {
+      "title": "The leakage breaker and its test button",
+      "kid": "What does the yellow button do?",
+      "dad": "It is the test for the breaker, the ELCB. The breaker watches the electricity that goes out and the electricity that comes back. They should be equal. The button makes a small leak of about 35 milliamps on purpose. Watch the lever.",
+      "dad2": "It dropped and the power is off. The breaker works. That is how you check it every month. Then you push the lever back up.",
+      "detail": "The ELCB trips when the difference between the live and neutral currents is 30 mA or more. 30 mA is the threshold at which the current through the body can start to be dangerous."
+    },
+    "s7": {
+      "title": "Never use it without the earth wire",
+      "kid": "Why does the plug have a third pin?",
+      "dad": "Now we pretend the coil's insulation has failed and water is touching the live wire, with the earth wire removed. The metal and the water are carrying 230 volts, and the breaker sees nothing wrong because no current has anywhere to go yet. The first person to touch it becomes the path.",
+      "dad2": "Now the earth wire is connected. The leak has an easy road to the ground and 4.5 amps flow through the wire. The breaker feels it at once and cuts the power. The body stays safe.",
+      "detail": "With the earth wire: I = 230 ÷ (50 + 0.5) ≈ 4.5 A, body voltage ≈ 2 V, the ELCB trips. Without it: body voltage 230 V; a person of about 1500 Ω would get ≈150 mA, five times the breaker rating, until it trips."
+    }
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "name": "Hair dryer",
+  "blurb": "A tiny fast motor drives a fan, the air runs past a glowing wire and comes out hot, and two safety parts stop it overheating",
+  "part": {
+    "cap": {
+      "name": "Rear cap",
+      "desc": "The grille at the back. Air is sucked in through its slots"
+    },
+    "filter": {
+      "name": "Filter",
+      "desc": "A fine wire wheel that stops hair and fluff from being pulled in"
+    },
+    "body": {
+      "name": "Body",
+      "desc": "The plastic barrel that guides the air from the fan, past the coil, to the nozzle. Cut in half so you can see inside"
+    },
+    "nozzle": {
+      "name": "Nozzle",
+      "desc": "Narrows the stream so the air comes out fast and in one direction"
+    },
+    "handle": {
+      "name": "Handle",
+      "desc": "Holds the switches, the diodes and the cord connection"
+    },
+    "support": {
+      "name": "Motor mount",
+      "desc": "Four small plates that hold the motor in the middle of the barrel while the air flows round it"
+    },
+    "can": {
+      "name": "Motor can",
+      "desc": "The steel case of the little motor. It also carries the magnetic field"
+    },
+    "magnets": {
+      "name": "Magnets",
+      "desc": "Two permanent magnets. Their field pushes on the current in the spinning coil"
+    },
+    "armature": {
+      "name": "Armature",
+      "desc": "The part that spins: an iron core with copper wire wound in slots. Current in the wire is pushed by the magnets and it turns"
+    },
+    "commutator": {
+      "name": "Commutator",
+      "desc": "Copper bars the brushes rub on. They flip the current at the right moment so the armature keeps turning the same way"
+    },
+    "brushes": {
+      "name": "Carbon brushes",
+      "desc": "Soft carbon blocks that press on the commutator and carry power to the spinning armature"
+    },
+    "shaft": {
+      "name": "Motor shaft",
+      "desc": "Carries the armature and the fan together"
+    },
+    "hub": {
+      "name": "Fan hub",
+      "desc": "Holds the fan blades on the shaft"
+    },
+    "blades": {
+      "name": "Fan blades",
+      "desc": "Nine twisted blades shaped like a small aircraft wing. Spinning at about 16,000 rpm they push the air forward"
+    },
+    "mica": {
+      "name": "Mica frame",
+      "desc": "Two crossed sheets of mica, a mineral that stays solid and does not conduct electricity even red hot. The wire is wound round it"
+    },
+    "coil": {
+      "name": "Heating coil",
+      "desc": "A thin nichrome wire that resists the current, so it gets hot (about 1,800 W on high). It glows dull red when it is hot enough"
+    },
+    "thermostat": {
+      "name": "Bimetal thermostat",
+      "desc": "A disc of two metals that bend by different amounts. When the air gets too hot it snaps over and cuts power to the coil; when it cools it snaps back"
+    },
+    "fuse": {
+      "name": "Thermal fuse",
+      "desc": "A last line of defence. If the thermostat ever fails and the air gets far too hot, it melts and cuts the power for good"
+    },
+    "rectifier": {
+      "name": "Diode board",
+      "desc": "Diodes only let current flow one way. Four of them turn mains AC into DC for the motor. One more in series on the low setting cuts the power by half"
+    },
+    "powerSwitch": {
+      "name": "Off / low / high switch",
+      "desc": "Slide it to pick off, low or high. On low the current goes through a diode, so the motor gets half the voltage"
+    },
+    "heatSwitch": {
+      "name": "Heat switch",
+      "desc": "Picks cool, warm or hot: how much power goes to the heating coil"
+    },
+    "coolShot": {
+      "name": "Cool-shot button",
+      "desc": "Hold it down and the coil is switched off, so the fan blows cool air to set your style"
+    },
+    "wiring": {
+      "name": "Internal wiring",
+      "desc": "Insulated wires that take the power from the switches to the motor, the fuse, the thermostat and the coil"
+    },
+    "cord": {
+      "name": "Power cord",
+      "desc": "Brings 230 V mains power from the wall socket. The rubber strain relief at the handle stops it bending sharply and breaking"
+    }
+  },
+  "view": {
+    "overview": "Overview",
+    "intake": "Air intake",
+    "motor": "Motor",
+    "fan": "Fan",
+    "coil": "Heating coil",
+    "safety": "Safety parts",
+    "handle": "Handle"
+  },
+  "ctrl": {
+    "speed": "Fan speed",
+    "speed0": "Off",
+    "speed1": "Low",
+    "speed2": "High",
+    "heat": "Heat",
+    "heat0": "Cool",
+    "heat1": "Warm",
+    "heat2": "Hot",
+    "cool": "Cool shot",
+    "coolHint": "Hold",
+    "blocked": "Cover the air intake"
+  },
+  "readout": {
+    "outlet": "Air out of the nozzle (°C)",
+    "airspeed": "Air speed (m/s)",
+    "power": "Power from the wall (W)",
+    "coil": "Coil temperature (°C)",
+    "current": "Current (A)",
+    "thermostat": "Thermostat",
+    "closed": "Closed",
+    "open": "Open (power cut)",
+    "fuseBlown": "Fuse blown",
+    "rpm": "Motor speed (rpm)",
+    "coilW": "Power in the coil (W)",
+    "motorW": "Power in the motor (W)",
+    "mdot": "Air mass flow (g/s)",
+    "sensor": "Thermostat sensor (°C)"
+  },
+  "status": {
+    "fuse": "Fuse blown",
+    "tripped": "Thermostat open",
+    "glowing": "Coil glowing",
+    "coolshot": "Cool shot",
+    "blocked": "Intake covered",
+    "warm": "Warm air"
+  },
+  "shortcut": {
+    "speed": "Fan speed (0–2)",
+    "cool": "Cool shot (hold)",
+    "blocked": "Cover the intake"
+  },
+  "dad": {
+    "rest": "It is switched off. Slide the switch to low or high and watch the fan wake up first, then the coil slowly turn red.",
+    "blown": "The thermal fuse has melted. It cannot be reset, so this dryer is finished. That is exactly what it is for.",
+    "blocked": "You have covered the intake, so hardly any air gets through. The same heat goes into much less air, so it gets very hot, very fast. The thermostat will step in.",
+    "tripped": "The thermostat has opened and cut the coil. The fan keeps running to cool everything down, then it will switch the heat back on.",
+    "coolshot": "While you hold the cool shot the coil is off, so the air coming out is room temperature.",
+    "lowSpeed": "On low the diode lets through only half of each mains cycle, so the motor gets half the voltage and turns slower. Less air, but the same heat, so the air is hotter.",
+    "cold": "The coil is off, so it is just a fan blowing room-temperature air.",
+    "warm": "Warm: the coil gets half the power, about 900 W, so the air is only a little warmer than the room.",
+    "hot": "Hot: about 1,800 W goes into the coil. The air passing it is warmed by roughly 45 degrees. That is what dries your hair.",
+    "afterglow": "It is switched off, but the coil is still hot and takes a while to cool. Do not touch."
+  },
+  "spec": {
+    "slots": "Slots",
+    "diameter": "Diameter",
+    "rpm": "Speed on high (rpm)",
+    "bars": "Bars",
+    "count": "Number of blades",
+    "power": "Power (warm / hot)",
+    "turns": "Turns",
+    "trip": "Opens at",
+    "reset": "Closes again at",
+    "melts": "Melts at",
+    "diodes": "Diodes",
+    "mains": "Mains voltage",
+    "mouth": "Mouth diameter"
+  },
+  "tour": {
+    "s1": {
+      "title": "What a hair dryer is",
+      "kid": "Dad, how does a hair dryer make hot wind?",
+      "dad": "It is two things in one tube: a small fan and a heater. The fan pushes air through, and the heater warms the air on the way.",
+      "dad2": "Air goes in at the back, comes out at the nozzle, and gets hot in between. Let's follow it.",
+      "detail": "The whole thing is about 20 cm long, and it takes about 8 amps from the wall, which is a lot for a household appliance."
+    },
+    "s2": {
+      "title": "Air comes in the back",
+      "kid": "Where does the air come from?",
+      "dad": "From the room behind it. The fan sucks air in through the slots in the rear cap.",
+      "dad2": "Just inside is a fine filter. It stops hair and fluff, which would otherwise burn on the coil. Clean it now and then.",
+      "detail": "A clogged filter is the most common reason a dryer gets too hot and cuts out."
+    },
+    "s3": {
+      "title": "A tiny motor at top speed",
+      "kid": "What turns the fan?",
+      "dad": "A small electric motor. Two magnets stand still, and a coil of wire spins between them. Current in the wire is pushed sideways by the magnets, so it turns.",
+      "dad2": "Soft carbon brushes rub on the copper bars of the commutator. They flip the current at the right moment so it keeps turning the same way, at about 16,000 turns a minute.",
+      "detail": "That speed is about ten times a car engine at idle. It is why a dryer is so noisy."
+    },
+    "s4": {
+      "title": "The fan pushes the air",
+      "kid": "How does the fan push air?",
+      "dad": "The blades are twisted and shaped like a wing. As they spin fast they push the air in front of them, a bit like a propeller.",
+      "dad2": "The air is squeezed through the gap round the motor and shoots forward at about 14 metres a second, towards the heater.",
+      "detail": "Air speed here is about 50 km/h."
+    },
+    "s5": {
+      "title": "The glowing wire heats the air",
+      "kid": "And how does the air get hot?",
+      "dad": "It passes a long thin wire wound on a mica frame. The wire resists the current, so it heats up like a toaster. Watch it as I turn the heat up: cool, warm, hot.",
+      "dad2": "The heat the wire makes goes into the air. The rule is: air temperature rise = power ÷ (air per second × how much heat air holds). More power, hotter. Less air, also hotter.",
+      "detail": "Temperature rise ΔT = P ÷ (ṁ · c). With 1,800 W, about 40 g of air per second and c = 1,005 J/(kg·K), ΔT is about 45 K."
+    },
+    "s6": {
+      "title": "Low, high and the diode",
+      "kid": "What does the switch do?",
+      "dad": "It chooses how much power goes to the motor and the coil. On high they get everything.",
+      "dad2": "On low a diode is added in the path. A diode lets current through one way only, so it cuts away half of every mains cycle. Half the average power, half the heat, slower fan.",
+      "detail": "Four more diodes make the DC the motor needs from the mains AC. It is cheaper than a speed controller."
+    },
+    "s7": {
+      "title": "What if the air cannot get in?",
+      "kid": "What if I cover the back?",
+      "dad": "Let's try it. Without air, the same heat goes into far less air, and the wire and the air get hot quickly.",
+      "dad2": "Look at the thermostat. When it gets too hot, the bimetal disc snaps over and cuts power to the coil. The fan keeps running, it cools, and it snaps back. That is why it clicks on and off.",
+      "dad3": "If the thermostat itself broke, there is one more part: the thermal fuse. It melts at a set temperature and cuts everything for good. You can only replace it.",
+      "detail": "The thermostat opens at about 110 °C and closes at about 85 °C. The difference stops it chattering."
+    },
+    "s8": {
+      "title": "The cool-shot button",
+      "kid": "What is the blue button for?",
+      "dad": "Hold it and the coil switches off. Only the fan keeps going.",
+      "dad2": "The air from the nozzle is soon cool again. Cool air sets the style in your hair after warm air has shaped it.",
+      "detail": "The wire cools down fast now that there is no power going into it."
+    }
+  }
+}

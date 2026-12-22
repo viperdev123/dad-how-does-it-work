@@ -1,0 +1,216 @@
+{
+  "name": "Water dispenser",
+  "blurb": "A big bottle on top, a cold tank cooled by a tiny fridge, and a hot tank with a heater and three safety guards",
+  "part": {
+    "cabinet": {
+      "name": "Cabinet",
+      "desc": "The white outer shell. It is cut open here so you can see the tanks and the cooling parts"
+    },
+    "seat": {
+      "name": "Bottle seat",
+      "desc": "The cup that holds the bottle's shoulders. Its throat leads the water straight down into the cold tank"
+    },
+    "bottle": {
+      "name": "20-litre bottle",
+      "desc": "Turned upside down so gravity does the work. A sealed bottle only lets water out when air can get in"
+    },
+    "bottleWater": {
+      "name": "Water in the bottle",
+      "desc": "The level drops as water is used. It stays at room temperature until it reaches the tanks"
+    },
+    "bubbles": {
+      "name": "Air bubbles",
+      "desc": "Every bubble is air coming in to take the place of the water that left. No bubble, no water"
+    },
+    "coldTank": {
+      "name": "Cold tank",
+      "desc": "A stainless steel tank of about 2 litres. It is kept between 6 and 10 °C"
+    },
+    "coldWater": {
+      "name": "Cold water",
+      "desc": "The water in the cold tank. It changes colour with its temperature"
+    },
+    "evaporator": {
+      "name": "Evaporator",
+      "desc": "Copper pipe wound around the tank. Refrigerant boils inside it, takes heat out of the water and turns icy"
+    },
+    "compressor": {
+      "name": "Compressor",
+      "desc": "A small pump that squeezes the refrigerant gas so it gets hot. It shakes a little when it runs (90 W)"
+    },
+    "condenser": {
+      "name": "Condenser",
+      "desc": "A zigzag pipe at the back. The hot gas gives its heat to the room air here and turns back into liquid"
+    },
+    "capillary": {
+      "name": "Capillary tube",
+      "desc": "A hair-thin coil of pipe. It makes the liquid refrigerant lose pressure so it can boil and get cold again"
+    },
+    "hotTank": {
+      "name": "Hot tank",
+      "desc": "A small insulated tank of about 1.5 litres. It is fed from the bottom of the cold tank"
+    },
+    "hotWater": {
+      "name": "Hot water",
+      "desc": "Turns from pale to warm orange as it heats up. Drawing hot water lets cooler water in, so it cools"
+    },
+    "element": {
+      "name": "Heating element",
+      "desc": "A coil of resistance wire in the water, 500 W. It glows while it is on, like a kettle element"
+    },
+    "thermostat": {
+      "name": "Thermostat",
+      "desc": "A bimetal disc pressed against the tank. It switches the heater on below 85 °C and off above 90 °C"
+    },
+    "fuse": {
+      "name": "Thermal fuse",
+      "desc": "The last guard. If the thermostat fails and the water reaches 98 °C, the fuse opens the circuit for good"
+    },
+    "float": {
+      "name": "Float switch",
+      "desc": "A ball that floats on the water. If the tank is not full it drops and cuts the heater, so it never heats an empty tank"
+    },
+    "pipes": {
+      "name": "Water pipes",
+      "desc": "The central tube takes cold water down into the hot tank. The other pipes carry hot and cold water to the taps"
+    },
+    "chassis": {
+      "name": "Frame",
+      "desc": "The metal plate and shelves that hold the tanks and the compressor"
+    },
+    "coldTap": {
+      "name": "Cold tap",
+      "desc": "Press the blue lever and cold water runs out of the cold tank. Fresh water from the bottle takes its place"
+    },
+    "hotTap": {
+      "name": "Hot tap",
+      "desc": "Press the red lever to let out water at about 90 °C. It will not move until the child lock is released"
+    },
+    "lock": {
+      "name": "Child lock",
+      "desc": "A yellow pin through the hot lever. Lift it to unlock. It stops children from scalding themselves"
+    },
+    "lights": {
+      "name": "Indicator lights",
+      "desc": "Red: the heater is on. Blue: the compressor is on. They go out when the water has reached its temperature"
+    },
+    "tray": {
+      "name": "Drip tray",
+      "desc": "A grille over a small basin that catches spills"
+    }
+  },
+  "dad": {
+    "idle": "Both tanks are at their temperature, so everything is switched off. The little heat that leaks out will switch them on again later.",
+    "heating": "The heater is on and the water in the hot tank is warming up. When it reaches 90 °C the thermostat switches it off.",
+    "cooling": "The compressor is running and pulling heat out of the cold tank. It stops at about 6 °C.",
+    "coldPour": "Cold water out, and look at the bottle: a bubble comes in for every bit of water that leaves.",
+    "hotPour": "Hot water out. Fresh cool water goes into the hot tank from below, so the temperature drops a little. The heater will fix it.",
+    "locked": "The hot lever will not go down. The child lock is still in. Lift the pin first, then press.",
+    "empty": "The bottle is empty and the tanks are running dry. Swap in a full bottle.",
+    "swap": "Taking the old bottle off and putting a full one on. No water reaches the tanks until it is back.",
+    "stuck": "A pretend fault: the thermostat contacts are welded shut and it never switches the heater off. The fuse has to save us.",
+    "fuse": "The thermal fuse opened at 98 °C and the heater is cut off for good. In real life you would call a repairman. Switch off the fault to reset it."
+  },
+  "ctrl": {
+    "cold": "Cold water",
+    "coldHint": "hold",
+    "lock": "Release child lock",
+    "hot": "Hot water",
+    "hotHint": "hold",
+    "swap": "Swap the bottle",
+    "swapHint": "hold",
+    "ambient": "Room temperature",
+    "stuck": "Pretend the thermostat is broken"
+  },
+  "readout": {
+    "hot": "Hot water (°C)",
+    "cold": "Cold water (°C)",
+    "bottle": "Water in the bottle (L)",
+    "power": "Electric power now (W)",
+    "energy": "Energy used (kWh)",
+    "heater": "Heater",
+    "comp": "Compressor",
+    "on": "On",
+    "off": "Off",
+    "perDay": "Estimated use per day (kWh)",
+    "hotVol": "Water in the hot tank (L)",
+    "coldVol": "Water in the cold tank (L)",
+    "cop": "Cooling efficiency (COP)",
+    "fuse": "Thermal fuse",
+    "ok": "OK",
+    "blown": "Open",
+    "band": "Thermostat bands, hot / cold (°C)"
+  },
+  "status": {
+    "heating": "Heating",
+    "cooling": "Cooling",
+    "fuse": "Fuse open",
+    "hotPour": "Hot water out"
+  },
+  "shortcut": {
+    "cold": "Cold water (hold)",
+    "hot": "Hot water (hold)",
+    "lock": "Child lock release / lock",
+    "swap": "Swap the bottle (hold)"
+  },
+  "view": {
+    "overview": "Overview",
+    "bottle": "Bottle",
+    "cold": "Cold tank",
+    "hot": "Hot tank",
+    "taps": "Taps",
+    "compressor": "Compressor"
+  },
+  "spec": {
+    "capacity": "Capacity",
+    "volume": "Volume",
+    "band": "Switching band",
+    "power": "Power",
+    "opens": "Opens at",
+    "minFill": "Heater allowed above",
+    "flow": "Flow"
+  },
+  "tour": {
+    "s1": {
+      "title": "Why the bottle is upside down",
+      "kid": "Dad, how does the water come out of the bottle?",
+      "dad": "Gravity pulls the water down into the tank. But the bottle is sealed, so as water leaves, the space left behind would pull on the water and stop it. That is how a closed bottle works.",
+      "dad2": "Watch the neck. Each time water goes, a bubble of air goes up into the bottle and takes its place. Bubble in, water out.",
+      "detail": "The bottle neck sits just under the water level in the seat. When water is drawn the level drops below the tip of the neck, one bubble gets in, and some water flows out until the tip is covered again. In the model, 8 bubbles enter per litre."
+    },
+    "s2": {
+      "title": "The cold side",
+      "kid": "How does a plastic box make water cold?",
+      "dad": "There is a tiny fridge hidden inside. Copper pipe is wound around the tank, and a special liquid boils inside it. Boiling takes heat, and that heat comes out of the water.",
+      "dad2": "The compressor squeezes the gas hot, the zigzag pipe at the back gives the heat to the room, the thin capillary tube lets the pressure drop, and the liquid goes round again. It stops at 6 °C and starts again at 10 °C.",
+      "detail": "The compressor uses 90 W but moves about 150 W of heat (COP about 1.7 at 25 °C). In a hotter room the heat is harder to push out, so COP drops and the compressor runs more. Some dispensers use a Peltier chip instead, quieter but about three times less efficient."
+    },
+    "s3": {
+      "title": "The hot side",
+      "kid": "Why is the hot water always ready?",
+      "dad": "There is a small tank of water kept hot all day by a 500 W heater, like a kettle element. It warms about 0.08 °C every second.",
+      "dad2": "A thermostat presses against the tank. It switches the heater off at 90 °C and on again at 85 °C. The gap stops it clicking all the time.",
+      "detail": "Heating 1.5 L from 25 to 90 °C takes 1.5 × 4186 × 65 ≈ 408 kJ, about 14 minutes at 500 W. Keeping it at 90 °C only needs to replace about 30 W that leaks through the insulation."
+    },
+    "s4": {
+      "title": "Drawing hot water",
+      "kid": "Where does the new water come from when I take hot water?",
+      "dad": "As the hot water goes out, cooler water goes into the bottom of the hot tank from the cold tank above. They mix a little, so the hot water drops a few degrees.",
+      "dad2": "The heater switches on when it falls under 85 °C. And the cold tank takes new water from the bottle, which is why it warms up a little too.",
+      "detail": "Energy is conserved: the water that comes in brings its own heat, the water that leaves takes its heat away, and the heater and compressor make up the difference. The tests in this project check that these books balance."
+    },
+    "s5": {
+      "title": "The child lock",
+      "kid": "Why is the hot tap so hard to press?",
+      "dad": "Water at 90 °C burns children's skin in less than a second. So the hot lever has a pin through it. Try pressing it now. It moves a little and stops.",
+      "dad2": "Now lift the yellow pin, and then the lever goes all the way down. Two actions at once, which a small child will not manage by accident.",
+      "detail": "The pin is part of the model: hot water only flows when the lock is released AND the lever is pressed. The cold tap needs no lock."
+    },
+    "s6": {
+      "title": "When something goes wrong",
+      "dad": "Suppose the thermostat fails and keeps the heater on. The water would reach boiling point. Watch the temperature climb now.",
+      "dad2": "At 98 °C the thermal fuse opens and cuts the heater for good. The float switch is another guard: if the tank is not full it drops and cuts the heater too, so the heater never runs dry.",
+      "detail": "Three layers of safety: the thermostat (85 to 90 °C), the thermal fuse (98 °C, one-use) and the float switch. A fuse never resets itself: the part has to be replaced. Here, turning the fault switch off counts as the repair."
+    }
+  }
+}

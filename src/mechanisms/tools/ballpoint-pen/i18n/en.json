@@ -1,0 +1,176 @@
+{
+  "name": "Click ballpoint pen",
+  "blurb": "One button that pushes the tip out and pulls it back, thanks to a little toothed sleeve that turns a bit on every click",
+  "part": {
+    "upperBarrel": {
+      "name": "Upper barrel",
+      "desc": "The top half of the pen body. Inside it are the button, the toothed sleeve and the ring of fixed teeth. It is cut open here so you can see them"
+    },
+    "lowerBarrel": {
+      "name": "Lower barrel",
+      "desc": "The bottom half. It screws into the upper barrel with a thread, so you can open the pen to change the refill"
+    },
+    "noseCone": {
+      "name": "Nose cone",
+      "desc": "The metal point. It guides the tip and has a shoulder inside for the spring to push against"
+    },
+    "clip": {
+      "name": "Pocket clip",
+      "desc": "A bent strip of springy metal. It grips your pocket and keeps the pen from rolling off the table"
+    },
+    "plunger": {
+      "name": "Button (plunger)",
+      "desc": "The part you push. It is a hollow stem that pushes the toothed sleeve down about 6 mm"
+    },
+    "cam": {
+      "name": "Toothed sleeve (ratchet cam)",
+      "desc": "A sleeve with four slanted lugs. It is the pen's memory: every press turns it one tooth, so it knows whether the next click should lock or release"
+    },
+    "fixedTeeth": {
+      "name": "Fixed teeth",
+      "desc": "A ring of eight slots built into the barrel, alternately deep and shallow. The lugs of the sleeve rest in them and the slanted ends turn the sleeve"
+    },
+    "spring": {
+      "name": "Return spring",
+      "desc": "A soft coil spring. It pushes the ink tube back up and keeps everything pressed into its slot"
+    },
+    "refill": {
+      "name": "Refill (ink tube)",
+      "desc": "A thin clear tube full of thick ink. The button pushes it forward through the nose cone"
+    },
+    "ink": {
+      "name": "Ink",
+      "desc": "Thick, oily ink. It is so thick that it stays put in the tube and only flows when the ball turns"
+    },
+    "socket": {
+      "name": "Tip socket",
+      "desc": "A small metal cone with a crimped lip that holds the ball in place but lets it spin freely"
+    },
+    "ball": {
+      "name": "Ball",
+      "desc": "A ball only 0.7 mm across, made of hard metal. The dark dots are only there so you can see it turn. It rolls on the paper and carries the ink"
+    },
+    "film": {
+      "name": "Ink film",
+      "desc": "A thin wet ring of ink around the ball. The turning ball drags a layer about 3 micrometres thick out of it"
+    },
+    "paper": {
+      "name": "Paper",
+      "desc": "The paper slides under the pen when you move the Write slider"
+    },
+    "line": {
+      "name": "Line of ink",
+      "desc": "The ink left behind. It only appears while the tip is out and touching the paper"
+    }
+  },
+  "dad": {
+    "retracted": "The tip is hidden. Hold the button down and let go, and listen for the click.",
+    "locked": "Locked out. The spring is pushing, but the teeth are holding the tube in place. Go ahead and write!",
+    "down": "Pushing down. The sleeve has come out of its slot and begins to turn.",
+    "bottom": "At the bottom. Let go and the sleeve finishes its half step.",
+    "up": "The spring pushes the sleeve back up. The slanted teeth slide it sideways into the next slot.",
+    "writing": "The paper moves, so the ball rolls. It picks up ink from the socket and lays it on the paper.",
+    "dry": "The paper moves but nothing is written, because the tip is still hidden. Click the button first."
+  },
+  "ctrl": {
+    "click": "Click",
+    "clickHint": "hold to push, let go to release (Space)",
+    "write": "Write (move the paper)",
+    "slow": "Slow motion"
+  },
+  "readout": {
+    "state": "State",
+    "states": {
+      "retracted": "Retracted",
+      "locked": "Extended, locked",
+      "pressing": "Pressing",
+      "releasing": "Returning"
+    },
+    "travel": "Button travel (mm)",
+    "force": "Spring force (N)",
+    "turns": "Ball turns",
+    "tip": "Tip out (mm)",
+    "presses": "Clicks counted",
+    "cam": "Sleeve angle (°)",
+    "compression": "Spring squashed by (mm)",
+    "line": "Line of ink (mm)",
+    "roll": "Distance rolled (mm)",
+    "ink": "Ink used (mm³)"
+  },
+  "status": {
+    "locked": "Locked out",
+    "pressing": "Pressing"
+  },
+  "shortcut": {
+    "click": "Click (hold)",
+    "slow": "Slow motion"
+  },
+  "view": {
+    "overview": "Overview",
+    "button": "Button",
+    "ratchet": "Ratchet",
+    "spring": "Spring",
+    "nib": "Tip",
+    "ball": "Ball"
+  },
+  "spec": {
+    "diameter": "Diameter",
+    "travel": "Travel",
+    "lugs": "Lugs",
+    "turn": "Turn per click",
+    "slots": "Slots",
+    "rate": "Stiffness",
+    "coils": "Coils",
+    "length": "Length"
+  },
+  "tour": {
+    "s1": {
+      "title": "What is inside a click pen",
+      "kid": "Dad, how does the pen click in and out with just one button?",
+      "dad": "Inside there is a long ink tube, a spring around it and a button on top. The clever part is a small toothed sleeve under the button.",
+      "dad2": "Press once and the ink tube goes out. Press again and it goes back in. Let's see how one button can do two different jobs.",
+      "detail": "The parts: plunger, ratchet cam with 4 lugs, a fixed ring with 8 slots, a return spring of about 0.12 N/mm and the refill. The same push does both jobs. The ratchet remembers which job comes next."
+    },
+    "s2": {
+      "title": "The first press",
+      "kid": "What happens when I push the button?",
+      "dad": "The button pushes the toothed sleeve down. It moves about 6 mm, enough for its lugs to slip out of their slots.",
+      "dad2": "As soon as they are free, the slanted teeth turn the sleeve a little, half a step. All the while the spring gets squashed more and more.",
+      "detail": "Travel goes from 0 to 6.5 mm. The lugs clear the slot walls at 5 mm. From there the slope turns the sleeve by 22.5°. The spring force grows from about 0.36 N to about 1.15 N."
+    },
+    "s3": {
+      "title": "Let go: it locks",
+      "kid": "Why doesn't it just spring all the way back?",
+      "dad": "When you let go, the spring pushes everything up. But the sleeve has turned, so its lugs hit the slanted teeth, slide along them and drop into the NEXT slot.",
+      "dad2": "That slot is shallower, so the sleeve stops 4 mm lower than before. The ink tube stays pushed out and the tip is ready to write. Click!",
+      "detail": "The second half of the step is another 22.5°, so one press and release turns the sleeve 45°, exactly one slot. Odd slots are shallow (the button stops at 4 mm). Even slots are deep (it stops at 0 mm)."
+    },
+    "s4": {
+      "title": "Writing: the rolling ball",
+      "kid": "How does the ball put ink on the paper?",
+      "dad": "The ball sits in a tiny socket with ink behind it. When the paper moves, friction makes the ball roll, and the ball carries ink from the socket onto the paper.",
+      "dad2": "Watch the dark dots on the ball. A ball 0.7 mm across has a circumference of about 2.2 mm, so every 2.2 mm of line the ball turns exactly once.",
+      "detail": "Turns = distance ÷ (π × 0.7 mm). A line 100 mm long takes about 45 turns of the ball. The film of ink it leaves is only about 3 micrometres thick."
+    },
+    "s5": {
+      "title": "Press again",
+      "kid": "And how do I put the tip away?",
+      "dad": "With the same button and the same push. The sleeve comes out of its slot again.",
+      "dad2": "This time the lugs will land in a deep slot on the other side.",
+      "detail": "The lugs are in an odd (shallow) slot now. After this press they will go into the next slot, which is even (deep)."
+    },
+    "s6": {
+      "title": "Let go: it retracts",
+      "kid": "Why did it go all the way back this time?",
+      "dad": "The sleeve turns another half step and its lugs drop into a deep slot. A deep slot lets the sleeve rise right to the top.",
+      "dad2": "The spring lifts the whole ink tube and the tip hides inside the nose cone. That is why the pen has two states with one button.",
+      "detail": "The button stops at 0 mm and the tip is back 1 mm inside the nose cone. The spring is only pre-squashed by about 3 mm, so it pushes with about 0.36 N."
+    },
+    "s7": {
+      "title": "One button, two jobs",
+      "dad": "Every press moves the sleeve one slot on. The slots are shallow, deep, shallow, deep all the way round, so the clicks alternate: lock, release, lock, release.",
+      "dad2": "There are eight slots and four lugs. After eight clicks everything is back to where it started.",
+      "detail": "After n clicks the sleeve has turned n × 45°. When n is odd the pen is locked out, and when n is even it is retracted. A half-press that does not clear the slot walls does nothing."
+    }
+  }
+}

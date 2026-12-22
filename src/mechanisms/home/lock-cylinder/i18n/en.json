@@ -1,0 +1,184 @@
+{
+  "name": "Lock cylinder",
+  "blurb": "Five little pin stacks block the lock until the right key lines them all up at the shear line",
+  "part": {
+    "housing": {
+      "name": "Lock housing",
+      "desc": "The brass body that holds everything. It has a round bore for the plug and five pin chambers drilled above it. Cut open here so you can see inside"
+    },
+    "plug": {
+      "name": "Plug",
+      "desc": "The round core with the keyway. It can only turn when every pin gap lines up with the gap between plug and housing"
+    },
+    "keyPins": {
+      "name": "Key pins",
+      "desc": "Five pins of different lengths that sit on the key. A deeper cut means a longer pin"
+    },
+    "driverPins": {
+      "name": "Driver pins",
+      "desc": "Five pins of the same length that sit on top of the key pins. Spring pressure pushes them down across the shear line"
+    },
+    "springs": {
+      "name": "Springs",
+      "desc": "Push every pin stack down into the keyway. They give way when the key lifts the pins"
+    },
+    "key": {
+      "name": "Key",
+      "desc": "Its five cuts lift each key pin to exactly the right height. Try the correct, the worn and the wrong key"
+    },
+    "cam": {
+      "name": "Cam",
+      "desc": "A small arm on the back of the plug. It turns with the plug and its pin pushes the bolt"
+    },
+    "bolt": {
+      "name": "Latch bolt",
+      "desc": "The bar that sticks into the door frame and keeps the door shut. The cam pin pulls it back through a slot"
+    },
+    "latchCase": {
+      "name": "Bolt guide",
+      "desc": "A plate with two rails that keeps the bolt sliding in a straight line"
+    },
+    "strike": {
+      "name": "Strike plate",
+      "desc": "The pocket in the door frame that the bolt slides into when the door is locked"
+    },
+    "wrench": {
+      "name": "Tension wrench",
+      "desc": "A bent strip that sits in the bottom of the keyway and turns the plug a tiny bit. Picking only works with this light turning force"
+    },
+    "pick": {
+      "name": "Pick",
+      "desc": "A thin rod with a small tip that pushes one key pin up at a time"
+    }
+  },
+  "dad": {
+    "rest": "No key in the lock. The springs push the driver pins down into the plug, so it cannot turn. Slide a key in.",
+    "inserting": "The key is sliding in and lifting the pins one after another. Push it all the way in.",
+    "blocked": "The key is in but some pin gaps are above or below the shear line. A pin is still stuck across it, so the plug will not turn.",
+    "worn": "This worn key is almost right but a few cuts are too shallow. Those pins stay slightly off the line, and the plug will not turn.",
+    "ready": "Every gap sits exactly on the shear line. Now the plug is free. Turn the key.",
+    "turning": "The plug is turning and the cam is pulling the bolt back. The key is stuck in the lock while it turns.",
+    "open": "Unlocked. The bolt is pulled out of the door frame, so the door can open.",
+    "pickRest": "Picking mode. No key, just a tension wrench and a pick. First turn the wrench a little, with a very light force.",
+    "pickTension": "The wrench is pushing the plug. One pin binds first, because its hole is a hair off. Find it and lift it until it clicks.",
+    "pickSet": "Click! A pin is held at the shear line, and the plug turned a little more. Now another pin binds. Find the next one.",
+    "pickOver": "A pin got pushed too far. Its key pin is stuck above the line. Let go of the tension to reset the pins and try again.",
+    "pickOpen": "All five pins are set and the plug turns freely. A lock opened without its key."
+  },
+  "ctrl": {
+    "mode": "Mode",
+    "modeKey": "Use a key",
+    "modePick": "Pick the lock",
+    "key": "Key",
+    "keys": {
+      "correct": "Right key",
+      "worn": "Worn key",
+      "wrong": "Wrong key"
+    },
+    "insert": "Push the key in",
+    "turn": "Turn the key",
+    "open": "Turn all the way (unlock)",
+    "pickPin": "Pin to pick",
+    "pickLift": "Push the pin up"
+  },
+  "readout": {
+    "aligned": "Pins on the shear line",
+    "plug": "Plug angle",
+    "bolt": "Bolt",
+    "boltOpen": "Pulled back",
+    "boltLocked": "Locked",
+    "key": "Key inside (mm)",
+    "binding": "Pin binding next",
+    "allSet": "All set",
+    "gap": "Gap of the chosen pin to the line",
+    "tol": "Allowed error",
+    "order": "Order the pins bind",
+    "throw": "Bolt pulled back (mm)"
+  },
+  "status": {
+    "open": "Unlocked",
+    "blocked": "Blocked",
+    "tension": "Under tension"
+  },
+  "shortcut": {
+    "open": "Turn / lock",
+    "insert": "Key in / out"
+  },
+  "view": {
+    "overview": "Overview",
+    "side": "Side section",
+    "pins": "Pins",
+    "face": "Front",
+    "latch": "Bolt"
+  },
+  "spec": {
+    "stacks": "Pin stacks",
+    "diameter": "Plug diameter",
+    "tolerance": "Allowed error",
+    "step": "Depth step",
+    "levels": "Cut depths",
+    "length": "Length",
+    "coils": "Coils",
+    "cuts": "Cuts",
+    "bittings": "Key versions",
+    "throw": "Bolt travel"
+  },
+  "tour": {
+    "s1": {
+      "title": "A tiny puzzle inside a cylinder",
+      "kid": "Dad, how does a key know it is the right one?",
+      "dad": "Inside the lock there is a round core, the plug, that has to turn. But five little stacks of pins sit across the gap between the plug and the body and hold it still.",
+      "dad2": "Only the right key lifts every stack to exactly the right height. Then the plug is free and the bolt can move.",
+      "detail": "This is a pin tumbler lock, invented in ancient Egypt and refined in the 1800s by Linus Yale. Most house door locks still work this way."
+    },
+    "s2": {
+      "title": "Without a key the pins block it",
+      "kid": "Why can't I just turn it?",
+      "dad": "Each spring pushes a pair of pins down. The upper pin, the driver pin, drops into the plug and locks it to the body. Watch the pins when I try to turn.",
+      "dad2": "The plug does not move. The driver pins straddle the line between plug and body, like a bolt through two doors.",
+      "detail": "The gap between plug and body is the shear line. Nothing may cross it if the plug is to turn."
+    },
+    "s3": {
+      "title": "The key lifts the pins",
+      "kid": "What does the key do?",
+      "dad": "The cuts in the key are different depths. As it slides in, each key pin rides over its cut and is lifted a different height.",
+      "dad2": "A deeper cut lets the pin sit lower, so each pin is raised just enough that its top touches the driver pin at the shear line.",
+      "detail": "The key pins are 3.0 to 6.0 mm long. Each cut depth is one of 6 steps of 0.6 mm."
+    },
+    "s4": {
+      "title": "The shear line",
+      "kid": "So what is lined up?",
+      "dad": "The gap between each key pin and driver pin sits exactly on the line between plug and housing. Nothing crosses the line any more.",
+      "dad2": "Now nothing holds the plug to the body. It rotates easily. That is the whole trick.",
+      "detail": "A pin counts as lined up if its error is within ±0.18 mm. Less strict and any key would work, more strict and the real key would jam."
+    },
+    "s5": {
+      "title": "From turning to unlocking",
+      "kid": "How does turning the key open the door?",
+      "dad": "On the back of the plug is a small arm, the cam. When the plug turns, the cam turns too.",
+      "dad2": "The pin on the cam rides in a slot in the bolt and pulls it back, out of the door frame. A turn of 90° moves the bolt 16 mm.",
+      "detail": "Cam and slot make a scotch yoke. The bolt moves back by r × sin(angle), with r = 16 mm."
+    },
+    "s6": {
+      "title": "A wrong key",
+      "kid": "And if I use a different key?",
+      "dad": "A key cut for another lock lifts the pins to the wrong heights. One lines up by luck, but the others do not.",
+      "dad2": "Some driver pins still reach into the plug or key pins into the body. The plug stays put, with only 1 of 5 pins on the line.",
+      "detail": "With 6 depths and 5 pins there are 7,776 combinations. Real locks use more depths or more pins."
+    },
+    "s7": {
+      "title": "A worn key",
+      "kid": "My old copy of the key sticks. Why?",
+      "dad": "Metal wears. After years in pockets and locks the cuts get shallower. Pins now sit a little too high.",
+      "dad2": "Three pins are still within tolerance but two are not. That is why a worn key may work if you wiggle it, or not at all.",
+      "detail": "Wear of more than 0.18 mm on a cut is enough to leave its pin outside the tolerance."
+    },
+    "s8": {
+      "title": "Picking: one pin at a time",
+      "kid": "Can you open it without the key?",
+      "dad": "Yes, with a tension wrench and a pick, if you know how. The wrench gently turns the plug. Because no hole is perfectly aligned, one pin binds first.",
+      "dad2": "Lift that pin until the driver pin catches on the edge, with a click. The plug turns a hair and the next pin binds. Repeat for all five.",
+      "detail": "Pins bind in the order of their hole errors, here 2 · 4 · 5 · 1 · 3. High-security locks add spool pins and other tricks to make this harder."
+    }
+  }
+}

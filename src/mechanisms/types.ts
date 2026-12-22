@@ -9,7 +9,7 @@ import type { FlowTube } from '@/stage/tubeFlow'
 
 export type { TourStep, TourAction } from '@/stage/tour/types'
 
-export type CategoryId = 'car' | 'home'
+export type CategoryId = 'car' | 'home' | 'aircraft' | 'tools'
 export type Lang = 'th' | 'en'
 
 export interface StageContext {
@@ -133,6 +133,8 @@ export interface MechanismModule {
   category: CategoryId
   status: 'ready' | 'soon'
   order: number
+  /** shown large on the home page; the last ready mechanism is used when none is flagged */
+  hero?: boolean
   i18n: () => Promise<Record<Lang, Record<string, unknown>>>
   load?: () => Promise<{ create: (ctx: StageContext) => MechanismInstance }>
 }

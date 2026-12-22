@@ -1,0 +1,210 @@
+{
+  "name": "LED bulb and dimmer",
+  "blurb": "How a wall dimmer chops the mains wave, and how the little driver inside an LED bulb turns it into steady light",
+  "part": {
+    "contact": {
+      "name": "Contact tip",
+      "desc": "The metal dot at the bottom. One of the two places mains power enters the bulb"
+    },
+    "base": {
+      "name": "E27 screw base",
+      "desc": "The threaded metal sleeve that screws into the socket. It is the second power contact"
+    },
+    "neck": {
+      "name": "Plastic neck",
+      "desc": "Insulating plastic between the live base and the metal heat sink. It holds the driver board"
+    },
+    "sink": {
+      "name": "Heat sink",
+      "desc": "Aluminium body with fins. The chips are tiny but get hot, and the fins pass the heat to the air so they last for years"
+    },
+    "pcb": {
+      "name": "Driver board",
+      "desc": "A small circuit board that changes the 230 V alternating current into the low steady current the LED chips need"
+    },
+    "rectifier": {
+      "name": "Bridge rectifier",
+      "desc": "Four diodes that flip every backwards half of the wave the right way up, so the current only ever flows one way"
+    },
+    "cap": {
+      "name": "Smoothing capacitor",
+      "desc": "A small tank of charge. It fills at the peaks and gives back in the dips, turning bumpy power into smooth power"
+    },
+    "ic": {
+      "name": "Driver chip",
+      "desc": "Keeps the current through the LEDs at exactly the set value, however the supply changes. It also reads how much the dimmer has cut"
+    },
+    "resistor": {
+      "name": "Sense resistor",
+      "desc": "The driver chip measures the voltage across it to know how much current is flowing"
+    },
+    "supplyWires": {
+      "name": "Supply wires",
+      "desc": "Carry the mains from the contacts to the driver board"
+    },
+    "ledLeads": {
+      "name": "LED leads",
+      "desc": "Carry the smooth, low-voltage current from the driver to the LED board"
+    },
+    "ledBoard": {
+      "name": "LED board",
+      "desc": "A metal-core board. The metal spreads the chips' heat out to the heat sink"
+    },
+    "chips": {
+      "name": "LED chips",
+      "desc": "The part that makes light. Current through a chip makes it glow, with very little heat compared with a filament"
+    },
+    "diffuser": {
+      "name": "Diffuser dome",
+      "desc": "Frosted plastic. It spreads the light of the tiny chips into a soft glow so you cannot see single dots"
+    },
+    "plate": {
+      "name": "Dimmer face plate",
+      "desc": "The round plate on the wall that you see and touch"
+    },
+    "knob": {
+      "name": "Dimmer knob",
+      "desc": "Turn it to set when the dimmer lets the wave through. Turn down for a later start, so less power"
+    },
+    "dimmerBody": {
+      "name": "Dimmer box",
+      "desc": "The housing buried in the wall that holds the dimmer's circuit"
+    },
+    "dimmerBoard": {
+      "name": "Dimmer circuit",
+      "desc": "A small board with a timing circuit. The knob sets how long it waits after each zero crossing"
+    },
+    "triac": {
+      "name": "Triac",
+      "desc": "An electronic switch. It stays off until the timing circuit gives it a pulse, then conducts until the wave next crosses zero"
+    },
+    "mainsWires": {
+      "name": "Mains wires",
+      "desc": "Brown is live (it goes through the dimmer), blue is neutral. They carry the 230 V to the lamp"
+    },
+    "waveMains": {
+      "name": "Mains wave after the dimmer",
+      "desc": "The 230 V wave as the bulb sees it. The dimmer waits, then switches on part-way through every half-cycle"
+    },
+    "waveGhost": {
+      "name": "The wave that was cut",
+      "desc": "The full sine wave, faint, so you can see what the dimmer took away"
+    },
+    "waveCurrent": {
+      "name": "Current through the LEDs",
+      "desc": "What the driver sends to the chips. It is nearly flat: that is what makes the light steady"
+    },
+    "waveAxes": {
+      "name": "Graph axes",
+      "desc": "The zero line and the marks for each half-cycle (10 ms)"
+    }
+  },
+  "dad": {
+    "off": "The lamp is switched off. Nothing flows, and the dimmer is only waiting.",
+    "full": "Dimmer fully up: the whole wave goes through, so the bulb gets all its power and gives its full light.",
+    "phase": "The dimmer waits a moment after each zero crossing, then lets the wave through. Less of the wave means less power, and the driver turns the LEDs down to match.",
+    "low": "Very little of the wave is left, so the driver has little to work with. The light is weak and may start to flicker.",
+    "pwm": "This is the other way to dim: switch the current on and off very fast. The longer it is on in each round (the duty), the brighter. Too slow and you see it flicker.",
+    "incandescent": "An old filament bulb: the same wave, but it wastes most of the power as heat. Dim it and the filament cools, so the light also turns orange.",
+    "cfl": "An energy-saving tube bulb: better than the filament bulb, still less light for each watt than an LED."
+  },
+  "ctrl": {
+    "level": "Dimmer knob",
+    "on": "Lamp on",
+    "mode": "How to dim",
+    "modePhase": "Cut the wave",
+    "modePwm": "PWM",
+    "bulb": "Bulb type",
+    "bulbLed": "LED",
+    "bulbInc": "Filament",
+    "bulbCfl": "CFL",
+    "pwm": "PWM frequency"
+  },
+  "readout": {
+    "light": "Light (lm)",
+    "power": "Power (W)",
+    "vrms": "Voltage RMS (V)",
+    "alpha": "Cut angle α (°)",
+    "efficacy": "Light per watt (lm/W)",
+    "temp": "Hottest spot (°C)",
+    "flicker": "Flicker depth",
+    "heat": "Heat (W)",
+    "old": "Old 60 W-type bulb for this light (W)",
+    "share": "Share of full power"
+  },
+  "status": { "lit": "Lit", "flicker": "Flickering" },
+  "shortcut": { "on": "Lamp on / off", "level": "Dimmer ±10 %" },
+  "view": {
+    "overview": "Overview",
+    "bulb": "Bulb",
+    "driver": "Driver board",
+    "sink": "Heat sink",
+    "chips": "LED chips",
+    "dimmer": "Dimmer",
+    "dimmer-inside": "Inside the dimmer",
+    "waves": "Waves"
+  },
+  "spec": {
+    "thread": "Thread",
+    "fins": "Fins",
+    "count": "Chips",
+    "efficacy": "Efficacy",
+    "diodes": "Diodes",
+    "mains": "Mains",
+    "sweep": "Knob turn",
+    "alpha": "Cut angle"
+  },
+  "tour": {
+    "s1": {
+      "title": "A lamp with a smart little box",
+      "kid": "Dad, why can I make the light dimmer with a knob?",
+      "dad": "Because there are two clever bits. A little circuit inside the bulb, and a dimmer in the wall that decides how much of the mains power gets through.",
+      "dad2": "Look at the waves up top. The wall dimmer cuts the front off each one, and the bulb's circuit turns what is left into smooth, steady light.",
+      "detail": "Mains is alternating current: 230 V RMS, 50 Hz, so the wave repeats 50 times a second. Each wave has a positive and a negative half, 100 half-waves a second."
+    },
+    "s2": {
+      "title": "Power comes in at the base",
+      "kid": "Where does the electricity get in?",
+      "dad": "At the bottom. The metal tip and the screw thread are the two contacts. When you screw the bulb in, they touch the socket, and the mains flows in.",
+      "dad2": "Thin wires carry it up into the neck, where a small circuit board is waiting.",
+      "detail": "The live wire goes through the dimmer to the tip. The neutral wire goes straight to the screw thread."
+    },
+    "s3": {
+      "title": "The rectifier flips the wave",
+      "kid": "Why can't the LED just use it?",
+      "dad": "An LED only lets current through one way, and the mains keeps swapping direction. The four diodes of the bridge rectifier fix that: the backwards half of each wave is flipped over.",
+      "dad2": "Now the current always flows the same way, but it still comes in bumps, 100 of them each second.",
+      "detail": "A diode conducts in one direction. In a bridge, two diodes work on the positive half and the other two on the negative half, so both end up positive."
+    },
+    "s4": {
+      "title": "The capacitor smooths the bumps",
+      "kid": "What is this little can?",
+      "dad": "A capacitor. It stores a little electricity: it fills up at the top of each bump and gives it back in the gaps between, so the bumps become nearly flat.",
+      "dad2": "Not a perfect job, and that matters later. When the dimmer cuts a lot, the gaps are bigger and the can drains further.",
+      "detail": "The size of the dip is the ripple. In the model it is about 4 % at full power and up to 45 % when the bulb is dimmed very low."
+    },
+    "s5": {
+      "title": "The driver holds the current steady",
+      "kid": "And then it lights up?",
+      "dad": "The driver chip is the brain. It keeps the current through the LEDs at one exact value. It measures it through the small resistor next to it, and corrects it all the time.",
+      "dad2": "That current goes up to the LED chips. Light comes out, and only about a quarter of the energy becomes heat, much less than in an old bulb.",
+      "dad3": "But a quarter is still heat. The aluminium sink spreads it out into the air through its fins, or the chips would cook themselves and fade.",
+      "detail": "LED brightness follows the current almost directly, so a driver that sets the current sets the brightness. This bulb gives about 100 lumens per watt."
+    },
+    "s6": {
+      "title": "The dimmer cuts the wave",
+      "kid": "So how does the knob dim it?",
+      "dad": "Inside is a switch called a triac. After each zero crossing it waits, and only then switches on. The waiting time is set by the knob.",
+      "dad2": "Turn it down and it waits longer. Less of the wave gets through, so less power goes on to the bulb. The driver sees this and turns the LEDs down. The faint line shows what was cut away.",
+      "detail": "The angle where it switches on is α. The share of power left is (π − α + sin 2α / 2) / π: all of it at 0°, half at 90°, none at 180°. Voltage RMS is 230 V times the square root of that."
+    },
+    "s7": {
+      "title": "Dimmed low: flicker, PWM and old bulbs",
+      "kid": "Why does a dimmed light sometimes flicker?",
+      "dad": "At low dimming the capacitor has little to hold on to, so the current dips between each wave. It is shown here in slow motion; the real dip is 100 times a second.",
+      "dad2": "Another way to dim is PWM: switch the current on and off quickly and change how long it is on. Slow switching flickers. Fast switching looks smooth.",
+      "dad3": "Now try the old filament bulb. It needs about 60 W for the same light that the LED makes with 8, and as it dims it turns orange and loses even more of its light.",
+      "detail": "LED 100 lm/W, CFL 60 lm/W, filament 14 lm/W. A filament's light falls as about power to the power of 2.1, so it dims faster than the power does."
+    }
+  }
+}

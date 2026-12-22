@@ -17,6 +17,14 @@
     "home": {
       "name": "Home",
       "blurb": "Air conditioners, fans, air fryers and friends"
+    },
+    "aircraft": {
+      "name": "Aircraft",
+      "blurb": "Jet engines and how things fly"
+    },
+    "tools": {
+      "name": "Tools and gadgets",
+      "blurb": "Watches, clockwork and little machines"
     }
   },
   "home": {

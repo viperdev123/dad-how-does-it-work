@@ -1,0 +1,207 @@
+{
+  "name": "Shock absorber",
+  "blurb": "A spring soaks up the bump, and an oil-filled damper stops the car bouncing afterwards",
+  "part": {
+    "body": {
+      "name": "Car body",
+      "desc": "The part of the car that sits on the spring. It is cut open here and moves up and down with the bounce"
+    },
+    "topMount": {
+      "name": "Top mount",
+      "desc": "A rubber block that holds the top of the shock to the body, with a cup for the top of the spring"
+    },
+    "rod": {
+      "name": "Piston rod",
+      "desc": "A polished steel rod from the body down to the piston. It slides in and out of the tube as the car bounces"
+    },
+    "piston": {
+      "name": "Piston",
+      "desc": "A disc that fits the tube like a syringe plunger. Six small ports run through it: three for oil going up, three for oil going down"
+    },
+    "compValve": {
+      "name": "Compression valve",
+      "desc": "Three thin steel discs on top of the piston. When the shock is squashed, oil pushes through the ports and bends the discs open"
+    },
+    "rebValve": {
+      "name": "Rebound valve",
+      "desc": "Thin steel discs under the piston. They bend open when the shock stretches, and they are stiffer than the top ones, so stretching is harder than squashing"
+    },
+    "guide": {
+      "name": "Rod guide and seal",
+      "desc": "A bushing that keeps the rod straight, with a rubber lip that keeps the oil in and the dirt out"
+    },
+    "innerTube": {
+      "name": "Inner tube",
+      "desc": "The working tube. The piston slides inside it and pushes the oil"
+    },
+    "outerTube": {
+      "name": "Outer tube",
+      "desc": "The outer shell. The space between the two tubes is a reservoir for oil and a little gas. It is bolted to the wheel hub"
+    },
+    "baseValve": {
+      "name": "Base valve",
+      "desc": "A second valve at the bottom of the inner tube. The rod takes up room as it goes in, and this valve lets that oil out into the reservoir, then back again"
+    },
+    "oil": {
+      "name": "Oil",
+      "desc": "Hydraulic oil. It cannot be squeezed, so it can only get through the small ports, and that takes force"
+    },
+    "gas": {
+      "name": "Gas",
+      "desc": "Low-pressure gas above the oil in the reservoir. It gets squeezed when the rod goes in, and it keeps the oil from turning to foam"
+    },
+    "oilFlow": {
+      "name": "Oil flow",
+      "desc": "The bright dots show which way the oil moves through the ports of the piston and the base valve"
+    },
+    "spring": {
+      "name": "Coil spring",
+      "desc": "A steel wire wound in a helix. It holds the car up and soaks up bumps, but on its own it keeps bouncing"
+    },
+    "seat": {
+      "name": "Lower spring seat",
+      "desc": "A threaded collar that the bottom of the spring sits on. Winding it up adds preload and lifts the car"
+    },
+    "bumpStop": {
+      "name": "Bump stop",
+      "desc": "A rubber sleeve that cushions the end of the travel, so the shock never hits metal on metal"
+    },
+    "knuckle": {
+      "name": "Steering knuckle and hub",
+      "desc": "It holds the shock, the wheel hub and the lower ball joint. It moves up and down with the wheel"
+    },
+    "arm": {
+      "name": "Lower arm",
+      "desc": "Links the wheel to the body and swings up and down on a rubber bushing"
+    },
+    "wheel": {
+      "name": "Wheel and tyre",
+      "desc": "The tyre is a soft spring too, and you can see it squash. The wheel follows the road"
+    },
+    "road": {
+      "name": "Road",
+      "desc": "The block under the wheel rises and falls with the road surface: a bump, a pothole or a washboard"
+    }
+  },
+  "dad": {
+    "rest": "Still on a smooth road. The spring holds the car up and the damper does nothing, because nothing is moving.",
+    "road": "The wheel follows the road. The spring takes the bump and the damper takes the movement out of it.",
+    "push": "You are pushing the car down. Let go and see how it comes back up.",
+    "noDamper": "No damper. The spring springs back, goes past, and keeps bouncing. Nothing takes the energy away.",
+    "noDamperRest": "No damper here. It sits still now, but one bump will start it bouncing, and it will not stop.",
+    "compress": "Squashing. The piston goes down and pushes oil up through the ports. It has to bend the discs to get through, and that pushes back.",
+    "rebound": "Stretching. The oil goes the other way through the other discs, and these are stiffer, so the shock pulls back harder.",
+    "blowOff": "That was a hard hit. The oil is so fast that the discs bend wide open, the blow-off valve, so the shock does not slam the body.",
+    "settling": "The bounces get smaller each time. The damper is turning the movement into heat in the oil."
+  },
+  "ctrl": {
+    "road": "Road",
+    "speed": "Speed",
+    "damper": "Damper",
+    "setting": "Damper setting",
+    "preload": "Spring preload",
+    "push": "Push the car down",
+    "pushHint": "Hold, then let go"
+  },
+  "road": {
+    "smooth": "Smooth",
+    "bump": "Bump",
+    "pothole": "Pothole",
+    "washboard": "Washboard"
+  },
+  "setting": {
+    "soft": "Soft",
+    "medium": "Medium",
+    "firm": "Firm"
+  },
+  "readout": {
+    "body": "Body travel (mm)",
+    "force": "Damper force (N)",
+    "wheel": "Wheel travel (mm)",
+    "road": "Road height (mm)",
+    "zeta": "Damping ratio ζ",
+    "osc": "Bounces since the bump",
+    "speed": "Piston speed (m/s)",
+    "flow": "Oil through the piston ports (L/min)",
+    "spring": "Spring force (N)",
+    "gas": "Gas pressure (bar)",
+    "freq": "Natural frequency (Hz)",
+    "rates": "Damping, squash / stretch (N·s/m)",
+    "energy": "Heat taken by the damper (J)"
+  },
+  "status": {
+    "noDamper": "No damper",
+    "compress": "Squashing",
+    "rebound": "Stretching",
+    "blowOff": "Blow-off valve open"
+  },
+  "shortcut": {
+    "push": "Push the car down",
+    "damper": "Damper on / off",
+    "speed": "Speed ±10"
+  },
+  "view": {
+    "overview": "Overview",
+    "damper": "The shock",
+    "piston": "Piston and valves",
+    "base": "Base valve",
+    "wheel": "Wheel and arm"
+  },
+  "spec": {
+    "rate": "Spring rate",
+    "turns": "Turns",
+    "wire": "Wire diameter",
+    "preload": "Preload",
+    "bore": "Piston diameter",
+    "ports": "Ports",
+    "rod": "Rod diameter",
+    "shims": "Discs in the stack",
+    "gas": "Gas pressure",
+    "reservoir": "Gas space",
+    "tyre": "Tyre stiffness",
+    "mass": "Mass at this corner"
+  },
+  "tour": {
+    "s1": {
+      "title": "A spring alone keeps bouncing",
+      "kid": "Dad, why does the car need a shock absorber? Isn't the spring enough?",
+      "dad": "A spring soaks up a bump, but it gives the energy right back. Press it, and it springs up, goes past, and bounces again, and again. Look: no damper, and it just keeps going.",
+      "dad2": "Imagine driving like that, bouncing for a minute after every bump. So the car needs something to take the energy out of the bouncing.",
+      "detail": "A 400 kg corner on a 25 N/mm spring bounces about 1.2 times a second. With no loss anywhere it would bounce for ever. Now the damper comes in."
+    },
+    "s2": {
+      "title": "The damper is a tube of oil",
+      "kid": "So what is inside the shock?",
+      "dad": "Oil. The shock is a tube of oil with a piston in it. When the wheel goes over the bump, the rod pushes the piston, and the piston has to push the oil from one side to the other.",
+      "dad2": "Oil does not squash, and it only goes through little holes, slowly. Making it go through takes force, and that force fights the bounce. Watch the body settle.",
+      "detail": "The energy of the bounce becomes heat in the oil. With the medium setting (damping ratio about 0.36) the damper takes away about nine tenths of the swing in every bounce."
+    },
+    "s3": {
+      "title": "Piston and valves",
+      "kid": "How does the oil get past the piston?",
+      "dad": "Through six small ports. Each port is closed by a stack of thin steel discs. The oil has to push the discs and bend them open before it can get through.",
+      "dad2": "Going down (squash), the oil goes up through three ports and bends the top discs. Going up (stretch), it comes down through the other three and bends the bottom ones.",
+      "detail": "The bright dots show the oil. The harder the oil pushes, the further the discs bend. This is how the force grows with the speed."
+    },
+    "s4": {
+      "title": "Stretching is harder than squashing",
+      "kid": "Is the push the same both ways?",
+      "dad": "No. Squashing is soft, so the wheel can go over a bump without hurting the passengers. Stretching is about 2.3 times harder, because it is the spring pushing the body back up that causes the bouncing.",
+      "dad2": "Watch the pothole: the wheel drops, the shock stretches, and it holds the body back so it does not fall in after the wheel. When a hit is too hard, the discs open wide, the blow-off valve.",
+      "detail": "At the medium setting the damper gives 1400 N·s/m in squash and 3200 N·s/m in stretch. Above 0.3 m/s (squash) or 0.25 m/s (stretch) the slope drops to 12%, so very sharp bumps are not felt as hits."
+    },
+    "s5": {
+      "title": "Base valve and gas",
+      "kid": "Where does the oil go when the rod comes in?",
+      "dad": "The rod takes up room in the tube as it goes in, so some oil has to leave. This base valve lets that oil out into the space between the two tubes. When the rod comes out, it flows back in.",
+      "dad2": "Up there is some gas. It is squeezed when the oil level rises, and the pressure goes up. The gas gives the oil room to move and keeps it from foaming.",
+      "detail": "In this shock the gas starts at 4 bar (3 bar over the air outside). The rod is 22 mm across, so every 100 mm of travel it pushes about 38 cm³ of oil into the reservoir."
+    },
+    "s6": {
+      "title": "Now you try",
+      "dad": "A washboard road with no damper. The car rocks more and more, because every little ridge adds to the bounce. Wind the preload, change the speed, or switch the damper on.",
+      "dad2": "There is the damper, set to firm. The rocking dies right down. Try soft and firm, a bump, a pothole, and the preload. Soft is comfortable but floaty, firm is controlled but harsher.",
+      "detail": "More preload lifts the body and leaves less travel before the stops. It does not make the ride firmer. Only the spring rate and the damper do that."
+    }
+  }
+}

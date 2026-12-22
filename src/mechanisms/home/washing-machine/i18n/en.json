@@ -1,0 +1,237 @@
+{
+  "name": "Washing machine",
+  "blurb": "A drum that tumbles clothes through soapy water, then spins so fast that it flings the water out",
+  "part": {
+    "cabinet": {
+      "name": "Cabinet",
+      "desc": "The outer shell. It is cut open here, and the back panel is left off so you can see the drive"
+    },
+    "door": {
+      "name": "Door and glass",
+      "desc": "A round frame with a bowl of glass that bulges into the drum. The bulge keeps the clothes from falling out"
+    },
+    "seal": {
+      "name": "Door seal",
+      "desc": "A soft rubber bellows between the door and the tub. The tub shakes, the cabinet stays still, and no water leaks"
+    },
+    "tub": {
+      "name": "Outer tub",
+      "desc": "A tub that holds the water. It does not spin. It hangs from springs so it can shake without shaking the whole machine"
+    },
+    "drum": {
+      "name": "Drum (inner tub)",
+      "desc": "A steel drum with hundreds of small holes. Water goes through the holes, the clothes stay inside. This is the part that spins"
+    },
+    "lifters": {
+      "name": "Lifters",
+      "desc": "Three ribs on the wall of the drum. They scoop the clothes up and let them drop back into the water"
+    },
+    "clothes": {
+      "name": "Clothes",
+      "desc": "More kilograms means more pieces here. They get darker as they soak up water"
+    },
+    "water": {
+      "name": "Water",
+      "desc": "The level follows the model: the valve fills it up to the height the pressure switch asks for"
+    },
+    "shaft": {
+      "name": "Drum shaft",
+      "desc": "A steel shaft that goes from the back of the drum through the tub to the big pulley"
+    },
+    "housing": {
+      "name": "Bearing housing",
+      "desc": "Bolted to the outer tub. Two bearings inside hold the shaft so the drum spins smoothly"
+    },
+    "drumPulley": {
+      "name": "Drum pulley",
+      "desc": "A big wheel with a groove for the belt. Its radius is 8 times the motor pulley, so it turns 8 times slower"
+    },
+    "motorPulley": {
+      "name": "Motor pulley",
+      "desc": "A small wheel on the motor. It turns 8 times for every turn of the drum. The little weight on it lets you see it spin"
+    },
+    "belt": {
+      "name": "Drive belt",
+      "desc": "A rubber belt that passes the motor's turning to the drum. The marks on it show how fast it moves"
+    },
+    "motor": {
+      "name": "Drive motor",
+      "desc": "It spins fast, up to about 11,000 rpm, and the belt slows that down for the drum. It is fixed under the tub so the belt never goes slack when the tub shakes"
+    },
+    "springs": {
+      "name": "Suspension springs",
+      "desc": "Two springs hold up the tub from the top. When the load is lopsided they stretch and squeeze as the tub shakes"
+    },
+    "dampers": {
+      "name": "Dampers",
+      "desc": "Like shock absorbers in a car. They hold the tub from below and take the energy out of the shaking"
+    },
+    "valve": {
+      "name": "Water inlet valve",
+      "desc": "An electric valve on the tap hose. When its coil gets power it opens and water flows in. The coil glows blue here when it is open"
+    },
+    "drawer": {
+      "name": "Detergent drawer",
+      "desc": "Three compartments. Water flows through and washes the powder and softener down into the tub"
+    },
+    "fillHose": {
+      "name": "Fill hose",
+      "desc": "Takes the water from the valve through the drawer and down into the outer tub"
+    },
+    "heater": {
+      "name": "Heater",
+      "desc": "A 2000 W hairpin element under the drum, always under water when it is on. It glows orange while it works, just like a kettle element"
+    },
+    "switch": {
+      "name": "Water level switch",
+      "desc": "A thin tube runs from the bottom of the tub to this switch. The deeper the water, the more it squeezes the air in the tube, and the switch clicks when the level is right"
+    },
+    "pump": {
+      "name": "Drain pump",
+      "desc": "A small pump with an impeller. It pushes the dirty water out, and during the spin it removes the water that is flung out of the clothes"
+    },
+    "drainHose": {
+      "name": "Drain hose",
+      "desc": "Runs to the back of the machine and loops up high before it reaches the drain, so dirty water cannot run back in"
+    },
+    "dial": {
+      "name": "Program dial",
+      "desc": "It turns slowly as the program goes along, from the first fill to the end of the spin"
+    }
+  },
+  "dad": {
+    "rest": "Nothing is running yet. Pick a program, then press Start.",
+    "fill": "Filling. The valve is open and water runs through the drawer into the tub. The pressure switch watches the level, and the clothes soak up water as it rises.",
+    "heat": "The heater is on and the water warms up. It only switches on when it is under water, otherwise it would burn out.",
+    "wash": "Washing. The drum turns slowly, so slowly that the clothes feel less than 1 g at the wall. That is why they fall instead of sticking. It turns the other way every 40 seconds.",
+    "drain": "Draining. The pump pushes the dirty water out until the pressure switch says the tub is empty.",
+    "spin": "The drum is picking up speed, but at this speed the clothes still slip and fall back down.",
+    "stick": "The wall pushes the clothes with more than 1 g, so they stick to it and stay there. The water has nowhere to go but through the holes.",
+    "wobble": "The tub is shaking hard. A lump of wet clothes is on one side, and near 200 rpm the tub shakes at its natural rhythm.",
+    "paused": "Paused. Everything has stopped and the program waits. Press Start to carry on.",
+    "done": "Ding! The program is finished. Look at how much water the clothes kept."
+  },
+  "ctrl": {
+    "program": "Program",
+    "spin": "Spin speed",
+    "load": "Load",
+    "unbalanced": "Lopsided load",
+    "run": "Start / pause"
+  },
+  "program": {
+    "cotton": "Cotton 40°",
+    "delicate": "Delicates 30°",
+    "spin": "Spin only"
+  },
+  "phaseName": {
+    "idle": "Ready",
+    "fill": "Filling",
+    "wash": "Washing",
+    "drain": "Draining",
+    "spin": "Spinning",
+    "done": "Done"
+  },
+  "readout": {
+    "rpm": "Drum speed (rpm)",
+    "g": "Force at the wall (g)",
+    "phase": "Step",
+    "water": "Water level (cm)",
+    "time": "Time left (min:sec)",
+    "temp": "Water temperature (°C)",
+    "motor": "Motor speed (rpm)",
+    "pressure": "Level switch pressure (Pa)",
+    "cloth": "Water in the clothes (kg)",
+    "critical": "Clothes stick above (rpm)",
+    "wobble": "Tub shake (mm)",
+    "heater": "Heater power (W)"
+  },
+  "status": {
+    "heating": "Heating",
+    "fill": "Filling",
+    "wash": "Washing",
+    "drain": "Draining",
+    "spin": "Spinning",
+    "done": "Done",
+    "wobble": "Tub shaking"
+  },
+  "shortcut": {
+    "run": "Start / pause",
+    "program": "Choose program"
+  },
+  "view": {
+    "overview": "Overview",
+    "drum": "Drum",
+    "door": "Door",
+    "drive": "Belt drive",
+    "top": "Top",
+    "bottom": "Bottom"
+  },
+  "spec": {
+    "holes": "Holes",
+    "radius": "Inner radius",
+    "count": "Count",
+    "diameter": "Diameter",
+    "ratio": "Ratio to the drum",
+    "power": "Power",
+    "flow": "Flow",
+    "vanes": "Vanes",
+    "volume": "Volume"
+  },
+  "tour": {
+    "s1": {
+      "title": "A tub inside a tub",
+      "kid": "How does a washing machine wash?",
+      "dad": "There are two tubs. The outer one holds the water and never turns. The inner one, the drum, is full of holes, and it is the only part that spins.",
+      "dad2": "It has started. Watch the order: fill, wash, drain, spin.",
+      "detail": "A front loader turns the drum on a horizontal axis. Gravity does the work: the clothes are lifted up and fall back into the water, over and over."
+    },
+    "s2": {
+      "title": "Water in, and how it knows when to stop",
+      "kid": "How does the machine know when there is enough water?",
+      "dad": "An electric valve opens and water runs through the detergent drawer, which washes the soap down into the tub. A thin tube goes from the bottom of the tub to the pressure switch.",
+      "dad2": "The deeper the water, the more it squeezes the air in that tube. At the right pressure the switch clicks and the valve closes. The clothes soak up water, so the level drops a little and the valve opens again to top it up.",
+      "detail": "Pressure = density × g × height. For 12 cm of water that is 1000 × 9.81 × 0.12 ≈ 1.2 kPa, about 1% of the air pressure around you. That is enough for the switch."
+    },
+    "s3": {
+      "title": "Warming the water",
+      "kid": "Why does the water get warm?",
+      "dad": "A heater under the drum does the same job as the element in a kettle. It has to stay under water, so the machine only turns it on once the water is deep enough.",
+      "dad2": "It switches off by itself when the water reaches the temperature of the program. Warm water dissolves soap and loosens grease better.",
+      "detail": "Heating 20 litres by 20 °C takes about 1.7 MJ. With 2000 W that is around 14 minutes, so cotton 40° is a long program."
+    },
+    "s4": {
+      "title": "Lift and drop",
+      "kid": "Does the drum crush the clothes?",
+      "dad": "No. The drum turns slowly, about 52 times a minute. The lifters scoop the clothes up the wall, and near the top they fall back into the water.",
+      "dad2": "Every 40 seconds it turns the other way, so the clothes do not wind up into a ball. At this speed the wall pushes with only 0.79 g, less than gravity, and that is why the clothes fall.",
+      "detail": "The force at the wall is a = ω² × r. At 52 rpm, ω is 5.4 rad/s, r is 0.26 m, so a = 7.7 m/s², which is 0.79 g. The clothes would stick at 59 rpm and above."
+    },
+    "s5": {
+      "title": "Motor, belt and pulleys",
+      "kid": "Does the motor turn the drum directly?",
+      "dad": "No. The motor spins very fast and the drum needs to go slow and strong. A belt joins a small pulley on the motor to a big pulley on the drum.",
+      "dad2": "The big pulley has a radius 8 times larger, so the drum turns 8 times slower and with 8 times the twisting force. The marks on the belt show it moving.",
+      "detail": "The ratio is just the radius of the drum pulley (120 mm) over the radius of the motor pulley (15 mm) = 8. The belt moves at the same speed on both, so a bigger wheel turns slower. At the top spin speed of 1400 rpm the motor turns over 11,000 times a minute."
+    },
+    "s6": {
+      "title": "Draining",
+      "kid": "Where does the dirty water go?",
+      "dad": "The drain pump pulls the water from the bottom of the tub and pushes it through a hose to the back. Its impeller is cut open here, so you can see it spin.",
+      "dad2": "The hose rises high before it goes down to the drain, so water cannot run back into the machine. When the pressure switch feels the tub is empty, the pump stops and the spin begins.",
+      "detail": "The pump moves about 20 litres a minute, twice as fast as the valve fills. Draining 18 litres takes about a minute."
+    },
+    "s7": {
+      "title": "Spin: 290 times gravity",
+      "kid": "How does spinning make the clothes dry?",
+      "dad": "At 1000 rpm the wall pushes with about 290 g. The clothes cannot fall any more. They stick to the wall as if they were glued, and the water is flung out through the holes.",
+      "dad2": "Watch the water in the clothes fall. It stops falling after a while, because water in the fibres is held with a force the spinning cannot beat. Spinning faster gets more out.",
+      "detail": "a = ω² × r. At 1000 rpm, ω = 105 rad/s, so a = 105² × 0.26 = 2850 m/s² ≈ 290 g. The model says the clothes keep about 53% of their dry weight in water at 1000 rpm, and about 44% at 1400 rpm."
+    },
+    "s8": {
+      "title": "Springs, dampers and a lopsided load",
+      "dad": "When a lump of wet clothes sits on one side, the drum is out of balance and the tub shakes. That is why the tub hangs on springs and dampers, so the shaking does not move the cabinet.",
+      "dad2": "Every spring system has a speed it loves to shake at. Here it is about 200 rpm. As the drum speeds up it passes through, shakes the most, and then calms down because it is turning too fast for the tub to follow.",
+      "detail": "The tub, springs and dampers form a mass-spring-damper. The shaking is biggest when the drum speed matches the natural frequency, about 3.3 Hz or 200 rpm. A heavier load lowers that speed. Now you try: turn Lopsided load on and off."
+    }
+  }
+}

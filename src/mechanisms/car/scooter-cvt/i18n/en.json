@@ -1,0 +1,223 @@
+{
+  "name": "Scooter CVT",
+  "blurb": "Spinning weights squeeze a belt pulley, so the gear ratio changes by itself",
+  "part": {
+    "crankshaft": {
+      "name": "Crankshaft",
+      "desc": "The engine's output shaft. The drive pulley is mounted on its end"
+    },
+    "crankcase": {
+      "name": "Engine case",
+      "desc": "The engine block under the drive pulley"
+    },
+    "cover": {
+      "name": "CVT cover",
+      "desc": "Keeps dirt out and the belt dust in. Cut open here so you can see inside"
+    },
+    "driveFixed": {
+      "name": "Drive pulley, fixed face",
+      "desc": "A cone fixed to the crankshaft. Its fins pull cooling air over the belt"
+    },
+    "driveSliding": {
+      "name": "Drive pulley, sliding face",
+      "desc": "The other cone. It slides along the shaft and squeezes the belt outward"
+    },
+    "ramp": {
+      "name": "Ramp plate",
+      "desc": "Fixed to the crankshaft. Its sloped underside is the ramp the weights climb"
+    },
+    "rollers": {
+      "name": "Centrifugal rollers",
+      "desc": "Six weights. The faster the engine spins, the harder they fly outward up the ramp and push the sliding face closed"
+    },
+    "belt": {
+      "name": "V-belt",
+      "desc": "A rubber belt that never stretches. When it rides higher on one pulley it sinks lower on the other"
+    },
+    "drivenFixed": {
+      "name": "Driven pulley, fixed face",
+      "desc": "A cone that carries the clutch. The belt turns it"
+    },
+    "drivenSliding": {
+      "name": "Driven pulley, sliding face",
+      "desc": "Pushed closed by the spring. The belt pulls it open when the drive pulley closes"
+    },
+    "spring": {
+      "name": "Torque spring",
+      "desc": "Keeps the belt tight. The harder the belt pulls the pulley open, the more it is squeezed"
+    },
+    "cam": {
+      "name": "Helix cam",
+      "desc": "Pins ride on helical ramps. When the load goes up, the cam squeezes the pulley harder, so the ratio stays low on hills"
+    },
+    "carrier": {
+      "name": "Clutch carrier",
+      "desc": "A plate that turns with the driven pulley and holds the clutch shoes"
+    },
+    "shoes": {
+      "name": "Clutch shoes",
+      "desc": "Weights with friction lining. At about 3,500 rpm they fly outward against their springs and grip the drum"
+    },
+    "clutchSpring": {
+      "name": "Shoe spring",
+      "desc": "A ring spring that pulls the shoes in. Below the engagement speed it wins"
+    },
+    "drum": {
+      "name": "Clutch drum",
+      "desc": "A bell on the driven shaft. When the shoes grip it, the power goes on to the wheel"
+    },
+    "drivenShaft": {
+      "name": "Driven shaft",
+      "desc": "Carries the drum and the first gear of the reduction"
+    },
+    "pinion1": {
+      "name": "Reduction pinion",
+      "desc": "Small gear (16 teeth) on the driven shaft"
+    },
+    "gear2": {
+      "name": "Counter gear",
+      "desc": "Large gear (40 teeth) that slows things down 2.5 times"
+    },
+    "pinion3": {
+      "name": "Counter pinion",
+      "desc": "Small gear (14 teeth) on the same shaft as the counter gear"
+    },
+    "gear4": {
+      "name": "Wheel gear",
+      "desc": "Large gear (54 teeth) on the wheel axle, slowing things down another 3.9 times"
+    },
+    "countershaft": {
+      "name": "Countershaft",
+      "desc": "Carries the counter gear and the counter pinion"
+    },
+    "axle": {
+      "name": "Wheel axle",
+      "desc": "Carries the wheel gear and the wheel"
+    },
+    "gearCase": {
+      "name": "Gear case",
+      "desc": "An oil-filled box for the final reduction"
+    },
+    "hub": {
+      "name": "Wheel hub",
+      "desc": "Where the wheel bolts on"
+    }
+  },
+  "dad": {
+    "idle": "Engine idling. The clutch is open, so the engine spins but the wheel does not.",
+    "launch": "Revs are up and the shoes are gripping the drum. The belt rides low on the drive pulley and high on the driven one: the lowest gear.",
+    "accel": "Speeding up. The weights climb their ramps and the ratio slides smoothly toward a higher gear.",
+    "hill": "A hill. The cam squeezes the driven pulley harder, so the ratio stays low and the engine keeps its revs.",
+    "cruise": "Cruising. The weights, the spring and the cam are in balance, so the ratio stays put.",
+    "top": "Top gear. The belt is as high as it goes on the drive pulley, and the engine turns faster than the driven pulley.",
+    "coast": "Throttle closed. The engine slows and the weights fall back, so the ratio drifts back down."
+  },
+  "ctrl": {
+    "throttle": "Throttle",
+    "slope": "Hill",
+    "boost": "Full throttle",
+    "boostHint": "Hold, or press Space"
+  },
+  "readout": {
+    "rpm": "Engine speed (rpm)",
+    "speed": "Speed (km/h)",
+    "ratio": "CVT ratio",
+    "rDrive": "Belt radius, drive (mm)",
+    "rDriven": "Belt radius, driven (mm)",
+    "clutch": "Clutch",
+    "wheelRpm": "Wheel speed (rpm)",
+    "rollerForce": "Roller push (N)",
+    "beltForce": "Spring + cam push (N)",
+    "torque": "Engine torque (N·m)",
+    "total": "Overall reduction"
+  },
+  "clutchState": {
+    "open": "Open",
+    "slipping": "Slipping",
+    "locked": "Locked"
+  },
+  "status": {
+    "open": "Clutch open",
+    "slipping": "Clutch slipping",
+    "locked": "Clutch locked"
+  },
+  "shortcut": {
+    "boost": "Full throttle (hold)",
+    "throttle": "Throttle ±10",
+    "hill": "Steeper hill"
+  },
+  "view": {
+    "overview": "Overview",
+    "section": "Cross-section",
+    "variator": "Drive pulley",
+    "rollers": "Rollers",
+    "driven": "Driven pulley",
+    "clutch": "Clutch",
+    "gears": "Reduction gears",
+    "top": "Top view"
+  },
+  "spec": {
+    "count": "Rollers",
+    "mass": "Mass each",
+    "width": "Belt width",
+    "angle": "V angle",
+    "range": "Belt radius",
+    "ratio": "Ratio range",
+    "shoes": "Shoes",
+    "engage": "Engages at",
+    "spring": "Spring force each",
+    "teeth": "Teeth",
+    "final": "Final reduction"
+  },
+  "tour": {
+    "hint": {
+      "boost": "Try holding the full-throttle button"
+    },
+    "s1": {
+      "title": "Engine idling",
+      "kid": "Dad, why doesn't the scooter move when the engine is running?",
+      "dad": "There is a clutch between the engine and the wheel. At idle its shoes are pulled in by springs, so the drum stands still.",
+      "dad2": "Give it a bit of gas and the shoes start to swing out, but not far enough yet.",
+      "detail": "The shoes are about 0.2 kg each. Their springs pull with about 230 N, which a shoe beats only at about 3,500 engine rpm (at the lowest gear)."
+    },
+    "s2": {
+      "title": "Pulling away",
+      "kid": "What happens when I twist the throttle?",
+      "dad": "Revs go up, the shoes grip the drum and the scooter moves. The belt sits low on the drive pulley and high on the driven one, so the wheel turns 2.5 times slower than the engine: a strong low gear.",
+      "dad2": "Now watch the orange rollers. As the engine speeds up they are thrown outward up the ramp and push the sliding face toward the belt.",
+      "detail": "Ratio 2.5 : 1 = driven radius 65 mm ÷ drive radius 26 mm. The rollers push with F = m·ω²·r ÷ tan(ramp)."
+    },
+    "s3": {
+      "title": "Mid speed",
+      "kid": "Where did the gears go?",
+      "dad": "There are none to change. As the scooter speeds up the rollers push the drive pulley closed, the belt climbs higher on it and sinks lower on the driven one. The ratio slides smoothly.",
+      "dad2": "The belt is a fixed length, so what one pulley gains the other must lose. Count the radii in the readouts.",
+      "detail": "The belt length is constant: for any drive radius the driven radius is solved exactly from the geometry. Here the ratio is about 1.5 : 1."
+    },
+    "s4": {
+      "title": "Top speed",
+      "kid": "And at the very top?",
+      "dad": "The drive pulley is closed as far as it goes. The belt rides high on it and low on the driven one: the engine turns faster than the driven pulley, an overdrive.",
+      "dad2": "That is the whole gearbox: a ratio from 2.5 : 1 down to 0.8 : 1, with no steps and no shift.",
+      "detail": "At the end of the travel the driven radius is about 41 mm against 52 mm on the drive side: 0.78 : 1. Add the 9.6 : 1 final reduction and the wheel turns once for every 7.5 turns of the engine."
+    },
+    "s5": {
+      "title": "Climbing a hill",
+      "kid": "Why does it not just stay in top gear on a hill?",
+      "dad": "The more the wheel pushes back, the harder the belt pulls the driven pulley. The helix cam turns that pull into a squeeze, so the driven pulley closes up and the ratio drops by itself.",
+      "dad2": "Look at the cam and the spring. They are the scooter's kick-down.",
+      "detail": "The cam thrust is torque ÷ (cam radius × ramp slope). It adds to the spring force, so the rollers need more revs to push the ratio up."
+    },
+    "s6": {
+      "title": "The last reduction",
+      "kid": "Is that all the slowing down?",
+      "dad": "Not quite. After the clutch there are two pairs of gears: 16 to 40 teeth, then 14 to 54. Together they slow it down 9.6 times more.",
+      "detail": "2.5 × 3.857 = 9.64 : 1. The wheel is 540 mm across, so one wheel turn is about 1.7 m."
+    },
+    "s7": {
+      "title": "Your turn",
+      "dad": "Twist the throttle, add a hill, and watch the belt radii. The engine stays in its power band while the ratio does the work.",
+      "detail": "Try full throttle on a steep hill: the ratio stays near 2 : 1 and the engine speed rises well above its cruising value."
+    }
+  }
+}

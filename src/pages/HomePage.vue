@@ -7,8 +7,11 @@ import HeroScene from '@/components/HeroScene.vue'
 const { t, locale } = useI18n()
 const ready = (c: (typeof categories)[number]['id']) =>
   byCategory(c).filter((m) => m.status === 'ready').length
-// the newest ready mechanism is the hero
-const latest = computed(() => mechanisms.filter((m) => m.status === 'ready').at(-1))
+// the flagged mechanism is the hero, else the newest ready one
+const latest = computed(() => {
+  const ready = mechanisms.filter((m) => m.status === 'ready')
+  return ready.find((m) => m.hero) ?? ready.at(-1)
+})
 </script>
 
 <template>

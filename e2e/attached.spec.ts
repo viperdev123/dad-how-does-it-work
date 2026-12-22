@@ -11,9 +11,24 @@ type W = {
 const MECHS = [
   'car/manual-gearbox',
   'car/disc-brake',
+  'car/four-stroke-engine',
+  'car/shock-absorber',
+  'car/scooter-cvt',
   'home/air-conditioner',
   'home/electric-fan',
   'home/air-fryer',
+  'home/washing-machine',
+  'home/lock-cylinder',
+  'home/rice-cooker',
+  'home/water-heater',
+  'home/hair-dryer',
+  'home/vacuum-cleaner',
+  'home/led-dimmer',
+  'home/water-dispenser',
+  'aircraft/turbofan-engine',
+  'tools/mechanical-watch',
+  'tools/ballpoint-pen',
+  'tools/blood-pressure-monitor',
 ]
 
 // a part that is never added to the scene exists but is never drawn (the brake caliper was missing once)
