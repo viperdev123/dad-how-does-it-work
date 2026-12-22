@@ -95,6 +95,8 @@ export const DIMS = {
     y: [-1.05, 1.05] as [number, number],
     z: [-1.7, 1.7] as [number, number],
     lug: { x: 0.2, z: 0.3, y: [-1.65, -1.05] as [number, number] },
+    /** corner radius of the case */
+    round: 0.6,
   },
   motor: { x: [0.6, 2.5] as [number, number], ro: 1.05, wall: 0.08, hole: 0.14, bevel: 0.2 },
   stator: { cx: 1.55, len: 1.1, ri: 0.7, ro: 0.88 },

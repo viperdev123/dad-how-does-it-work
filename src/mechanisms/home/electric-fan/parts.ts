@@ -25,7 +25,7 @@ const add = (
 ) => defs.push({ id, labelKey: L(kind), group, material, flowId, clip })
 
 // the motor
-add('motor-housing', 'housing', 'case', 'case', undefined, true)
+add('motor-housing', 'housing', 'case', 'paint', undefined, true)
 add('stator', 'stator', 'counter', 'steel', 'power', true)
 add('stator-coils', 'coils', 'brass', 'brass', 'power', true)
 add('rotor', 'rotor', 'input', 'shaft', 'spin')
@@ -36,7 +36,7 @@ add('fan-blades', 'blades', 'synchro', 'fork', 'air')
 add('front-guard', 'frontGuard', 'fork', 'steel')
 add('rear-guard', 'rearGuard', 'fork', 'steel')
 // the oscillation gearbox
-add('gearbox-case', 'gearbox', 'case', 'case', undefined, true)
+add('gearbox-case', 'gearbox', 'case', 'paint', undefined, true)
 add('worm', 'worm', 'input', 'shaft', 'osc')
 add('worm-wheel', 'wormWheel', 'counter', 'brass', 'osc')
 add('pinion', 'pinion', 'counter', 'steel', 'osc')
@@ -49,8 +49,15 @@ add('anchor-post', 'post', 'output', 'dark')
 add('neck-bracket', 'neck', 'output', 'dark')
 add('tilt-knob', 'tilt', 'clutch', 'fork')
 add('pole', 'pole', 'output', 'shaft')
-add('base', 'base', 'output', 'dark')
+add('base', 'base', 'output', 'paint')
 add('speed-switch', 'switch', 'idler', 'fork', 'power')
+
+/** painted parts: a white motor can and gearbox, a graphite base */
+export const PART_TINT: Record<string, number> = {
+  'motor-housing': 0xe8e9e4,
+  'gearbox-case': 0xdfe1dc,
+  base: 0x34383e,
+}
 
 const byId = new Map(defs.map((d) => [d.id, d]))
 export const PART_IDS = defs.map((d) => d.id)

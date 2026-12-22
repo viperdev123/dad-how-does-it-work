@@ -24,9 +24,9 @@ const add = (
   clip?: boolean,
 ) => defs.push({ id, labelKey: L(kind), group, material, flowId, clip })
 
-add('housing', 'housing', 'case', 'case', undefined, true)
-add('temp-dial', 'tempDial', 'output', 'dark')
-add('timer-dial', 'timerDial', 'output', 'dark')
+add('housing', 'housing', 'case', 'paint', undefined, true)
+add('temp-dial', 'tempDial', 'output', 'chrome')
+add('timer-dial', 'timerDial', 'output', 'chrome')
 add('heating-element', 'element', 'clutch', 'dark', 'heat', true)
 add('fan', 'fan', 'input', 'steel', 'air', true)
 add('fan-motor', 'motor', 'main', 'dark', 'air', true)
@@ -34,6 +34,10 @@ add('temp-sensor', 'sensor', 'brass', 'brass')
 add('basket', 'basket', 'counter', 'shaft', undefined, true)
 add('food', 'food', 'friction', 'friction', undefined, true)
 add('safety-switch', 'switch', 'synchro', 'fork', 'heat')
+
+/** painted parts are not red: the housing is warm white, the basket front black */
+export const PART_TINT: Record<string, number> = { housing: 0xe9e7e1 }
+export const FRONT_TINT = 0x2a2d32
 
 const byId = new Map(defs.map((d) => [d.id, d]))
 export const PART_IDS = defs.map((d) => d.id)

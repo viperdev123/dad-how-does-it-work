@@ -99,6 +99,10 @@ export const HOUSE = {
   bayTop: 2.0,
   /** top plate: [bottom, top] */
   topPlate: [4.5, 4.6] as [number, number],
+  /** soft shape: corner radius seen from the side (bottom, top), rounding of the edges, cavity margin */
+  round: { bottom: 0.45, top: 1.0 },
+  bevel: 0.3,
+  cavityMarginZ: 0.15,
 } as const
 
 export const BASKET = {
@@ -112,6 +116,8 @@ export const BASKET = {
   feet: { half: 0.06, x: 1.35, z: 1.35 },
   /** perforated floor: holes in a grid */
   holes: { r: 0.06, step: 0.3, count: 9 },
+  /** corner radius of the tray seen from above */
+  round: 0.18,
   arm: { z: 1.4, w: 0.12, y: [0.3, 0.42] as [number, number] },
   /** front panel, flush with the housing front when the basket is home */
   panel: { x: [2.0, 2.1] as [number, number], y: [0.12, 2.0] as [number, number], halfZ: 1.8 },
@@ -230,7 +236,7 @@ export const AUDIO = {
 } as const
 
 export const VIEWS = [
-  { id: 'overview', position: [4.5, 4.4, 14.5], target: [0.9, 2.2, 0] },
+  { id: 'overview', position: [10.5, 5.6, 11.5], target: [0.6, 2.3, 0] },
   { id: 'inside', position: [0.6, 2.4, 9.2], target: [0.0, 2.3, 0] },
   { id: 'heater', position: [1.4, 4.4, 6.6], target: [0.0, 3.5, 0] },
   { id: 'basket', position: [4.6, 2.2, 7.4], target: [1.2, 1.0, 0] },

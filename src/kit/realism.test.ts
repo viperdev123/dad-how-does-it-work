@@ -9,6 +9,7 @@ import {
   nacaThickness,
   roundedBox,
   roundedBoxBetween,
+  roundedRectShape,
   sectionOutline,
 } from '.'
 
@@ -105,6 +106,30 @@ describe('shapes', () => {
     const b = bbox(hexBolt(0.2, 0.15, 0.1, 0.5))
     expect(b.max.y).toBeCloseTo(0.15, 6)
     expect(b.min.y).toBeCloseTo(-0.5, 6)
+  })
+})
+
+describe('roundedRectShape', () => {
+  it('spans its rectangle and its area is that of a rectangle minus the corners', () => {
+    const sh = roundedRectShape(0, 4, 0, 2, 0.5)
+    const pts = sh.getPoints(16)
+    const xs = pts.map((p) => p.x)
+    const ys = pts.map((p) => p.y)
+    expect(Math.min(...xs)).toBeCloseTo(0, 6)
+    expect(Math.max(...xs)).toBeCloseTo(4, 6)
+    expect(Math.min(...ys)).toBeCloseTo(0, 6)
+    expect(Math.max(...ys)).toBeCloseTo(2, 6)
+    const area = Math.abs(THREE.ShapeUtils.area(pts))
+    const expected = 8 - (4 - Math.PI) * 0.25
+    expect(area).toBeCloseTo(expected, 1)
+  })
+
+  it('accepts one radius per corner and clamps oversized radii', () => {
+    const sh = roundedRectShape(0, 2, 0, 2, [0, 0, 5, 0])
+    const pts = sh.getPoints(12)
+    expect(pts.some((p) => p.x === 0 && p.y === 0)).toBe(true) // square corner kept
+    expect(pts.some((p) => p.x === 2 && p.y === 2)).toBe(false) // rounded corner cut
+    expect(Math.max(...pts.map((p) => p.x))).toBeCloseTo(2, 6)
   })
 })
 

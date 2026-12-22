@@ -22,6 +22,32 @@ export function roundedBoxBetween(
 }
 
 /**
+ * Rectangle outline in XY with rounded corners. `r` is one radius, or [bottom-left, bottom-right,
+ * top-right, top-left]; radii are clamped to fit.
+ */
+export function roundedRectShape(
+  x0: number,
+  x1: number,
+  y0: number,
+  y1: number,
+  r: number | [number, number, number, number],
+) {
+  const lim = Math.min(x1 - x0, y1 - y0) / 2
+  const [bl, br, tr, tl] = (Array.isArray(r) ? r : [r, r, r, r]).map((v) => Math.min(v, lim))
+  const s = new THREE.Shape()
+  s.moveTo(x0 + bl, y0)
+  s.lineTo(x1 - br, y0)
+  if (br > 0) s.absarc(x1 - br, y0 + br, br, -Math.PI / 2, 0, false)
+  s.lineTo(x1, y1 - tr)
+  if (tr > 0) s.absarc(x1 - tr, y1 - tr, tr, 0, Math.PI / 2, false)
+  s.lineTo(x0 + tl, y1)
+  if (tl > 0) s.absarc(x0 + tl, y1 - tl, tl, Math.PI / 2, Math.PI, false)
+  s.lineTo(x0, y0 + bl)
+  if (bl > 0) s.absarc(x0 + bl, y0 + bl, bl, Math.PI, 1.5 * Math.PI, false)
+  return s
+}
+
+/**
  * Round the corners of an open polyline: each interior vertex is replaced by a quadratic curve that
  * starts and ends `radius` away along the two edges (shortened if an edge is too short).
  */

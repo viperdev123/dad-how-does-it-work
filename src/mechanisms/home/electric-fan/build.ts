@@ -1,9 +1,9 @@
 // Builds the fan scene graph. All numbers come from spec.ts.
 import * as THREE from 'three'
-import { cylX, gearGeometry, latheX, ringX } from '@/kit'
+import { cylX, gearGeometry, latheX, ringX, roundedBox, roundedBoxBetween } from '@/kit'
 import type { LookSystem, MaterialRole } from '@/stage/looks'
 import type { PartDef } from '../../types'
-import { partMeta } from './parts'
+import { PART_TINT, partMeta } from './parts'
 import { DIMS, DOME, HEAD_Y, OSC, OUT_Z, PHYS, WHEEL_Z, domeX } from './spec'
 
 const { segments: seg } = DIMS
@@ -73,7 +73,12 @@ export function bladeGeometry(): THREE.BufferGeometry {
     pts.push(new THREE.Vector2(half(i / b.samples), radius(i / b.samples)))
   const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts), {
     depth: b.thick,
-    bevelEnabled: false,
+    bevelEnabled: true,
+    bevelThickness: b.thick * 0.4,
+    bevelSize: b.thick * 0.4,
+    bevelOffset: -b.thick * 0.4,
+    bevelSegments: 2,
+    curveSegments: 8,
   })
   geo.translate(0, 0, -b.thick / 2)
   // chord → −Z, thickness → X; then lean the chord so the trailing edge (−Z) moves to +X
@@ -104,7 +109,7 @@ export function buildFan(looks: LookSystem): FanScene {
 
   const mesh = (id: string, geo: THREE.BufferGeometry, role?: MaterialRole) => {
     const meta = partMeta(id)
-    return looks.mesh(geo, role ?? meta.material, meta.group)
+    return looks.mesh(geo, role ?? meta.material, meta.group, PART_TINT[id])
   }
   /** an InstancedMesh with the part's material (or another role) */
   const instanced = (id: string, geo: THREE.BufferGeometry, count: number, role?: MaterialRole) => {
@@ -173,7 +178,11 @@ export function buildFan(looks: LookSystem): FanScene {
   const dial = new THREE.Group()
   dial.position.set(dl.x, dl.y, dl.z)
   dial.add(mesh('speed-switch', g(cylY(dl.r, -dl.h / 2, dl.h / 2, seg.round))))
-  const pointer = mesh('speed-switch', g(new THREE.BoxGeometry(...dl.pointer)), 'dark')
+  const pointer = mesh(
+    'speed-switch',
+    g(roundedBox(dl.pointer[0], dl.pointer[1], dl.pointer[2], 0.02, 2)),
+    'dark',
+  )
   pointer.position.set(0, dl.h / 2 + dl.pointer[1] / 2, dl.r - dl.pointer[2] / 2 - 0.04)
   dial.add(pointer)
   root.add(def('speed-switch', dial))
@@ -390,8 +399,11 @@ export function buildFan(looks: LookSystem): FanScene {
   const { case: cs, worm, gear, clutch, crank, rod: rd } = DIMS
   const caseGroup = new THREE.Group()
   caseGroup.add(
-    mesh('gearbox-case', g(box(cs.x, cs.y, cs.z))),
-    mesh('gearbox-case', g(box([-cs.lug.x, cs.lug.x], cs.lug.y, [-cs.lug.z, cs.lug.z]))),
+    mesh('gearbox-case', g(roundedBoxBetween(cs.x, cs.y, cs.z, cs.round, 4))),
+    mesh(
+      'gearbox-case',
+      g(roundedBoxBetween([-cs.lug.x, cs.lug.x], cs.lug.y, [-cs.lug.z, cs.lug.z], 0.06, 3)),
+    ),
   )
   head.add(def('gearbox-case', caseGroup))
 
@@ -466,7 +478,7 @@ export function buildFan(looks: LookSystem): FanScene {
   head.add(def('crank-arm', crankArm))
 
   // the rod is a unit-length bar along Y, stretched and aimed every frame by pose.ts
-  const rod = mesh('connecting-rod', g(new THREE.BoxGeometry(rd.w, 1, rd.t)))
+  const rod = mesh('connecting-rod', g(roundedBox(rd.w, 1, rd.t, rd.t * 0.3, 2)))
   root.add(def('connecting-rod', rod))
 
   // ---------- air streaks (not a part: never picked) ----------
